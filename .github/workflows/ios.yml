@@ -15,7 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Bundle native catalog
-        run: cp iptv_channels_grouped.json App/Web/stations.json
+        run: |
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/iptv_channels_grouped.json' -o App/Web/stations.json
+          python3 -c 'import json; rows=json.load(open("App/Web/stations.json")); assert rows and all(c["servers"] for c in rows)'
       - name: Build Release for iPhone and iPad
         run: |
           xcodebuild -project ShunEntertainment.xcodeproj -scheme ShunEntertainment \

@@ -128,9 +128,62 @@ struct Television: View {
     @State private var onlyFavorites = false
     @AppStorage("nativeFavorites") private var favoriteData = Data()
     private var favorites: Set<String> { (try? JSONDecoder().decode(Set<String>.self, from: favoriteData)) ?? [] }
+    @State private var matches: [Station] = []
+    private let footballGroup = "Bóng đá trực tiếp"
+    private var displayedCatalog: [Station] {
+        if group == footballGroup { return matches }
+        let existing = Set(catalog.flatMap { $0.servers.map(\.url) })
+        return catalog + matches.filter { !existing.contains($0.servers[0].url) }
+    }
+
+    private func updateFootballSchedule() async {
+        struct Feeds: Decodable { let football: URL }
+        func download(_ url: URL) async throws -> Data {
+            let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+            return data
+        }
+        while !Task.isCancelled {
+            do {
+                let config = URL(string: "https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/feeds.json")!
+                let data = try await download(config)
+                let feed = try JSONDecoder().decode(Feeds.self, from: data).football
+                let playlist = String(decoding: try await download(feed), as: UTF8.self)
+                var lines = playlist.components(separatedBy: .newlines).map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+                guard lines.first?.trimmingCharacters(in: CharacterSet(charactersIn: "\u{FEFF}")) == "#EXTM3U" else { throw URLError(.cannotParseResponse) }
+                lines.removeFirst()
+                var items: [Station] = [], seen = Set<String>()
+                var title: String?
+                var hasURL = false
+                for line in lines {
+                    if line.hasPrefix("#EXTINF:") {
+                        var quoted = false
+                        let comma = line.firstIndex { char in
+                            if char == "\"" { quoted.toggle() }
+                            return char == "," && !quoted
+                        }
+                        title = comma.map { String(line[line.index(after: $0)...]).trimmingCharacters(in: .whitespaces) }
+                    } else if !line.hasPrefix("#") {
+                        defer { title = nil }
+                        guard let url = URL(string: line, relativeTo: feed)?.absoluteURL,
+                              ["http","https"].contains(url.scheme?.lowercased() ?? "") else { continue }
+                        hasURL = true
+                        guard let name = title, name.contains("⚽"), seen.insert(url.absoluteString).inserted else { continue }
+                        items.append(Station(id: "thtt:" + url.absoluteString, name: name, group: footballGroup, logo: nil,
+                                             servers: [.init(name: "THTT", url: url.absoluteString)]))
+                    }
+                }
+                guard hasURL || !lines.contains(where: { $0.hasPrefix("#EXTINF:") }) else { throw URLError(.cannotParseResponse) }
+                if !Task.isCancelled { matches = items }
+            } catch { if Task.isCancelled { return } }
+            do { try await Task.sleep(nanoseconds: 300_000_000_000) } catch { return }
+        }
+    }
+
     private var visible: [Station] {
         let saved = favorites
-        return catalog.filter { (group.isEmpty || $0.group == group) && (!onlyFavorites || saved.contains($0.id)) && (query.isEmpty || $0.name.localizedStandardContains(query) || $0.group.localizedStandardContains(query)) }
+        return displayedCatalog.filter { (group.isEmpty || $0.group == group) && (!onlyFavorites || saved.contains($0.id)) && (query.isEmpty || $0.name.localizedStandardContains(query) || $0.group.localizedStandardContains(query)) }
     }
     private func decode(_ data: Data) throws -> [Station] {
         let rows = try JSONDecoder().decode([Station].self, from: data).filter { !$0.servers.isEmpty }
@@ -157,7 +210,8 @@ struct Television: View {
         if !group.isEmpty && !rows.contains(where: { $0.group == group }) { group = "" }
     }
     private func fetchSoftFile(_ name: String) async throws -> Data {
-        let url = URL(string: "https://raw.githubusercontent.com/shunkzm0622/Streamhub/ios-soft-update/" + name)!
+        let branch = name == "iptv_channels_grouped.json" ? "main" : "ios-soft-update"
+        let url = URL(string: "https://raw.githubusercontent.com/shunkzm0622/Streamhub/" + branch + "/" + name)!
         let (data, response) = try await URLSession.shared.data(for: URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20))
         guard (response as? HTTPURLResponse)?.statusCode == 200, !data.isEmpty, data.count <= 20_000_000 else { throw URLError(.badServerResponse) }
         return data
@@ -240,7 +294,7 @@ struct Television: View {
                 TextField("Tìm tên kênh, nhóm…",text:$query)
                 Menu {
                     Button("Tất cả danh mục") { group = "" }
-                    ForEach(Set(catalog.map(\.group)).sorted(),id:\.self) { item in Button(item) { group = item } }
+                    ForEach(Set(catalog.map(\.group)).union([footballGroup]).sorted(),id:\.self) { item in Button(item) { group = item } }
                 } label: { Label(group.isEmpty ? "Danh mục" : group,systemImage:"line.3.horizontal.decrease.circle").lineLimit(1) }
                 Button { Task { await softUpdate(manual: true) } } label: { Image(systemName:"arrow.clockwise").frame(width:36,height:44).controlChip() }.disabled(softUpdating).accessibilityLabel("Cập nhật giao diện và danh sách")
             }.padding(.horizontal,10).padding(.vertical,4)
@@ -285,7 +339,7 @@ struct Television: View {
 
         }.statusBarHidden(fullscreen).background(Color.black.ignoresSafeArea()).background(Color(red:0.035,green:0.055,blue:0.10)).tint(.mint).sheet(isPresented:$camera) {
             NavigationStack { TrafficCamera().navigationTitle("Traffic Camera").navigationBarTitleDisplayMode(.inline).toolbar { Button("Đóng") { camera = false } } }
-        }.task {
+        }.task { await updateFootballSchedule() }.task {
             do {
                 if let data = try? Data(contentsOf: cache), let rows = try? decode(data) { catalog = rows }
                 else if let url = Bundle.main.url(forResource:"stations",withExtension:"json",subdirectory:"Web") { catalog = try decode(Data(contentsOf:url)) }
