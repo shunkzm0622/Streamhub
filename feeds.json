@@ -1,4 +1,56 @@
 {
   "football": "https://thtt.pages.dev/tttt.m3u",
-  "xoilac": "https://pub-5ead3f4154b54b7d8fb7e59d5ce390d1.r2.dev/xoilac.json"
+  "xoilac": "https://pub-5ead3f4154b54b7d8fb7e59d5ce390d1.r2.dev/xoilac.json",
+  "references": [
+    {
+      "name": "Xoilac",
+      "url": "https://pub-5ead3f4154b54b7d8fb7e59d5ce390d1.r2.dev/xoilac.json",
+      "mode": "import"
+    },
+    {
+      "name": "THTT",
+      "url": "https://thtt.pages.dev/tttt.m3u",
+      "mode": "live"
+    },
+    {
+      "name": "Tan Phat QT",
+      "url": "https://tanphat-qt-tv.tanphat-laser.workers.dev/",
+      "mode": "import"
+    },
+    {
+      "name": "Tan Phat VN",
+      "url": "https://tanphat-vn-tv.tanphat-laser.workers.dev/",
+      "mode": "import"
+    },
+    {
+      "name": "All-In-One IPTV (giangnam0201)",
+      "url": "https://raw.githubusercontent.com/giangnam0201/All-In-One-IPTV/refs/heads/main/channels.m3u",
+      "mode": "import"
+    },
+    {
+      "name": "VMTTV",
+      "url": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/vmttv",
+      "mode": "import"
+    },
+    {
+      "name": "IPTV-org Việt Nam",
+      "url": "https://iptv-org.github.io/iptv/countries/vn.m3u",
+      "mode": "import"
+    },
+    {
+      "name": "All-In-One IPTV (khanh71)",
+      "url": "https://raw.githubusercontent.com/khanh71/All-In-One-IPTV/main/http-iptv.m3u",
+      "mode": "import"
+    },
+    {
+      "name": "Coban66",
+      "url": "https://dl.dropboxusercontent.com/s/o5vygit34v9ryly71gam4/coban66.m3u?rlkey=auyoon54hfubajt16nc7u7dbn&dl=0",
+      "mode": "import"
+    },
+    {
+      "name": "VTV10 (TV360)",
+      "url": "https://vmttv.dpdns.org/tv360/?id=vtv10",
+      "mode": "reference"
+    }
+  ]
 }

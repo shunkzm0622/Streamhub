@@ -12,3 +12,5 @@ Danh sách mặc định dùng chung là [iptv_channels_grouped.json](./iptv_cha
 Đường dẫn THTT và Xoilac được quản lý tại [feeds.json](./feeds.json).
 
 Các ứng dụng đã cài có thể vẫn đọc đường dẫn của nhánh iOS cũ. Workflow **Sync catalog for installed iOS builds** tự sao chép danh sách từ `main` đến các đường dẫn đó sau mỗi lần sửa danh sách hoặc nhập Xoilac thành công.
+
+[Danh sách nguồn tham chiếu](./feeds.json) được kiểm tra vào 00:00 thứ Hai theo giờ Việt Nam (nửa đêm Chủ nhật). Workflow ghi dấu vân tay nội dung và thời điểm phát hiện thay đổi vào `source-checks.json`. Với playlist nhập kênh, workflow thêm URL phát mới vào danh sách chung, đối chiếu với tất cả server hiện có. THTT vẫn cập nhật lịch trực tiếp. VTV10 được ghi nhận để tham chiếu. Các nguồn lỗi được ghi vào nhật ký và giữ dữ liệu cũ.
