@@ -6595,5 +6595,1973 @@
     "url": "https://www.antlive116.com/pc",
     "group": "Xoilac",
     "name": "AntLive TV"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/154/HLS_Clean_MHL_2s/154.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzE1NC9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MTUzMH0.-BsgQMB3aGFLrlbTwmj6azbwSQ2saaH44eIAl8sVGS9AOTVtqsEWE_kE7sGiBu7FxBgSiJLLGbdWs9LAna_lLw&screen=MHN&uid=19680",
+    "group": "VTV",
+    "name": "VTV1 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/1.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://tv.vietanhtv.top/vieon/vieon.php/live.m3u8?id=vtv1-hd",
+    "group": "VTV",
+    "name": "VTV1 · Server 4",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/1.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv1",
+    "group": "VTV",
+    "name": "VTV1 · Server 6",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/1.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/192/HLS_Clean_MHL_2s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzE5Mi9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MTUzNn0.OzurqCAuB17jih47zN5OQClrqyfbSqzuW82aLzfWlWAtnAro8XYgXKVv05Nx_mGQz1DzR5rL3NJoXKXVdrcTXQ&screen=MHN&uid=19680",
+    "group": "VTV",
+    "name": "VTV2 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/2.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv2",
+    "group": "VTV",
+    "name": "VTV2 · Server 3",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/2.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "http://125hvt.ddns.net:21585/vtv2/playlist.m3u8",
+    "group": "VTV",
+    "name": "VTV2 · Server 4",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/2.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/155/HLS_Clean_MHL_2s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzE1NS9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MjQ1MX0.ZC3Rzj6o78wuGGCcjhbA3kUtNymtO7BK-Qv0j9P1WyXN_E2vhL-6ZZR5ZUJv22ztO-9jtoyw7wXB8O4PdXabQw&screen=MHN&uid=19680",
+    "group": "VTV",
+    "name": "VTV3 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/3.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv3",
+    "group": "VTV",
+    "name": "VTV3 · Server 3",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/3.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "http://125hvt.ddns.net:21585/vtv3/playlist.m3u8",
+    "group": "VTV",
+    "name": "VTV3 · Server 4",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/3.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://fo-hlc.tv360.vn/bpk-tv/193/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTYyNTA5MTgsInVyaSI6Ii9icGstdHYvMTkzL291dHB1dC9pbmRleC5tM3U4In0.GQxZvbjdo0rl45C0gF6GC2n7EkrQsYIS6bZYstaMetE&minrate=0&maxrate=5600000&uid=19680",
+    "group": "VTV",
+    "name": "VTV4 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/4.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv4",
+    "group": "VTV",
+    "name": "VTV4 · Server 3",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/4.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vietnamtoday/master.m3u8",
+    "group": "VTV",
+    "name": "Vietnam Today · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/VietnamToday.jpg"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/1944/HLS_Clean_MHL_2s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzE5NDQvSExTX0NsZWFuX01ITF8ycy8iLCJleHAiOjE3OTYyNTEyMjd9.3kFk3Rii-BOW_6h0L1dN_efy8z0qwayDJznsb_6v6_JCHK_97vt3HNVhShtuoWtYYtMlFWdbpojSvtuDZ6iz3Q&screen=MHN&uid=19680",
+    "group": "VTV",
+    "name": "VTV5 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/5.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://tv.vietanhtv.top/vieon/vieon.php/live.m3u8?id=vtv5-hd",
+    "group": "VTV",
+    "name": "VTV5 · Server 4",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/5.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv5",
+    "group": "VTV",
+    "name": "VTV5 · Server 5",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/5.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://fo-hlc.tv360.vn/bpk-tv/307/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTYyNDI3MTMsInVyaSI6Ii9icGstdHYvMzA3L291dHB1dC9pbmRleC5tM3U4In0.dOAAC6E7VaBgmWuLt_fr48T0NQFGRN3jvCoj0cjsQ0Y&minrate=0&maxrate=5600000&uid=19680",
+    "group": "VTV",
+    "name": "VTV5 Tây Nam Bộ · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/6.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv5-tay-nam-bo",
+    "group": "VTV",
+    "name": "VTV5 Tây Nam Bộ · Server 3",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/6.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://fo-hlc.tv360.vn/bpk-tv/308/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTYyNDU3OTcsInVyaSI6Ii9icGstdHYvMzA4L291dHB1dC9pbmRleC5tM3U4In0.RPFznT8FR-bzE_pVwT7oAC4AAm4vkdQCcMkAx8R9MnQ&minrate=0&maxrate=5600000&uid=19680",
+    "group": "VTV",
+    "name": "VTV5 Tây Nguyên · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/7.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv5-tay-nguyen",
+    "group": "VTV",
+    "name": "VTV5 Tây Nguyên · Server 3",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/7.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://fo-hlc.tv360.vn/bpk-tv/479/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTYyMzU0MjksInVyaSI6Ii9icGstdHYvNDc5L291dHB1dC9pbmRleC5tM3U4In0.NnAIXlth15jEz872cGjfx_CzEmyPdyWMw4KzSns3ttU&minrate=0&maxrate=5600000&uid=19680",
+    "group": "VTV",
+    "name": "VTV6 · Trực Tiếp",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/8.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv6",
+    "group": "VTV",
+    "name": "VTV6 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/8.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/195/HLS_Clean_MHL_2s_new/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzE5NS9ITFNfQ2xlYW5fTUhMXzJzX25ldy8iLCJleHAiOjE3OTYyNTEyMzB9.02SmA2hPTZzgISY7NCDvYl5GJedJD7WB9Buizc7Es7us23S8bW-o6JYf19B8FZ27FSSU_inGUCt_00hSIPd_PA&screen=MHN&uid=19680",
+    "group": "VTV",
+    "name": "VTV7 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/9.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv7",
+    "group": "VTV",
+    "name": "VTV7 · Server 3",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/9.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://fo-hlc.tv360.vn/bpk-tv/196/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTYyNDMwMjUsInVyaSI6Ii9icGstdHYvMTk2L291dHB1dC9pbmRleC5tM3U4In0.uqech8zevuSL8yT0r5LBLCclpcff_sqyhGGC6BVKWEE&minrate=0&maxrate=5600000&uid=19680",
+    "group": "VTV",
+    "name": "VTV8 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/10.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv8",
+    "group": "VTV",
+    "name": "VTV8 · Server 3",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/10.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/197/HLS_Clean_MHL_2s/197.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzE5Ny9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI0NjY2MX0.D6XVRGch5md_bF7N0Oz58DLv5Rtl_GeruKo8IHH0_Ldj7ZB2o-1H2wrBwne9zh4BQzQ6WN1hRgWvPp0eOH2zrA&screen=MHN&uid=19680",
+    "group": "VTV",
+    "name": "VTV9 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/11.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv9",
+    "group": "VTV",
+    "name": "VTV9 · Server 3",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/11.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/156/HLS_Clean_MHL_2s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzE1Ni9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MDkyNH0.JCyV6IPBqJliv0r1BQJUvnVsJ43gYESiHSNf2Any5UcgGCV8Trqzyo57K-OUoAtb1H5Gp4rIJredu4N1he_ufA&screen=MHN&uid=19680",
+    "group": "VTV",
+    "name": "VTV10 · Server 2",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/12.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtv10",
+    "group": "VTV",
+    "name": "VTV10 · Server 3",
+    "logo": "https://epg-images.vthanhchannel.workers.dev/image/2026-09-17/12.png?w=800&fit=scale-down&q=85"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/348/HLS_Clean_MHL_2s/348.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzM0OC9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MTU0Mn0.woNUHBedTGy3gfiH-NTu2CFxp_IAJ-1oewFaiOyIsMIF0gaQ_BxO6xm30fVpbPG6b1MJHkWSJt6S5ItwagZJ6g&screen=MHN&uid=19680",
+    "group": "VTVcab",
+    "name": "ON Phim Việt · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/Logo/refs/heads/main/ONPHIMVIET.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtvcab-2-phim-viet-hd",
+    "group": "VTVcab",
+    "name": "ON Phim Việt · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/Logo/refs/heads/main/ONPHIMVIET.png"
+  },
+  {
+    "url": "https://livevlisctcdnw.seenow.vn/livesnv2/THETHAO_HD/manifest.mpd",
+    "group": "VTVcab",
+    "name": "On Sports 50fps · Server 2",
+    "logo": "https://r2.epg.io.vn/2026-09-17/16.png"
+  },
+  {
+    "url": "https://livevlisctcdnw.seenow.vn/livesnv2/HAY_TV/manifest.mpd",
+    "group": "VTVcab",
+    "name": "On Sports + 50fps · Server 2",
+    "logo": "https://r2.epg.io.vn/2026-09-17/19.png"
+  },
+  {
+    "url": "https://livevlisctcdnw.seenow.vn/mean/BONGDA_HD/manifest.mpd",
+    "group": "VTVcab",
+    "name": "On Football 50fps · Server 2",
+    "logo": "https://r2.epg.io.vn/2026-09-17/26.png"
+  },
+  {
+    "url": "https://livevlisctcdnw.seenow.vn/mean/THETHAO_TINTUC_HD/manifest.mpd",
+    "group": "VTVcab",
+    "name": "On Sports News 50fps · Server 2",
+    "logo": "https://r2.epg.io.vn/2026-09-17/28.png"
+  },
+  {
+    "url": "https://fo-hlc.tv360.vn/bpk-tv/289/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTYyNTA5MjQsInVyaSI6Ii9icGstdHYvMjg5L291dHB1dC9pbmRleC5tM3U4In0.uUkdSy1K_XEuGZoXGlApnnRZiHOv9wkB-Uw1erAGOKg&minrate=0&maxrate=5600000&uid=19680",
+    "group": "VTVcab",
+    "name": "On Golf · Trực Tiếp",
+    "logo": "https://r2.epg.io.vn/2026-09-17/33.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=vtvcab-23-golf-channel",
+    "group": "VTVcab",
+    "name": "On Golf · Server 2",
+    "logo": "https://r2.epg.io.vn/2026-09-17/33.png"
+  },
+  {
+    "url": "https://livevlisctcdnw.seenow.vn/mean/THETHAO_GOLF_HD/manifest.mpd",
+    "group": "VTVcab",
+    "name": "On Golf · Server 3",
+    "logo": "https://r2.epg.io.vn/2026-09-17/33.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv1",
+    "group": "SCTV",
+    "name": "SCTV1 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv1.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv2/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV2 - TODAY TV · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV2TODAYTV.jpg"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/bsod999cuteptgyoutuber/1234567890/manifest/sctv3/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV3 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv3.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv3",
+    "group": "SCTV",
+    "name": "SCTV3 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv3.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv4/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV4 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv4.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv4",
+    "group": "SCTV",
+    "name": "SCTV4 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv4.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv5",
+    "group": "SCTV",
+    "name": "SCTV5 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/Logo/refs/heads/main/SCTV5.jpg"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv6/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV6 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv6.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv7/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV7 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv7.webp"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv7",
+    "group": "SCTV",
+    "name": "SCTV7 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv7.webp"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv8",
+    "group": "SCTV",
+    "name": "SCTV8 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv8.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv9/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV9 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV9.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv9",
+    "group": "SCTV",
+    "name": "SCTV9 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV9.png"
+  },
+  {
+    "url": "https://livevlisctcdnw.seenow.vn/mean/SCTV9/manifest.mpd",
+    "group": "SCTV",
+    "name": "SCTV9 · Server 3",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV9.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv10",
+    "group": "SCTV",
+    "name": "SCTV10 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV10.jpg"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv11/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV11 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv11.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv11",
+    "group": "SCTV",
+    "name": "SCTV11 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv11.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv12/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV12 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv12.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv12",
+    "group": "SCTV",
+    "name": "SCTV12 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv12.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv13/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV13 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv13.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv13",
+    "group": "SCTV",
+    "name": "SCTV13 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv13.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv14/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV14 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv14.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv14",
+    "group": "SCTV",
+    "name": "SCTV14 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv14.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv16/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV16 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv16.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv16",
+    "group": "SCTV",
+    "name": "SCTV16 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv16.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv18/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV18 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv18.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv18",
+    "group": "SCTV",
+    "name": "SCTV18 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv18.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv19/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV19 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv19.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv19",
+    "group": "SCTV",
+    "name": "SCTV19 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv19.png"
+  },
+  {
+    "url": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv20/master.m3u8",
+    "group": "SCTV",
+    "name": "SCTV20 · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV20.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv20",
+    "group": "SCTV",
+    "name": "SCTV20 · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV20.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctv21",
+    "group": "SCTV",
+    "name": "SCTV21 - Việt Nam Ký Ức · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV21.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/VTVGo/index.php/live.m3u8?sctvphim",
+    "group": "SCTV",
+    "name": "SCTV Phim Tổng Hợp · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctvpth.png"
+  },
+  {
+    "url": "https://tv.vietanhtv.top/vieon/vieon.php/live.m3u8?id=vie-channel-htv2-hd",
+    "group": "HTV",
+    "name": "HTV2 - Vie Channel · Trực Tiếp",
+    "logo": "https://s7768.cdn.mytvnet.vn/vimages/a0/07/73/39/9e/e6/a0739-phtv2hd-channel-unkn.png"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/304/HLS_Clean_MHL_2s/index.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzMwNC9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MDkzMH0.YdN-X410h4lAJPhVTNmKvjzllkUpdUVREFlKQvzlhkm_iNytFSHR_aEewqFOwXKWugYXUu3I2UTAKkSYhAsKCQ&screen=MHN&uid=19680",
+    "group": "HTV",
+    "name": "Kênh 201 · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2023/04/03/16/1680514594557/ab2557f0b015_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=htv-the-thao",
+    "group": "HTV",
+    "name": "Kênh 201 · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2023/04/03/16/1680514594557/ab2557f0b015_640_360.png"
+  },
+  {
+    "url": "https://liveh12.vtvprime.vn/hls/QPTV/index.m3u8",
+    "group": "🌐| Thiết yếu",
+    "name": "QPVN HD · Server 3",
+    "logo": "https://i.ytimg.com/vi/sFLUmdwp0Z8/maxresdefault.jpg"
+  },
+  {
+    "url": "https://live.canthotv.vn/cs2/live.stream/playlist.m3u8",
+    "group": "Địa phương",
+    "name": "Cần Thơ 2 HD - Báo và PTTH Thành Phố Cần Thơ · Server 3",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/CanTho2.png"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/320/HLS_Clean_MHL_2s/320.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzMyMC9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI0MzMyMn0.I83eAHPk0arYk5mNtD2zTO9lCrJGdXT6QmEpgSMnB0pjIWKPCCpnR0Gv7lhsX5CRaLmzGM8_oLDBoJbc7CHgEQ&screen=MHN&uid=19680",
+    "group": "Địa phương",
+    "name": "PTV HD - Báo và PTTH Phú Thọ · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2023/05/16/02/168417957456/7016ca1be5fa_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=phu-tho",
+    "group": "Địa phương",
+    "name": "PTV HD - Báo và PTTH Phú Thọ · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2023/05/16/02/168417957456/7016ca1be5fa_640_360.png"
+  },
+  {
+    "url": "https://freem3u.xyz/api/live/play.m3u8?vid=77",
+    "group": "Địa phương",
+    "name": "PTV HD - Báo và PTTH Phú Thọ · Server 3",
+    "logo": "https://img-zlr1.tv360.vn/image1/2023/05/16/02/168417957456/7016ca1be5fa_640_360.png"
+  },
+  {
+    "url": "http://118.107.85.4:1935/live/smil:DNTV1.smil/playlist.m3u8",
+    "group": "Địa phương",
+    "name": "ĐNNRTV1 - Báo và PTTH Đồng Nai · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/%C4%90NNRTV1HD.png"
+  },
+  {
+    "url": "https://tv.vietanhtv.top/vieon/vieon.php/live.m3u8?id=dong-nai-3",
+    "group": "Địa phương",
+    "name": "ĐNNRTV3 - Báo và PTTH Đồng Nai · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/%C4%90NNRTV3.png"
+  },
+  {
+    "url": "https://liveh34.vtvprime.vn/hls/HANOI1TV/index.m3u8",
+    "group": "Địa phương",
+    "name": "H1 - Báo và PTTH Hà Nội · Server 3",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/H1.jpg"
+  },
+  {
+    "url": "https://1011154949.vnns.net/CDN-FPT02/THVL2-HD-1080p/playlist.m3u8",
+    "group": "Địa phương",
+    "name": "THVL2 - Báo và PTTH Vĩnh Long · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/THVL2.webp"
+  },
+  {
+    "url": "https://67tz1gnwrvxic.cmccdn.net/hls/NGHEANTV/03.m3u8",
+    "group": "Địa phương",
+    "name": "NTV - Báo và PTTH Nghệ An · Server 3",
+    "logo": "https://img-zlr1.tv360.vn/image1/2020_09_23/1600821989411/75bfb004e210_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=gia-lai",
+    "group": "Địa phương",
+    "name": "GTV - Báo và PTTH Gia Lai · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/GTVGIALAI.png"
+  },
+  {
+    "url": "http://tldigital-17th06day-tl9648290.duckdns.org/tv.m3u8",
+    "group": "Địa phương",
+    "name": "GTV - Báo và PTTH Gia Lai · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/GTVGIALAI.png"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/318/HLS_Clean_MHL_2s/318.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzMxOC9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MjE1NH0.iPenp5kV4jhQnNoz-2M3mmiBid7u5sliu__hJUVPmga4wtQwT5tal4QQy4Xqtljxb6VpTUPfpFRB16MWiGbu1w&screen=MHN&uid=19680",
+    "group": "Địa phương",
+    "name": "KTV HD - Báo và PTTH Khánh Hòa · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/KTV_KhanhHoa.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=khanh-hoa",
+    "group": "Địa phương",
+    "name": "KTV HD - Báo và PTTH Khánh Hòa · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/KTV_KhanhHoa.png"
+  },
+  {
+    "url": "http://live.huetv.com.vn/TRT-Online/playlist.m3u8",
+    "group": "Địa phương",
+    "name": "Huế TV - Báo và PTTH Huế · Trực Tiếp",
+    "logo": "https://i.imgur.com/q5MBibm.png"
+  },
+  {
+    "url": "http://live.trt.com.vn/TRT-Online/chunklist.m3u8",
+    "group": "Địa phương",
+    "name": "Huế TV - Báo và PTTH Huế · Server 2",
+    "logo": "https://i.imgur.com/q5MBibm.png"
+  },
+  {
+    "url": "https://live-hq.evgcdn.net/live/2851dc2c9af68834814a89e61db0faee561/chunklist.m3u8",
+    "group": "Địa phương",
+    "name": "Tây Ninh TV - Báo và PTTH Tây Ninh · Server 3",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/TayNinhTV.jpg"
+  },
+  {
+    "url": "https://liveh34.vtvprime.vn/hls/DONGTHAPTV/index.m3u8",
+    "group": "Địa phương",
+    "name": "THĐT1 HD - Báo và PTTH Đồng Tháp · Server 3",
+    "logo": "https://img-zlr1.tv360.vn/image1/2024/10/07/16/1728292788373/2f4bec83df66_640_360.png"
+  },
+  {
+    "url": "https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/playlist.m3u8",
+    "group": "Địa phương",
+    "name": "ĐNRT1 - Báo và PTTH Đà Nẵng · Server 3",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/%C4%90NRT1.png"
+  },
+  {
+    "url": "https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8",
+    "group": "Địa phương",
+    "name": "ĐNRT1 - Báo và PTTH Đà Nẵng · Server 4",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/%C4%90NRT1.png"
+  },
+  {
+    "url": "https://live.mediatech.vn/live/2859145290d0d7947ef88b6240123b62474/playlist.m3u8",
+    "group": "Địa phương",
+    "name": "ĐNRT2 - Báo và PTTH Đà Nẵng · Server 3",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/DNRT2_logo.png"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/328/HLS_Clean_MHL_2s/328.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzMyOC9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI0MjcxOX0.h4taR20VfaKZeec_WMfQvOJZDs07t-vK3QI3cVQSqilTkRzlnSQLuySJxa2YIogh8Ztbp-a2zqEygum3uQz9aA&screen=MHN&uid=19680",
+    "group": "Địa phương",
+    "name": "BTV - Báo và PTTH Thành Phố Bắc Ninh · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/BTVBACNINH.jpg"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=bac-ninh",
+    "group": "Địa phương",
+    "name": "BTV - Báo và PTTH Thành Phố Bắc Ninh · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/BTVBACNINH.jpg"
+  },
+  {
+    "url": "https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist.m3u8",
+    "group": "Địa phương",
+    "name": "CRTV HD - Báo Cao Bằng · Server 4",
+    "logo": "https://img-zlr1.tv360.vn/image1/2024/10/07/16/1728292499129/aeb3499f5824_640_360.png"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/325/HLS_Clean_MHL_2s/325.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzMyNS9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MDkzM30._xXPIGRz_a5DNXrPMVB9P-vx6OfUvhu5WW26ct9F7cIGX8GlTW1ifZ6gl3yWi_uF0ErmvNzpWRnuUzkgFjB0Dw&screen=MHN&uid=19680",
+    "group": "Địa phương",
+    "name": "HY - Báo và PTTH Hưng Yên · Trực Tiếp",
+    "logo": "https://hungyentv.vn/templates/frontend/hytv/Assets/img/truyenhinh.jpg"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=hung-yen",
+    "group": "Địa phương",
+    "name": "HY - Báo và PTTH Hưng Yên · Server 2",
+    "logo": "https://hungyentv.vn/templates/frontend/hytv/Assets/img/truyenhinh.jpg"
+  },
+  {
+    "url": "https://ott3.nethubtv.vn/live/hungyentv/playlist.m3u8",
+    "group": "Địa phương",
+    "name": "HY - Báo và PTTH Hưng Yên · Server 5",
+    "logo": "https://hungyentv.vn/templates/frontend/hytv/Assets/img/truyenhinh.jpg"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/319/HLS_Clean_MHL_2s/319.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzMxOS9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MDkzM30.PafgxZLVtp3M2TEFcSMioW-JyLonG62uTN_EHclcnwmR9_h7Fw2k0rEaRVBOGXt0iP9eAacIid2D4A28fJSEpQ&screen=MHN&uid=19680",
+    "group": "Địa phương",
+    "name": "KTV1 HD - Báo và PTTH Khánh Hòa · Trực Tiếp",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/KTV1_KhanhHoa.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=khanh-hoa-1",
+    "group": "Địa phương",
+    "name": "KTV1 HD - Báo và PTTH Khánh Hòa · Server 2",
+    "logo": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/KTV1_KhanhHoa.png"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/303/HLS_Clean_MHL_2s/303.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzMwMy9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MTIzM30.ehndjuO6RqkoWYWwn3UtxQuPCmbcIh_ydr-fLKuIyG0c_cMyzGSENF5qBnCk3qkUdGHQyqG6UN1WplFbvLIMyw&screen=MHN&uid=19680",
+    "group": "Địa phương",
+    "name": "TTV HD - Báo và PTTH Tuyên Quang · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2023/05/10/03/1683663305895/0f3f1e5bd284_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tuyen-quang",
+    "group": "Địa phương",
+    "name": "TTV HD - Báo và PTTH Tuyên Quang · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2023/05/10/03/1683663305895/0f3f1e5bd284_640_360.png"
+  },
+  {
+    "url": "https://stream.langsontv.vn/live/2855dfeccb7f49a41a2b0441b3bfeda413c/playlist.m3u8",
+    "group": "Địa phương",
+    "name": "ĐTV HD - Báo Điện Biên Phủ · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2020_09_23/1600823593760/3a9a9e608e8d_640_360.png"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/332/HLS_Clean_MHL_2s/332.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzMzMi9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI1MTIzM30.pmGadP94LxmtzUNnHoEUAjRNa0z6ZQCw7E5rTNCu7ORiYmqESL6n-bBdMD9oNzq9fvByDEwA-DnpGor0SSERiw&screen=MHN&uid=19680",
+    "group": "Địa phương",
+    "name": "HiTV · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2020_09_23/1600823412691/61627b84a612_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=hitv",
+    "group": "Địa phương",
+    "name": "HiTV · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2020_09_23/1600823412691/61627b84a612_640_360.png"
+  },
+  {
+    "url": "http://line.watchtivo-8k.com/play/live.php?mac=00:1A:79:3F:0C:96&stream=960054&extension=ts&play_token=qpvBSWKfyz",
+    "group": "Quốc Tế",
+    "name": "BabyTV · Trực Tiếp",
+    "logo": "https://cdn-images.vtv.vn/zoom/700_390/2018/3/23/baby-tv-crop-15217904812391954901115.jpg"
+  },
+  {
+    "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8",
+    "group": "Quốc Tế",
+    "name": "DW · Server 2",
+    "logo": "https://i.ytimg.com/vi/puzK9XqJ6-Y/hq720.jpg"
+  },
+  {
+    "url": "https://rr1-ateme.tv360.vn/live/eds/173/HLS_Clean_MHL_2s/173.m3u8?cdntoken=eyJhbGciOiJIUzUxMiIsInR5cCI6IkpXVCJ9.eyJwYXRoIjoiL2xpdmUvZWRzLzE3My9ITFNfQ2xlYW5fTUhMXzJzLyIsImV4cCI6MTc5NjI0MzA2NH0.NSFuo1_kaMvrLO7FClHnYbZKmq1Cfy0NrVDuOKQpbuMfw5G3loMczi8mAYtgvP7-w6k-6RkwCDDDQyC20EXzgA&screen=MHN&uid=19680",
+    "group": "Quốc Tế",
+    "name": "Da Vinci HD · Trực Tiếp",
+    "logo": "https://images.fptplay53.net/media/channels/icon_channel_da-vinci-learning_165655659384.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=davinci-hd",
+    "group": "Quốc Tế",
+    "name": "Da Vinci HD · Server 2",
+    "logo": "https://images.fptplay53.net/media/channels/icon_channel_da-vinci-learning_165655659384.png"
+  },
+  {
+    "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
+    "group": "Quốc Tế",
+    "name": "Al Jazeera English · Trực Tiếp",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Aljazeera_eng.svg/1280px-Aljazeera_eng.svg.png"
+  },
+  {
+    "url": "https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8",
+    "group": "Quốc Tế",
+    "name": "Al Jazeera English · Server 2",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f2/Aljazeera_eng.svg/1280px-Aljazeera_eng.svg.png"
+  },
+  {
+    "url": "http://line.watchtivo-8k.com/play/live.php?mac=00:1A:79:3F:0C:96&stream=1084668&extension=ts&play_token=onuPSPIV6o",
+    "group": "Quốc Tế",
+    "name": "Filmbox · Trực Tiếp",
+    "logo": "https://play-lh.googleusercontent.com/4IkIBkIFApQMYml2sW7XAV21mye06E_X5HssA-WsCRYBHIxWP5BQFzq79t0P5T8MrVs"
+  },
+  {
+    "url": "https://ebsonairios.ebs.co.kr/ebsutablet500k/tablet500k/playlist.m3u8",
+    "group": "Quốc Tế",
+    "name": "EBS Kids TV · Trực Tiếp",
+    "logo": "https://i.postimg.cc/ryBfGz3R/EBS-KIDS-2000.png"
+  },
+  {
+    "url": "https://livefta.malimarcdn.com/ftaedge00/laothaius.sdp/playlist.m3u8",
+    "group": "Quốc Tế",
+    "name": "Lao-Thai TV · Trực Tiếp",
+    "logo": "https://i.imgur.com/q6cQzbv.png"
+  },
+  {
+    "url": "https://cdn4.skygo.mn/live/disk1/MNB_World/DASH-FTA/MNB_World.mpd",
+    "group": "Quốc Tế",
+    "name": "MNB World · Trực Tiếp",
+    "logo": "https://www.mongolsat.mn/assets/img/channel/22.png"
+  },
+  {
+    "url": "https://livefta.malimarcdn.com/ftaedge00/teatv.sdp/playlist.m3u8",
+    "group": "Quốc Tế",
+    "name": "Tea TV · Trực Tiếp",
+    "logo": "https://i.imgur.com/WorbnyD.jpg"
+  },
+  {
+    "url": "https://livefta.malimarcdn.com/ftaedge00/uniquely.sdp/playlist.m3u8",
+    "group": "Quốc Tế",
+    "name": "Uniquely Thai · Trực Tiếp",
+    "logo": "https://i.imgur.com/cTSDB8O.png"
+  },
+  {
+    "url": "https://tgn.bozztv.com/vbstvcdn/vbstv/ngrp:vbstv_all/playlist.m3u8",
+    "group": "Quốc Tế",
+    "name": "VBS TV · Trực Tiếp",
+    "logo": "https://i.imgur.com/OkslYzP.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=phim-viet",
+    "group": "Giải Trí",
+    "name": "360 Phim Việt · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/07/15/1775549899305/f54a93a767c5_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=phim-au-my",
+    "group": "Giải Trí",
+    "name": "360 Phim Âu Mỹ · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/09/08/1775697767861/9a6dc88794cf_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/YmujWhafN-V9lGbiiuj4Rw/1796317260/video1/2025/07/16/17/93ff86f8/08200e/h264/master.m3u8?start=1796228491&stop=1796233926&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Hoạt hình · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/07/15/1775549978212/fcfc9c6d7919_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=hoat-hinh",
+    "group": "Giải Trí",
+    "name": "360 Hoạt hình · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/07/15/1775549978212/fcfc9c6d7919_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/OG-i67Q3jx8gOrcQPcGd1g/1796317261/video1/2021/12/09/17/2fd5b7d0/8cb876/h264/master.m3u8?start=1796226032&stop=1796231201&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Phim Hoa Ngữ · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/09/08/1775697736867/3854900b7263_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-hoa-ngu",
+    "group": "Giải Trí",
+    "name": "360 Phim Hoa Ngữ · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/09/08/1775697736867/3854900b7263_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/8Vst4BXX_SqdBsqwgOvVyQ/1796317262/video1/2026/05/05/10/e6b5a372/c9152c/h264/master.m3u8?start=1796230360&stop=1796237512&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Hành Động Châu Á · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/08/10/1775617851169/1f38a5af77c1_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-hanh-dong-chau-a",
+    "group": "Giải Trí",
+    "name": "360 Hành Động Châu Á · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/08/10/1775617851169/1f38a5af77c1_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/G2q_pkUxhLpbL-UdQYx3Eg/1796315739/video1/2025/09/30/16/36bee9f2/91f810/h264/master.m3u8?start=1796226283&stop=1796228902&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 K-Drama · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/09/21/1775744591740/79928f9b003f_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-k-drama",
+    "group": "Giải Trí",
+    "name": "360 K-Drama · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/09/21/1775744591740/79928f9b003f_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/VYeWBC-sMmfUlExUNa_71w/1796315740/video1/2025/01/09/17/e8ba23bf/df6c99/h264/master.m3u8?start=1796227241&stop=1796229067&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Hài - Tình Cảm · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/13/13/1776063183880/03439dc9da19_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-hai-tinh-cam",
+    "group": "Giải Trí",
+    "name": "360 Hài - Tình Cảm · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/13/13/1776063183880/03439dc9da19_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/l18cDgLnSRQXp8SksRR18w/1796314804/video1/2026/04/29/10/32f17f87/eb3e69/h264/master.m3u8?start=1796225968&stop=1796228571&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Phim Kinh Điển · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/13/13/1776063200976/6ced2ef539a4_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-phim-kinh-dien",
+    "group": "Giải Trí",
+    "name": "360 Phim Kinh Điển · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/13/13/1776063200976/6ced2ef539a4_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/kLe_rpgCXYw9UNf55w4tOQ/1796316961/video1/2026/02/27/20/48d76a4e/3f9015/h264/master.m3u8?start=1796228731&stop=1796230170&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Anime · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/13/13/1776063223569/462daff06d9d_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-anime",
+    "group": "Giải Trí",
+    "name": "360 Anime · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/13/13/1776063223569/462daff06d9d_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/2SMrNmmfakktU1sUsz8JHg/1796316962/video1/2026/05/07/17/3b70c58d/f85c71/h264/master.m3u8?start=1796229026&stop=1796230799&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Thiếu Nhi · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/06/18/13/1781765362332/737c1501b0c5_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-thieu-nhi",
+    "group": "Giải Trí",
+    "name": "360 Thiếu Nhi · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/06/18/13/1781765362332/737c1501b0c5_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-phim-4k",
+    "group": "Giải Trí",
+    "name": "360 Phim 4K · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/07/30/10/1785382803894/362700e9107b_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/0bfmdXfmEACEZFZnjD90yg/1796315424/video1/2025/03/24/15/751376f1/6563ba/h264/master.m3u8?start=1796227839&stop=1796228501&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Mr.bean · Trực Tiếp",
+    "logo": "https://img-evg1.tv360.vn/image1/2026/10/13/09/1791858821345/520250e785d1_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-mr-bean",
+    "group": "Giải Trí",
+    "name": "360 Mr.bean · Server 2",
+    "logo": "https://img-evg1.tv360.vn/image1/2026/10/13/09/1791858821345/520250e785d1_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/xAndLMElNmllggsCbh8h7w/1796315425/video1/2026/01/07/14/a2c65c2a/f99dd2/h264/master.m3u8?start=1796227089&stop=1796228348&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Doraemon · Trực Tiếp",
+    "logo": "https://img-evg1.tv360.vn/image1/2026/10/13/09/1791859203131/6878ad4f88c0_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-doraemon",
+    "group": "Giải Trí",
+    "name": "360 Doraemon · Server 2",
+    "logo": "https://img-evg1.tv360.vn/image1/2026/10/13/09/1791859203131/6878ad4f88c0_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/faf7rl761fFAfxny4qG7ZQ/1796316041/video1/2026/06/03/12/19490768/658f65/h264/master.m3u8?start=1796229439&stop=1796229631&uid=19680",
+    "group": "Giải Trí",
+    "name": "360 Sống Khỏe · Trực Tiếp",
+    "logo": "https://img-evg1.tv360.vn/image1/2026/10/13/09/1791859801499/e3bcb47a3b1b_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-song-khoe",
+    "group": "Giải Trí",
+    "name": "360 Sống Khỏe · Server 2",
+    "logo": "https://img-evg1.tv360.vn/image1/2026/10/13/09/1791859801499/e3bcb47a3b1b_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/m_gpZOb9dOlATZZencGFpA/1796314806/video1/2026/02/02/12/5642ebaa/89ec2b/h264/master.m3u8?start=1796222059&stop=1796228398&uid=19680",
+    "group": "Thể Thao",
+    "name": "360 C1 Châu Âu · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/15/22/177626841934/e289a43bd190_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-c1-chau-au",
+    "group": "Thể Thao",
+    "name": "360 C1 Châu Âu · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/15/22/177626841934/e289a43bd190_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/aAvREci6NoS4id5eEEHaqA/1796317264/video1/2026/02/06/14/807abd11/2db963/h264/master.m3u8?start=1796225003&stop=1796231446&uid=19680",
+    "group": "Thể Thao",
+    "name": "360 C2 Châu Âu · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/15/23/1776269925378/3875f76de1cd_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-c2-chau-au",
+    "group": "Thể Thao",
+    "name": "360 C2 Châu Âu · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/15/23/1776269925378/3875f76de1cd_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/DgD-Ge-wW-s0DCXvdBxlKw/1796317264/video1/2024/11/30/17/8f26ea4f/8f26ea4f-99ab-417f-a0cf-3c4543e48904_6.m3u8?start=1796225183&stop=1796231591&uid=19680",
+    "group": "Thể Thao",
+    "name": "360 C3 Châu Âu · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/15/23/1776269965595/9f150757c9e3_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-c3-chau-au",
+    "group": "Thể Thao",
+    "name": "360 C3 Châu Âu · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/15/23/1776269965595/9f150757c9e3_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/Y8DIxRbUhb-b27rgghopXQ/1796316042/video1/2026/09/16/19/bdff189f/39f149/h264/master.m3u8?start=1796229243&stop=1796229737&uid=19680",
+    "group": "Thể Thao",
+    "name": "360 Thể Thao Châu Á · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/16/00/1776274695415/4b2703dbb4c4_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-the-thao-chau-a",
+    "group": "Thể Thao",
+    "name": "360 Thể Thao Châu Á · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/16/00/1776274695415/4b2703dbb4c4_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-cong-thuc-1",
+    "group": "Thể Thao",
+    "name": "360 Công Thức 1 · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/15/23/1776269172914/ceaa765c5dbe_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/IKFxHZdGPbfN-WDS1lymPw/1796316652/video1/2026/01/16/04/7fd620e0/093d15/h264/master.m3u8?start=1796229434&stop=1796230160&uid=19680",
+    "group": "Thể Thao",
+    "name": "360 Bundesliga · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/16/08/1776301510855/e14eaed5c4d8_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-bundesliga",
+    "group": "Thể Thao",
+    "name": "360 Bundesliga · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/16/08/1776301510855/e14eaed5c4d8_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-golf",
+    "group": "Thể Thao",
+    "name": "360 Golf · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/16/14/1776326073777/e6e315b781fb_640_360.png"
+  },
+  {
+    "url": "https://vod-evg4.tv360.vn/ED_HKFsZjlVOv88es9da0Q/1796316967/video1/2026/01/21/16/287be9e3/956d2c/h264/master.m3u8?start=1796226536&stop=1796230958&uid=19680",
+    "group": "Thể Thao",
+    "name": "360 Tennis · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/16/15/177632805669/a8c9881d6b08_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=360-tennis",
+    "group": "Thể Thao",
+    "name": "360 Tennis · Server 2",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/04/16/15/177632805669/a8c9881d6b08_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-2",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+2 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2024/09/24/21/1727189794311/c4d18ecff9f7_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-3",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+3 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2024/09/24/21/1727189872609/e569653d09d3_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-4",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+4 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2024/09/24/21/1727189917617/5db9e5a7d0fd_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-5",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+5 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2024/09/24/21/1727189978632/51f31c767a91_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-6",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+6 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2024/09/24/22/1727190010448/7463a4b5c14d_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-7",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+7 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2024/09/24/22/1727190077791/4922144877f1_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-8",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+8 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2024/09/24/22/172719012995/8df54b2f7576_640_360.png"
+  },
+  {
+    "url": "https://fo-hlc.tv360.vn/bpk-tv/379/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTYyNDY5NzksInVyaSI6Ii9icGstdHYvMzc5L291dHB1dC9pbmRleC5tM3U4In0.TxKlp_GqdXboGq8bFHm10wS8mbr6GVnEEt9RjaeSla0&minrate=0&maxrate=5600000&uid=19680",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+9 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2024/09/30/22/1727709197325/1be646ba55c5_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-9",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+9 · Server 2",
+    "logo": "https://img-ali1.tv360.vn/image1/2024/09/30/22/1727709197325/1be646ba55c5_640_360.png"
+  },
+  {
+    "url": "https://fo-hlc.tv360.vn/bpk-tv/449/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTYyNDg3OTQsInVyaSI6Ii9icGstdHYvNDQ5L291dHB1dC9pbmRleC5tM3U4In0.KC7e-fosRiP9K4Ml8omm_BIcQDfJa2-fDGI3GTr9XgE&minrate=0&maxrate=5600000&uid=19680",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+10 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2025/09/30/16/1759223393533/4ff09f8a4b49_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-10",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+10 · Server 2",
+    "logo": "https://img-ali1.tv360.vn/image1/2025/09/30/16/1759223393533/4ff09f8a4b49_640_360.png"
+  },
+  {
+    "url": "https://fo-hlc.tv360.vn/bpk-tv/450/output/index.m3u8?auth=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZXRob2QiOiJHRVQiLCJleHAiOjE3OTYyNDg3OTQsInVyaSI6Ii9icGstdHYvNDUwL291dHB1dC9pbmRleC5tM3U4In0.J594pIq9hzz122WKM2RCdeUW0fFSm0-Ut3rugBAFF2k&minrate=0&maxrate=5600000&uid=19680",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+11 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2025/09/30/16/175922342147/3c89be41fe63_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-11",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+11 · Server 2",
+    "logo": "https://img-ali1.tv360.vn/image1/2025/09/30/16/175922342147/3c89be41fe63_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-12",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+12 · Trực Tiếp",
+    "logo": "https://img-ali1.tv360.vn/image1/2026/03/05/10/1772681417916/2433e49579ab_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-13",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+13 · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/05/15/01/1778782670293/dd4067f28084_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-14",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+14 · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/05/15/01/177878325467/bbecb3ccb477_640_360.png"
+  },
+  {
+    "url": "https://vmttv.dpdns.org/tv360/index.php/live.m3u8?id=tv360-15",
+    "group": "Sự Kiện TV360",
+    "name": "TV360+15 · Trực Tiếp",
+    "logo": "https://img-zlr1.tv360.vn/image1/2026/05/15/01/1778783528367/ddfa21d56253_640_360.png"
+  },
+  {
+    "url": "https://amg01868-amg01868c3-tvbanywhere-us-4491.playouts.now.amagi.tv/playlist/amg01868-tvbusa-tvbvietnam-tvbanywhereus/playlist.m3u8",
+    "group": "TVB",
+    "name": "TVB VIỆT NAM · Server 2",
+    "logo": "https://tvbaw-na.s3.us-west-1.amazonaws.com/hb/TVB%20Vietnam%20Banner_Side.jpg"
+  },
+  {
+    "url": "http://74.91.26.218:82/live/cctv1hd.m3u8",
+    "group": "🇨🇳| Trung Quốc",
+    "name": "CCTV1 · Trực Tiếp",
+    "logo": "https://images.now-tv.com/shares/channelPreview/img/en_hk/color/ch541_425_305"
+  },
+  {
+    "url": "https://cdn.qd.je/163189/cctv5p",
+    "group": "🇨🇳| Trung Quốc",
+    "name": "CCTV5+ · Trực Tiếp",
+    "logo": "https://static.wikia.nocookie.net/logos/images/6/62/CCTV5%2B_logo.png/revision/latest?cb=20220226104639&path-prefix=vi"
+  },
+  {
+    "url": "https://live3979.zundrixmediapipeline.com/live/channel32.m3u8",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Sonay Kartal vs Greet Minnen · BLV VIC",
+    "logo": "https://imgts.sportpulseapiz.com/tennis/team/dn1m12f1dp8qoep/image/small"
+  },
+  {
+    "url": "https://live2.streamhaulcdn.com/livecdn/channel-32.m3u8?auth_key=3000001796230854-0-0-1cd2d50159faabef97871e932c668867",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Sonay Kartal vs Greet Minnen · BLV VIC (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/tennis/team/dn1m12f1dp8qoep/image/small"
+  },
+  {
+    "url": "https://live3979.zundrixmediapipeline.com/live/channel7.m3u8",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Sumgayit FK vs Qarabag · BLV JEAN",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/gpxwrxlhk33ryk0/image/small"
+  },
+  {
+    "url": "https://live2.streamhaulcdn.com/livecdn/channel-7.m3u8?auth_key=3000001796230853-0-0-d5de86824cb6acec48516edea05d3370",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Sumgayit FK vs Qarabag · BLV JEAN (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/gpxwrxlhk33ryk0/image/small"
+  },
+  {
+    "url": "https://live3979.zundrixmediapipeline.com/live/channel6.m3u8",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "El Gounah vs Enppi · BLV MAX",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/y0or5jhl59lqwzv/image/small"
+  },
+  {
+    "url": "https://live2.streamhaulcdn.com/livecdn/channel-6.m3u8?auth_key=3000001796230853-0-0-854acf1ca3d06c97341c16ab80bf6ecc",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "El Gounah vs Enppi · BLV MAX (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/y0or5jhl59lqwzv/image/small"
+  },
+  {
+    "url": "https://live1.quickscoreboardz.com/live/channel17/playlist.m3u8?wsSecret=3896e39a74e8a9dafe2a94dbbc88e8e4&wsABSTime=1796274053",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "FC Zlín vs Viktoria Plzen · BLV Server 1 (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/9k82rekhpj7repz/image/small"
+  },
+  {
+    "url": "https://live1.quickscoreboardz.com/live/channel18/playlist.m3u8?wsSecret=bf43e9b1175bb3a8b2bfae319652eae7&wsABSTime=1796274053",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Karmiotissa vs APOEL Nicosia · BLV Server 1 (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/y39mp1h51jomojx/image/small"
+  },
+  {
+    "url": "https://live1.quickscoreboardz.com/live/channel20/playlist.m3u8?wsSecret=0263bedf79ba134b476c5d91cf182a0a&wsABSTime=1796274053",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Nữ Bồ Đào Nha U19 vs Nữ Thổ Nhĩ Kỳ U19 · BLV Server 1 (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/n54qllh26jjqvy9/image/small"
+  },
+  {
+    "url": "https://live1.quickscoreboardz.com/live/channel29/playlist.m3u8?wsSecret=8fc44748b3c048edc77e566ddbd0f3f9&wsABSTime=1796274053",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "OFK Beograd vs Tekstilac · BLV Server 1 (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/vl7oqdehz7nr510/image/small"
+  },
+  {
+    "url": "https://live1.quickscoreboardz.com/live/channel41/playlist.m3u8?wsSecret=33eef9cbb2f414b709a86e0e0d2e50bc&wsABSTime=1796274054",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Nữ Emlak Konut vs Nữ USK Prague · BLV Server 1 (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/basketball/team/pxwrx5t13ddqyk0/image/small"
+  },
+  {
+    "url": "https://live1.quickscoreboardz.com/live/channel80/playlist.m3u8?wsSecret=c87f888b0114c5c98f2e605f946f89bd&wsABSTime=1796274054",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Nữ Dinamo Bucuresti vs Nữ Mladost · BLV Server 1 (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/volleyball/team/8y39mpwhg80qojx/image/small"
+  },
+  {
+    "url": "https://live3979.zundrixmediapipeline.com/live/channel33.m3u8",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Nữ Eczacibasi vs Nữ Tovuz · BLV TYSON",
+    "logo": "https://imgts.sportpulseapiz.com/volleyball/team/9k82redhpkdqepz/image/small"
+  },
+  {
+    "url": "https://live2.streamhaulcdn.com/livecdn/channel-33.m3u8?auth_key=3000001796230854-0-0-7b3a68b84d2de4098d72c1a68731b8b9",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Nữ Eczacibasi vs Nữ Tovuz · BLV TYSON (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/volleyball/team/9k82redhpkdqepz/image/small"
+  },
+  {
+    "url": "https://live3979.zundrixmediapipeline.com/live/channel15.m3u8",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Kaiserslautern vs SC Freiburg · BLV BRADY",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/9k82rekh463repz/image/small"
+  },
+  {
+    "url": "https://live2.streamhaulcdn.com/livecdn/channel-15.m3u8?auth_key=3000001796230853-0-0-98d9c109cad46eb8bc91945ce5a114e9",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Kaiserslautern vs SC Freiburg · BLV BRADY (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/9k82rekh463repz/image/small"
+  },
+  {
+    "url": "https://live1.quickscoreboardz.com/live/channel23/playlist.m3u8?wsSecret=b68d8cb87fb5b1175b112cbeb8d90c11&wsABSTime=1796274053",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Aris Thessaloniki vs Panserraikos F.C. · BLV Server 1 (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/kjw2r09hvylrz84/image/small"
+  },
+  {
+    "url": "https://live1.quickscoreboardz.com/live/channel24/playlist.m3u8?wsSecret=baacde0c3a2face1f6a3acb39d36128c&wsABSTime=1796274053",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "AEK Athens vs Asteras Tripolis · BLV Server 1 (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/v2y8m4zh9y8ql07/image/small"
+  },
+  {
+    "url": "https://live3979.zundrixmediapipeline.com/live/channel16.m3u8",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Olympiakos vs Panathinaikos · BLV RIO",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/56ypq3nhywpmd7o/image/small"
+  },
+  {
+    "url": "https://live2.streamhaulcdn.com/livecdn/channel-16.m3u8?auth_key=3000001796230854-0-0-cad314abf3d2b8d5f906c3f096fc28dc",
+    "group": "🔥 Đang Phát Trực Tiếp (14 trận)",
+    "name": "Olympiakos vs Panathinaikos · BLV RIO (HD)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/56ypq3nhywpmd7o/image/small"
+  },
+  {
+    "url": "https://pzhgifbkllliv.vcdn.cloud/1796199721_hd/1796199721_hd@720p.m3u8",
+    "group": "Đang Phát Trực Tiếp (4 trận)",
+    "name": "DreamLeague SS 3o vs Group Stage R1-Stream C  · Cú",
+    "logo": "https://liquipedia.net/commons/images/5/57/DreamLeague_2023_lightmode.png"
+  },
+  {
+    "url": "https://pzhgifbkllliv.vcdn.cloud/1796175273_hd/1796175273_hd@720p.m3u8",
+    "group": "Đang Phát Trực Tiếp (4 trận)",
+    "name": "Eczacibasi Nữ vs Tovuz Nữ · Sún",
+    "logo": "https://static.flashscore.com/res/image/data/6wWfI3zB-jm1g2SD5.png"
+  },
+  {
+    "url": "https://pzhgifbkllliv.vcdn.cloud/1796111889_hd/1796111889_hd@720p.m3u8",
+    "group": "Đang Phát Trực Tiếp (4 trận)",
+    "name": "Bayer Leverkusen vs RB Leipzig · Tèo",
+    "logo": "https://images.keovip88.net/images/teams/bayer-leverkusen.png"
+  },
+  {
+    "url": "https://pzhgifbkllliv.vcdn.cloud/1796006759_hd/1796006759_hd@720p.m3u8",
+    "group": "Đang Phát Trực Tiếp (4 trận)",
+    "name": "FC Kaiserslautern vs SC Freiburg · Ngọng",
+    "logo": "https://images.keovip88.net/images/teams/kaiserslautern.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoichao/playlist.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "El Gouna FC vs Enppi · Chuối Chao HD1",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_130127_d5250566.png"
+  },
+  {
+    "url": "https://stm9ee346727718.stream.hdplaylink.com/cctvlive/chuoichaohd/playlist.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "El Gouna FC vs Enppi · Chuối Chao HD2",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_130127_d5250566.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoichaohd/playlist.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "El Gouna FC vs Enppi · Chuối Chao FHD",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_130127_d5250566.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/troctru/playlist.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Bayer Leverkusen vs RB Leipzig · Trốc Tru HD1",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125556_780bfce1.png"
+  },
+  {
+    "url": "https://stm9ee346727718.stream.hdplaylink.com/cctvlive/troctruhd/playlist.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Bayer Leverkusen vs RB Leipzig · Trốc Tru HD2",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125556_780bfce1.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/troctruhd/playlist.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Bayer Leverkusen vs RB Leipzig · Trốc Tru FHD",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125556_780bfce1.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoila/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Real Sociedad vs Real Madrid · Chuối Lá HD1",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125627_f23143f4.png"
+  },
+  {
+    "url": "https://stm9ee346727718.stream.hdplaylink.com/cctvlive/chuoilahd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Real Sociedad vs Real Madrid · Chuối Lá HD2",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125627_f23143f4.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoilahd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Real Sociedad vs Real Madrid · Chuối Lá FHD",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125627_f23143f4.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoisay/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Chelsea vs Crystal Palace · Chuối Sấy HD1",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125549_a4353df0.png"
+  },
+  {
+    "url": "https://stm9ee346727718.stream.hdplaylink.com/cctvlive/chuoisayhd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Chelsea vs Crystal Palace · Chuối Sấy HD2",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125549_a4353df0.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoisayhd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Chelsea vs Crystal Palace · Chuối Sấy FHD",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125549_a4353df0.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoilua/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Liverpool vs Sunderland · Chuối Lửa HD1",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125546_c0f632e4.png"
+  },
+  {
+    "url": "https://stm9ee346727718.stream.hdplaylink.com/cctvlive/chuoilua/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Liverpool vs Sunderland · Chuối Lửa HD2",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125546_c0f632e4.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoiluahd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Liverpool vs Sunderland · Chuối Lửa FHD",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125546_c0f632e4.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoinho/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Manchester City vs Leeds · Chuối Nhỏ HD1",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125550_090f6609.png"
+  },
+  {
+    "url": "https://stm9ee346727718.stream.hdplaylink.com/cctvlive/chuoinho/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Manchester City vs Leeds · Chuối Nhỏ HD2",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125550_090f6609.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoinhohd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Manchester City vs Leeds · Chuối Nhỏ FHD",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125550_090f6609.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoikem/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Eintracht Frankfurt vs Borussia Dortmund · Chuối Kem HD1",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125556_bdd9ff42.png"
+  },
+  {
+    "url": "https://stm9ee346727718.stream.hdplaylink.com/cctvlive/chuoikemhd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Eintracht Frankfurt vs Borussia Dortmund · Chuối Kem HD2",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125556_bdd9ff42.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoikemhd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Eintracht Frankfurt vs Borussia Dortmund · Chuối Kem FHD",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125556_bdd9ff42.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoitay/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Aston Villa vs Everton · Chuối Tây HD1",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125552_15f20ce5.png"
+  },
+  {
+    "url": "https://stm9ee346727718.stream.hdplaylink.com/cctvlive/chuoitayhd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Aston Villa vs Everton · Chuối Tây HD2",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125552_15f20ce5.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoitayhd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Aston Villa vs Everton · Chuối Tây FHD",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125552_15f20ce5.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoigia/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Newcastle vs Manchester United · Chuối Già HD1",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125545_2cdfd5d4.png"
+  },
+  {
+    "url": "https://stm9ee346727718.stream.hdplaylink.com/cctvlive/chuoigiahd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Newcastle vs Manchester United · Chuối Già HD2",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125545_2cdfd5d4.png"
+  },
+  {
+    "url": "https://gckc0525.edgemaxcdn.org/live/chuoigiahd/playlist.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (29 trận)",
+    "name": "Newcastle vs Manchester United · Chuối Già FHD",
+    "logo": "https://media.chuoichientv.net/media/uploads/20250623_125545_2cdfd5d4.png"
+  },
+  {
+    "url": "https://pull.niues.live/live/stream-9912138_lhd.m3u8?auth_key=1796234443-0-0-84d68899e66b556d28f8d72757d577bb",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Sumgayit FK vs Qarabag · TUẤN CÙI",
+    "logo": "https://sta.vnres.co/file/common/20261129/9674b9fa3f52a20a48712918401979e9.png"
+  },
+  {
+    "url": "https://pull.niur.live/live/stream-459401_lhd.m3u8?txSecret=786563fc189933972588a3ced337ff49&txTime=6b10a31b",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Sumgayit FK vs Qarabag · BLV BÉO",
+    "logo": "https://sta.vnres.co/file/common/20261129/9674b9fa3f52a20a48712918401979e9.png"
+  },
+  {
+    "url": "https://pull.niur.live/live/stream-534055_lhd.m3u8?txSecret=ef79b4da51cda658e028f27c5a33c46b&txTime=6b10a31b",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Sumgayit FK vs Qarabag · BLV RAMBO",
+    "logo": "https://sta.vnres.co/file/common/20261129/9674b9fa3f52a20a48712918401979e9.png"
+  },
+  {
+    "url": "https://pull.niues.live/live/stream-552832_lhd.m3u8?auth_key=1796234443-0-0-f6a2dd239dc6f7a6c4c8d8c38ab102a1",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Sumgayit FK vs Qarabag · LOGAN",
+    "logo": "https://sta.vnres.co/file/common/20261129/9674b9fa3f52a20a48712918401979e9.png"
+  },
+  {
+    "url": "https://pull.niues.live/live/stream-536185_lhd.m3u8?auth_key=1796234443-0-0-9cb122fbea76afdb7368091af452613e",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Karmiotissa Polemidion vs APOEL Nicosia · BLV A WIN",
+    "logo": "https://img.yggdrasil616.com/livescore-img/team/34b183430e033cba67a45d4955125f91.webp"
+  },
+  {
+    "url": "https://pull.niues.live/live/stream-9912130_lhd.m3u8?auth_key=1796234443-0-0-920ea69b7ef0a9d8af6d09576b8d7b1b",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Karmiotissa Polemidion vs APOEL Nicosia · BLV A TÚ",
+    "logo": "https://img.yggdrasil616.com/livescore-img/team/34b183430e033cba67a45d4955125f91.webp"
+  },
+  {
+    "url": "https://pull.niues.live/live/stream-9912135_lhd.m3u8?auth_key=1796234443-0-0-10fb8cbb20ee7e991ae41e379abdc6a5",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Ceramica Cleopatra FC vs Ghazl El Mahallah · BLV PEWPEW",
+    "logo": "https://sta.vnres.co/file/common/20261201/741a3bc5b8975834e6a126130ec227de.png"
+  },
+  {
+    "url": "https://pull.niues.live/live/stream-291277_lhd.m3u8?auth_key=1796234443-0-0-9cf82500db7535d8c4812107ff12def4",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Ceramica Cleopatra FC vs Ghazl El Mahallah · CÔNG CHẤT",
+    "logo": "https://sta.vnres.co/file/common/20261201/741a3bc5b8975834e6a126130ec227de.png"
+  },
+  {
+    "url": "https://pull.niur.live/live/stream-532081_lhd.m3u8?txSecret=1849bbff36c2407944cda32dee01e67a&txTime=6b10a31b",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Ceramica Cleopatra FC vs Ghazl El Mahallah · BLV ALEX",
+    "logo": "https://sta.vnres.co/file/common/20261201/741a3bc5b8975834e6a126130ec227de.png"
+  },
+  {
+    "url": "https://pull.niues.live/live/stream-9912136_lhd.m3u8?auth_key=1796234443-0-0-d78f0a2aea9f41b5e487dda1e118a800",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "El Gounah vs Enppi · BLV LONG",
+    "logo": "https://sta.vnres.co/file/common/20261202/ff2ee7bd6d017299baa35271ef404993.png"
+  },
+  {
+    "url": "https://pull.niues.live/live/stream-991140_lhd.m3u8?auth_key=1796234443-0-0-31f88b75d31877d902157602bd7af1ca",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "El Gounah vs Enppi · 5 LỬA",
+    "logo": "https://sta.vnres.co/file/common/20261202/ff2ee7bd6d017299baa35271ef404993.png"
+  },
+  {
+    "url": "https://pull.niur.live/live/stream-9912132_lhd.m3u8?txSecret=a3f2150b7b3f73f53a29e75bcf5d4155&txTime=6b10a31b",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "El Gounah vs Enppi · BLV XO",
+    "logo": "https://sta.vnres.co/file/common/20261202/ff2ee7bd6d017299baa35271ef404993.png"
+  },
+  {
+    "url": "https://pull.niues.live/live/stream-621840_lhd.m3u8?auth_key=1796234443-0-0-c8bd7c83ab81753686445b5ef09ed445",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "El Gounah vs Enppi · MP3",
+    "logo": "https://sta.vnres.co/file/common/20261202/ff2ee7bd6d017299baa35271ef404993.png"
+  },
+  {
+    "url": "https://pull.digitalcdn.net/live/0a7d2193eb7b46c2b0d9bd10d42da1bf/index.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Sumgayit FK vs Qarabag · BLV LÝ LẦY LỘI (HD 1)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/gpxwrxlhk33ryk0/image/small"
+  },
+  {
+    "url": "https://pull.digitalcdn.net/live/2603d3145dd74a718ac50a200a87b000/index.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Bayer Leverkusen vs RB Leipzig · BLV LÃM LÀNG (HD 1)",
+    "logo": "https://imgts.sportpulseapiz.com/football/team/4zp5rzghewnq82w/image/small"
+  },
+  {
+    "url": "https://live2.zktsva.app/live/432017.m3u8",
+    "group": "Đang Phát Trực Tiếp (6 trận)",
+    "name": "Ceramica Cleopatra FC vs Ghazl El Mahallah · Gà Ô Long",
+    "logo": "https://global-cdn.cdnx.tech/football/team/8dee40fb1b26ee38a0d8e8a8333f89a8.png"
+  },
+  {
+    "url": "https://live2.zktsva.app/live/126492.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (75 trận)",
+    "name": "Real Sociedad vs Real Madrid · Gà Siêu Phệ + Gà Siêu Quỷ",
+    "logo": "https://global-cdn.cdnx.tech/football/team/7a53e6d23881468e94c000bc6db40c3a.png"
+  },
+  {
+    "url": "https://live2.zktsva.app/live/300523.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (75 trận)",
+    "name": "Manchester City vs Leeds United · Gà Siêu Mõm",
+    "logo": "https://global-cdn.cdnx.tech/football/team/ec2c30faf28746e7b60788b56ae1b6e3.png"
+  },
+  {
+    "url": "https://4ac07980a95d.ap-northeast-1.playback.live-video.net/api/video/v1/ap-northeast-1.256097482755.channel.ydTtJ09vHkja.m3u8?expires=1796245245&signature=Zb4rtLfqSql0sykpM0FKneWi7DuVAPOctpaONef1ZHw",
+    "group": "Đang Phát Trực Tiếp (1 trận)",
+    "name": "Bayer Leverkusen vs RB Leipzig · Thanos",
+    "logo": "https://xoigac.xyz/images/football/teams/168.webp"
+  },
+  {
+    "url": "https://playback.livetl004.com/live/69ef10b47146e04fbe6d4363.m3u8",
+    "group": "Đang Phát Trực Tiếp (25 trận)",
+    "name": "Sumgayit FK vs Qarabag · A Long (Server 1)",
+    "logo": "https://static.sportsfeed.pro/football/team/46e02b8dea22b2951976d1262dd0279f.png"
+  },
+  {
+    "url": "https://playback.livetl005.com/live/69ef10b47146e04fbe6d4363.m3u8",
+    "group": "Đang Phát Trực Tiếp (25 trận)",
+    "name": "Sumgayit FK vs Qarabag · A Long (Server 2)",
+    "logo": "https://static.sportsfeed.pro/football/team/46e02b8dea22b2951976d1262dd0279f.png"
+  },
+  {
+    "url": "https://playback.livetl004.com/live/6acdcf4a1ba0f2f86b254fe9.m3u8",
+    "group": "Đang Phát Trực Tiếp (25 trận)",
+    "name": "Kaiserslautern vs Freiburg · Lá Chanh (Server 1)",
+    "logo": "https://static.sportsfeed.pro/football/team/6544eff3f60d98faf65649c8bf1c81eb.png"
+  },
+  {
+    "url": "https://playback.livetl005.com/live/6acdcf4a1ba0f2f86b254fe9.m3u8",
+    "group": "Đang Phát Trực Tiếp (25 trận)",
+    "name": "Kaiserslautern vs Freiburg · Lá Chanh (Server 2)",
+    "logo": "https://static.sportsfeed.pro/football/team/6544eff3f60d98faf65649c8bf1c81eb.png"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/sumqa-qara-azecup/index.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Sumgayit FK vs Qarabag · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/68df7861-34d5-43d9-868c-4b9d5310a374"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/lever-leipzig-dfb/index.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Bayer 04 Leverkusen vs RB Leipzig · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/1c2a4310-3097-4722-af0c-6063eb92d6dc"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/socie-madrid-laliga/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "Real Sociedad vs Real Madrid · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/85e4d475-90c2-473d-ae60-e6195dd9ab33"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/mnc-lee-prem/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "Manchester City vs Leeds United · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/178c59d1-e702-4239-9451-186ed2002808"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/liv-sun-prem/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "Liverpool vs Sunderland · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/706fafa3-d0a1-48a8-b005-1de8a8aae0a4"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/che-cry-prem/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "Chelsea vs Crystal Palace · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/1e0d9a56-6432-44e9-a3c4-73f3b63fd33a"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/new-mun-prem/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "Newcastle United vs Manchester United · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/7b9d9e2d-778e-4e46-97f9-33846ac12e38"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/bre-ars-prem/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "Brentford vs Arsenal · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/15c4a740-60d8-423f-ab58-02bee7fa4d0f"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/barce-atm-laliga/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "FC Barcelona vs Atletico Madrid · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/a0bd08e7-3728-4a86-a2f3-c65424cab394"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/boca-platense-copaarg/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "Boca Juniors vs CA Platense · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/83b9e8c0-3e4f-447d-a259-589c6becaad7"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/palm-cori-brasa/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "Palmeiras vs Coritiba · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/6563d0c2-4a39-46d4-b1a9-4ac1c23b3d5a"
+  },
+  {
+    "url": "https://hls.lauthaitv.cc/live/sanjose-houston-mls/index.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (10 trận)",
+    "name": "San Jose Earthquakes vs Houston Dynamo · S8 TV",
+    "logo": "https://s8tv026.com/api/assets/70224f50-4f46-43df-b402-d15f068dece4"
+  },
+  {
+    "url": "https://live05.wecile.app/live/08552895.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Bayer 04 Leverkusen vs RB Leipzig · BLV C2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/d3205f3ddca07dc01c822ea0de24a0e7.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/08552895_tsc.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Bayer 04 Leverkusen vs RB Leipzig · BLV C2 Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/d3205f3ddca07dc01c822ea0de24a0e7.png"
+  },
+  {
+    "url": "https://live.hztx2020.com/live/14645758_27542b93730a185c9dddb8808dbbeac0_autoChange.m3u8?auth_key=1796244991-0-0-199f50a047545413eb639f1314a4fa7a",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Bayer 04 Leverkusen vs RB Leipzig · Server gốc",
+    "logo": "https://global-cdn.cdnx.tech/football/team/d3205f3ddca07dc01c822ea0de24a0e7.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/18812304.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "CLB Kaiserslautern vs SC Freiburg · BLV AQUA",
+    "logo": "https://global-cdn.cdnx.tech/football/team/6544eff3f60d98faf65649c8bf1c81eb.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/18812304_tsc.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "CLB Kaiserslautern vs SC Freiburg · BLV AQUA Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/6544eff3f60d98faf65649c8bf1c81eb.png"
+  },
+  {
+    "url": "https://live5.hztx2020.com/live/14645764_f561d33765b427ee9312f4360f2a806d_autoChange.m3u8?auth_key=1796244991-0-0-d9be2d5f5d25639c664d49067566b52a",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "CLB Kaiserslautern vs SC Freiburg · Server gốc",
+    "logo": "https://global-cdn.cdnx.tech/football/team/6544eff3f60d98faf65649c8bf1c81eb.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/14707124.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Sumgayit FK vs Qarabag · BLV STING",
+    "logo": "https://global-cdn.cdnx.tech/football/team/46e02b8dea22b2951976d1262dd0279f.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/14707124_tsc.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Sumgayit FK vs Qarabag · BLV STING Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/46e02b8dea22b2951976d1262dd0279f.png"
+  },
+  {
+    "url": "https://live3.hztx2020.com/live/o07dnin6y81hmkn_91aa51cf50ea1646088260f1d6857458_autoChange.m3u8?auth_key=1796244992-0-0-fa30146b9a8dcec84331676fd332e959",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Sumgayit FK vs Qarabag · Server gốc",
+    "logo": "https://global-cdn.cdnx.tech/football/team/46e02b8dea22b2951976d1262dd0279f.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/75915087.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Estrela FC U23 vs CLB U23 Rio Ave · BLV MONSTER",
+    "logo": "https://global-cdn.cdnx.tech/football/team/09645e4b4538fcbe06e5a64ecfd40fd5.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/75915087_tsc.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Estrela FC U23 vs CLB U23 Rio Ave · BLV MONSTER Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/09645e4b4538fcbe06e5a64ecfd40fd5.png"
+  },
+  {
+    "url": "https://live3.hztx2020.com/live/ndkz6i3wjvxixq3_07063fbdb2bfb20f412b73485fa4270e_autoChange.m3u8?auth_key=1796244993-0-0-81931c097a72cb8d731c3ccdcc1eca39",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Estrela FC U23 vs CLB U23 Rio Ave · Server gốc",
+    "logo": "https://global-cdn.cdnx.tech/football/team/09645e4b4538fcbe06e5a64ecfd40fd5.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/16226575.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "El Gouna vs Enppi · BLV FANTA",
+    "logo": "https://global-cdn.cdnx.tech/football/team/35e665fa4086e183fda582249d625c2b.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/16226575_tsc.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "El Gouna vs Enppi · BLV FANTA Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/35e665fa4086e183fda582249d625c2b.png"
+  },
+  {
+    "url": "https://live2.hztx2020.com/live/ndqmli9453jfrkv_c2df4afa08cafe37cb882f0a7077e7e5_autoChange.m3u8?auth_key=1796244992-0-0-49b5aa918af52c39103db2466b7314e1",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "El Gouna vs Enppi · Server gốc",
+    "logo": "https://global-cdn.cdnx.tech/football/team/35e665fa4086e183fda582249d625c2b.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/02456966.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Zlin vs Plzen · BLV SODA",
+    "logo": "https://global-cdn.cdnx.tech/football/team/ad19e99776cc85fe8675d87971620f86.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/02456966_tsc.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Zlin vs Plzen · BLV SODA Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/ad19e99776cc85fe8675d87971620f86.png"
+  },
+  {
+    "url": "https://live.hztx2020.com/live/14629802_fb457f9473da612d78c76a3afb0fbdaa_autoChange.m3u8?auth_key=1796244991-0-0-1d168b23ef16c18454471f9537ef14e5",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Zlin vs Plzen · Server gốc",
+    "logo": "https://global-cdn.cdnx.tech/football/team/ad19e99776cc85fe8675d87971620f86.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/41943555.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Ceuta vs Cadiz CF · BLV  KHÔNG ĐỘ",
+    "logo": "https://global-cdn.cdnx.tech/football/team/cb76c8ffac95e7e5429aca574aab5deb.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/41943555_tsc.m3u8",
+    "group": "Đang Phát Trực Tiếp (7 trận)",
+    "name": "Ceuta vs Cadiz CF · BLV  KHÔNG ĐỘ Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/cb76c8ffac95e7e5429aca574aab5deb.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/33982309.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Real Sociedad vs Real Madrid CF · BLV REVIVE",
+    "logo": "https://global-cdn.cdnx.tech/football/team/579db6e95905545973035e6eab8df2cd.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/33982309_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Real Sociedad vs Real Madrid CF · BLV REVIVE Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/579db6e95905545973035e6eab8df2cd.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/75748097.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Liverpool vs Sunderland · BLV SPRITE",
+    "logo": "https://global-cdn.cdnx.tech/football/team/1cb3d08adac0e2dc1c4f10429d055bfe.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/75748097_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Liverpool vs Sunderland · BLV SPRITE Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/1cb3d08adac0e2dc1c4f10429d055bfe.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/97885009.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "CLB Hull City vs Nottingham Forest · BLV WARRIOR",
+    "logo": "https://global-cdn.cdnx.tech/football/team/262691204102d2200797f0ac34efb316.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/97885009_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "CLB Hull City vs Nottingham Forest · BLV WARRIOR Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/262691204102d2200797f0ac34efb316.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/07808742.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "VfL Bochum vs FC Augsburg · BLV SAMURAI",
+    "logo": "https://global-cdn.cdnx.tech/football/team/51e1cbc15a7ae90e176b1c1dfb096928.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/07808742_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "VfL Bochum vs FC Augsburg · BLV SAMURAI Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/51e1cbc15a7ae90e176b1c1dfb096928.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/87547578.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Bournemouth vs Brighton & Hove Albion FC · BLV MOUNTAIN DEW",
+    "logo": "https://global-cdn.cdnx.tech/football/team/240b30d333c97d293752ab7afd77ccd6.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/87547578_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Bournemouth vs Brighton & Hove Albion FC · BLV MOUNTAIN DEW Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/240b30d333c97d293752ab7afd77ccd6.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/88508431.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Aston Villa vs Everton · BLV RỒNG ĐỎ",
+    "logo": "https://global-cdn.cdnx.tech/football/team/a3c32d6a906083118cac2cb796edaab3.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/88508431_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Aston Villa vs Everton · BLV RỒNG ĐỎ Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/a3c32d6a906083118cac2cb796edaab3.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/78905744.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Câu lạc bộ bóng đá Brentford vs Arsenal · BLV 7UP",
+    "logo": "https://global-cdn.cdnx.tech/football/team/60f1c7788be3148a370dbf59f914abfe.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/78905744_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Câu lạc bộ bóng đá Brentford vs Arsenal · BLV 7UP Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/60f1c7788be3148a370dbf59f914abfe.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/90865415.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "CLB Once Caldas vs Medellin Independiente · BLV 247",
+    "logo": "https://global-cdn.cdnx.tech/football/team/b060f70150fe2b52fba8aa026a930c4e.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/90865415_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "CLB Once Caldas vs Medellin Independiente · BLV 247 Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/b060f70150fe2b52fba8aa026a930c4e.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/19919577.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Detroit Pistons vs Memphis Grizzlies · BLV POCARI",
+    "logo": "https://global-cdn.cdnx.tech/basketball/team/3f82122a48e98eaccc5e71307eba801a.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/19919577_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Detroit Pistons vs Memphis Grizzlies · BLV POCARI Server 2",
+    "logo": "https://global-cdn.cdnx.tech/basketball/team/3f82122a48e98eaccc5e71307eba801a.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/56998120.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Philadelphia 76ers vs Denver Nuggets · BLV TARZAAN",
+    "logo": "https://global-cdn.cdnx.tech/basketball/team/06e7bde6cca98873fe971fad4e67a9b6.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/56998120_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Philadelphia 76ers vs Denver Nuggets · BLV TARZAAN Server 2",
+    "logo": "https://global-cdn.cdnx.tech/basketball/team/06e7bde6cca98873fe971fad4e67a9b6.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/59444581.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "CLB Flamengo vs CLB Chapecoense SC · BLV PEPSI",
+    "logo": "https://global-cdn.cdnx.tech/football/team/f19b2f9fa5b0c72acc262bc4f0d2cd77.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/59444581_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "CLB Flamengo vs CLB Chapecoense SC · BLV PEPSI Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/f19b2f9fa5b0c72acc262bc4f0d2cd77.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/33860426.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "CLB Santos vs Botafogo RJ · BLV TEPPY",
+    "logo": "https://global-cdn.cdnx.tech/football/team/0840bace9b911b3f0dbadb710ea20316.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/33860426_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "CLB Santos vs Botafogo RJ · BLV TEPPY Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/0840bace9b911b3f0dbadb710ea20316.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/82054853.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Milwaukee Bucks vs New York Knicks · BLV ROCKSTAR",
+    "logo": "https://global-cdn.cdnx.tech/basketball/team/172138a954c51bb257ac1ebaa52f01a1.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/82054853_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Milwaukee Bucks vs New York Knicks · BLV ROCKSTAR Server 2",
+    "logo": "https://global-cdn.cdnx.tech/basketball/team/172138a954c51bb257ac1ebaa52f01a1.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/87379114.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "New Orleans Pelicans vs Los Angeles Lakers · BLV Cozy",
+    "logo": "https://global-cdn.cdnx.tech/basketball/team/2602b893bb3f8d381a5b0d978fad74e1.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/87379114_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "New Orleans Pelicans vs Los Angeles Lakers · BLV Cozy Server 2",
+    "logo": "https://global-cdn.cdnx.tech/basketball/team/2602b893bb3f8d381a5b0d978fad74e1.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/99121525.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Thành phố St. Louis SC vs Los Angeles FC · BLV BÍ ĐAO",
+    "logo": "https://global-cdn.cdnx.tech/football/team/8adf954bc3f72a6287b83d3b946b7d0b.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/99121525_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Thành phố St. Louis SC vs Los Angeles FC · BLV BÍ ĐAO Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/8adf954bc3f72a6287b83d3b946b7d0b.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/49572724.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Atletico Nacional vs CLB Santa Fe · BLV REDBULL",
+    "logo": "https://global-cdn.cdnx.tech/football/team/4ee24366d09a9239bb2c4207a5008111.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/49572724_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Atletico Nacional vs CLB Santa Fe · BLV REDBULL Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/4ee24366d09a9239bb2c4207a5008111.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/14830711.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "PSBS Biak Numfor vs Kendal Tornado FC · BLV GIÀ LÀNG",
+    "logo": "https://global-cdn.cdnx.tech/football/team/cbd5d35d354519a981a2a97f5c41bcbb.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/14830711_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "PSBS Biak Numfor vs Kendal Tornado FC · BLV GIÀ LÀNG Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/cbd5d35d354519a981a2a97f5c41bcbb.png"
+  },
+  {
+    "url": "https://live05.wecile.app/live/07428422.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Thành phố Hồ Chí Minh vs Nam Định · BLV HỔ VẰN",
+    "logo": "https://global-cdn.cdnx.tech/football/team/99dd3ac7267c0e3870d9ad785e6f9661.png"
+  },
+  {
+    "url": "https://live05.yefpwmc.app/live/07428422_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (91 trận)",
+    "name": "Thành phố Hồ Chí Minh vs Nam Định · BLV HỔ VẰN Server 2",
+    "logo": "https://global-cdn.cdnx.tech/football/team/99dd3ac7267c0e3870d9ad785e6f9661.png"
+  },
+  {
+    "url": "https://wncdnhls-global.losartang.org/wdUMpftGucLl61h2r-77nA:1/1796234402/live/vsc-channel-18.m3u8",
+    "group": "Đang Phát Trực Tiếp (1 trận)",
+    "name": "FC Zlín vs FC Viktoria Plzeň · Trần Cảnh",
+    "logo": "https://global-cdn.cdnx.tech/football/team/ad19e99776cc85fe8675d87971620f86.png"
+  },
+  {
+    "url": "https://play.saigon8386.live/live_c99f3f5e06548727/index.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Kedzierzyn-Kozle vs ChKS Chelm · BLV Thor",
+    "logo": "https://static.flashscore.com/res/image/data/8MLvWPHG-OA6CUGue.png"
+  },
+  {
+    "url": "https://ivsplay.saigon999.live/live/live07.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Eczacibasi W vs Tovuz W · BLV Vision",
+    "logo": "https://static.flashscore.com/res/image/data/6wWfI3zB-jm1g2SD5.png"
+  },
+  {
+    "url": "https://live02.sssjiwjs.app/live/59907539_tsc.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "CLB Kaiserslautern vs SC Freiburg · BLV GIÀNG A HỦ",
+    "logo": "https://global-cdn.cdnx.tech/football/team/5d8b2f958223b59ec464a63215087764.png"
+  },
+  {
+    "url": "https://live02.sssjiwjs.app/live/85217803_tsc.m3u8",
+    "group": "Đang Phát Trực Tiếp (2 trận)",
+    "name": "Sumgayit FK vs Qarabag · BLV Chí Phèo",
+    "logo": "https://global-cdn.cdnx.tech/football/team/46e02b8dea22b2951976d1262dd0279f.png"
+  },
+  {
+    "url": "https://live02.sssjiwjs.app/live/57057843_tsc.m3u8",
+    "group": "Lịch Thi Đấu Sắp Tới (83 trận)",
+    "name": "Bayer 04 Leverkusen vs RB Leipzig · BLV Spidey",
+    "logo": "https://global-cdn.cdnx.tech/football/team/dde60194018144009e079fc9c0af9090.png"
   }
 ]
