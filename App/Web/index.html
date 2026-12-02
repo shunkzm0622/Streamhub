@@ -111,6 +111,15 @@ function parseJSON(input,base){
     if(typeof node!=='object')return;
     if(visited.has(node))return;visited.add(node);
     if(Array.isArray(node)){node.forEach((item,i)=>descend(item,typeof item==='string'?path:path,depth+1));return;}
+    if (Array.isArray(node.servers)) {
+      for (const server of node.servers) {
+        if (!isHttpLink(server?.url)) continue;
+        const name = node.servers.length > 1 ? node.name + ' · ' + server.name : node.name;
+        const item = channelObj({...node, name, url:server.url}, base);
+        if (item) output.push(item);
+      }
+      return;
+    }
     const linkKey=urlFieldKeys.find(k=>typeof node[k]==='string'&&isHttpLink(node[k]));
     if(linkKey){const url=node[linkKey];const name=firstText(node,['name','title','channel_name','channelName','channel','label','camLocation','location','description'])||path||lastName(url);
       const group=firstText(node,groupKeys)||'JSON';
@@ -128,8 +137,51 @@ function parseContent(text,base){const trimmed=text.replace(/^\uFEFF/,'').trim()
 }
 function addSource(name,items,meta={}){if(!items.length)throw Error('Không tìm thấy kênh có URL HTTP/HTTPS hợp lệ. Kiểm tra cấu trúc playlist/JSON.');
   const source={id:uniqueId(),enabled:true,name:String(name||'Nguồn mới').slice(0,140),created:Date.now(),origin:meta.origin||'',items};sources.push(source);rebuild();persist();renderAll();showToast(`Đã thêm ${items.length.toLocaleString('vi-VN')} kênh từ ${source.name}.`);return source;}
-function rebuild(){channels=[];for(const source of sources.filter(source => source.enabled !== false))for(let i=0;i<source.items.length;i++){const item=source.items[i];if(isHttpLink(item.url))channels.push({...item,sourceId:source.id,sourceName:source.name,key:source.id+':'+i});}queuePreviews();}
-function groups(){const counts=new Map();channels.forEach(c=>counts.set(c.group,(counts.get(c.group)||0)+1));return [...counts].sort((a,b)=>a[0].localeCompare(b[0],'vi'));}
+const feedIndex = 'https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/feeds.json';
+const footballGroup = 'Bóng đá trực tiếp';
+const footballCache = 'streamhub.thtt.v1';
+let matches = safeGet(footballCache, []);
+if (!Array.isArray(matches)) matches = [];
+let refreshingMatches = false;
+
+async function refreshMatches() {
+  if (refreshingMatches) return;
+  refreshingMatches = true;
+  try {
+    const config = await fetch(feedIndex, {cache:'no-store', signal:AbortSignal.timeout(15000)});
+    if (!config.ok) throw Error('HTTP ' + config.status);
+    const footballFeed = (await config.json()).football;
+    if (!isHttpLink(footballFeed)) throw Error('Nguồn THTT không hợp lệ');
+    const response = await fetch(footballFeed, {cache: 'no-store', signal: AbortSignal.timeout(20000)});
+    if (!response.ok) throw Error('HTTP ' + response.status);
+    const text = (await response.text()).trim();
+    if (!/^#EXTM3U(?:\s|$)/i.test(text)) throw Error('Playlist THTT không hợp lệ');
+    const entries = parseM3U(text, footballFeed);
+    if (/^#EXTINF/im.test(text) && !entries.length) throw Error('Playlist THTT thiếu URL');
+    const next = new Map();
+    for (const entry of entries) {
+      if (!entry.name.includes('⚽') || next.has(entry.url)) continue;
+      next.set(entry.url, {...entry, group: footballGroup, sourceId: 'thtt', sourceName: 'THTT', key: 'thtt:' + entry.url});
+    }
+    const updated = [...next.values()];
+    if (JSON.stringify(updated) === JSON.stringify(matches)) return;
+    matches = updated;
+    try { localStorage.setItem(footballCache, JSON.stringify(matches)); } catch {}
+    rebuild();
+    renderAll();
+  } catch (error) {
+    console.info('Chưa cập nhật được lịch THTT.', error.message);
+  } finally {
+    refreshingMatches = false;
+  }
+}
+
+function rebuild(){channels=[];for(const source of sources.filter(source => source.enabled !== false))for(let i=0;i<source.items.length;i++){const item=source.items[i];if(isHttpLink(item.url))channels.push({...item,sourceId:source.id,sourceName:source.name,key:source.id+':'+i});}
+  const catalogUrls = new Set(channels.map(item => item.url));
+  for (const match of matches) if (!catalogUrls.has(match.url)) channels.push(match);
+  queuePreviews();
+}
+function groups(){const counts=new Map();channels.forEach(c=>counts.set(c.group,(counts.get(c.group)||0)+1));counts.set(footballGroup,matches.length);return [...counts].sort((a,b)=>a[0].localeCompare(b[0],'vi'));}
 function counts(){return{all:channels.length,favorites:channels.filter(c=>favorites.has(c.url)).length};}
 function chooseFilter(newFilter){filter=newFilter;renderNav();renderList();$('mobileCategory').value=filter;}
 function renderNav(){const cnt=counts();const sel=$('mobileCategory');sel.replaceChildren();
@@ -307,7 +359,7 @@ function channelThumbnail(channel) {
   return tile;
 }
 function renderList(){previewTiles.clear();const q=query.trim().toLocaleLowerCase('vi');let result=channels;
-  if(filter==='signal')result=result.filter(c=>previews.get(c.url)?.status==='ok');else if(filter==='no-signal')result=result.filter(c=>previews.get(c.url)?.status==='error');else if(filter==='favorites')result=result.filter(c=>favorites.has(c.url));else if(filter.startsWith('group:'))result=result.filter(c=>c.group===filter.slice(6));
+  if(filter==='signal')result=result.filter(c=>previews.get(c.url)?.status==='ok');else if(filter==='no-signal')result=result.filter(c=>previews.get(c.url)?.status==='error');else if(filter==='favorites')result=result.filter(c=>favorites.has(c.url));else if(filter==='group:'+footballGroup)result=matches;else if(filter.startsWith('group:'))result=result.filter(c=>c.group===filter.slice(6));
   if(q)result=result.filter(c=>(c.name+' '+c.group+' '+c.sourceName).toLocaleLowerCase('vi').includes(q));
   $('resultCount').textContent=result.length.toLocaleString('vi-VN');const list=$('channelsList');list.replaceChildren();
   if(!result.length){const empty=document.createElement('div');empty.className='empty-list';const h=document.createElement('strong');h.textContent=channels.length?'Không tìm thấy kênh phù hợp':'Thư viện còn trống';const p=document.createElement('div');p.textContent=channels.length?'Hãy thử nhóm khác hoặc thay đổi từ khóa tìm kiếm.':'Nhấn “＋ Thêm nguồn” để nhập M3U, JSON hoặc link stream.';if(filter==='signal'){h.textContent='Chưa tìm thấy kênh có tín hiệu phù hợp';p.textContent='Kênh lấy được hình sẽ xuất hiện ở đây.';}if(filter==='no-signal'){h.textContent='Chưa tìm thấy kênh No signal phù hợp';p.textContent='Các kênh không lấy được hình trong lần kiểm tra đầu sẽ xuất hiện ở đây.';}if(sources.length && sources.every(source => source.enabled === false)){h.textContent='Tất cả nguồn phát đang tắt';p.textContent='Mở Quản lý nguồn phát để bật lại nguồn bạn muốn xem.';}empty.append(h,p);list.append(empty);return;}
@@ -460,7 +512,15 @@ if(initialUrl&&safeUrl(initialUrl)){
 }
 async function loadGithubDefault(){
   try {
-    const parsed = parseJSON(window.bundledChannels);
+    const catalogURL = 'https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/iptv_channels_grouped.json';
+    let catalog;
+    try {
+      catalog = JSON.parse(await loadRemote(catalogURL));
+    } catch (error) {
+      if (sources.some(source => source.origin === 'github:channels.json' && source.items.length)) return;
+      catalog = window.bundledChannels;
+    }
+    const parsed = parseJSON(catalog, catalogURL);
     if (!parsed.length) return;
     const origin='github:channels.json';const existing=sources.find(s=>s.origin===origin);
     if(existing){existing.items=parsed;existing.name='Danh sách mặc định từ GitHub';rebuild();persist();renderAll();}
@@ -468,6 +528,8 @@ async function loadGithubDefault(){
   }catch(e){console.info('Không tìm thấy channels.json mặc định hoặc dữ liệu không hợp lệ.',e.message);}
 }
 loadGithubDefault();
+refreshMatches();
+setInterval(refreshMatches, 5 * 60 * 1000);
 $('checkUpdate').onclick = () => window.webkit.messageHandlers.checkUpdate.postMessage('check');
 const options = $('options'), videoElement = $('video');
 $('openOptions').onclick = () => options.showModal();
