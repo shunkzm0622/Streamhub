@@ -155,6 +155,15 @@ function parseJSON(input,base){
     if(typeof node!=='object')return;
     if(visited.has(node))return;visited.add(node);
     if(Array.isArray(node)){node.forEach((item,i)=>descend(item,typeof item==='string'?path:path,depth+1));return;}
+    if (Array.isArray(node.servers)) {
+      for (const server of node.servers) {
+        if (!isHttpLink(server?.url)) continue;
+        const name = node.servers.length > 1 ? node.name + ' · ' + server.name : node.name;
+        const item = channelObj({...node, name, url:server.url}, base);
+        if (item) output.push(item);
+      }
+      return;
+    }
     const linkKey=urlFieldKeys.find(k=>typeof node[k]==='string'&&isHttpLink(node[k]));
     if(linkKey){const url=node[linkKey];const name=firstText(node,['name','title','channel_name','channelName','channel','label','camLocation','location','description'])||path||lastName(url);
       const group=firstText(node,groupKeys)||'JSON';
@@ -172,7 +181,7 @@ function parseContent(text,base){const trimmed=text.replace(/^\uFEFF/,'').trim()
 }
 function addSource(name,items,meta={}){if(!items.length)throw Error('Không tìm thấy kênh có URL HTTP/HTTPS hợp lệ. Kiểm tra cấu trúc playlist/JSON.');
   const source={id:uniqueId(),enabled:true,name:String(name||'Nguồn mới').slice(0,140),created:Date.now(),origin:meta.origin||'',items};sources.push(source);rebuild();persist();renderAll();showToast(`Đã thêm ${items.length.toLocaleString('vi-VN')} kênh từ ${source.name}.`);return source;}
-const footballFeed = 'https://thtt.pages.dev/tttt.m3u';
+const feedIndex = 'https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/feeds.json';
 const footballGroup = 'Bóng đá trực tiếp';
 const footballCache = 'streamhub.thtt.v1';
 let matches = safeGet(footballCache, []);
@@ -183,6 +192,10 @@ async function refreshMatches() {
   if (refreshingMatches) return;
   refreshingMatches = true;
   try {
+    const config = await fetch(feedIndex, {cache:'no-store', signal:AbortSignal.timeout(15000)});
+    if (!config.ok) throw Error('HTTP ' + config.status);
+    const footballFeed = (await config.json()).football;
+    if (!isHttpLink(footballFeed)) throw Error('Nguồn THTT không hợp lệ');
     const response = await fetch(footballFeed, {cache: 'no-store', signal: AbortSignal.timeout(20000)});
     if (!response.ok) throw Error('HTTP ' + response.status);
     const text = (await response.text()).trim();
@@ -526,7 +539,7 @@ async function loadGithubDefault(){
   // Chỉ thử ở web thật, không dùng khi mở trực tiếp file:// hoặc about:blank.
   if(!/^https?:$/.test(location.protocol))return;
   try{
-    const res=await fetch('./channels.json',{cache:'no-store'});
+    const res=await fetch('https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/iptv_channels_grouped.json',{cache:'no-store'});
     if(!res.ok)return;const parsed=parseContent(await res.text(),res.url);if(!parsed.length)return;
     const origin='github:channels.json';const existing=sources.find(s=>s.origin===origin);
     if(existing){existing.items=parsed;existing.name='Danh sách mặc định từ GitHub';rebuild();persist();renderAll();}

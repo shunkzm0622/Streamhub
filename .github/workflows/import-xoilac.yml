@@ -1,9 +1,5 @@
 name: Import Xoilac channels
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/import-xoilac.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,43 +16,18 @@ jobs:
         with:
           ref: main
       - name: Fetch and merge JSON
-        env:
-          SOURCE_URL: https://pub-5ead3f4154b54b7d8fb7e59d5ce390d1.r2.dev/xoilac.json
         run: |
+          export SOURCE_URL="$(node -p 'require("./feeds.json").xoilac')"
           curl --fail --silent --show-error --location --max-time 40 --max-filesize 20000000 "$SOURCE_URL" -o /tmp/xoilac.json
-          node <<'NODE'
-          const fs = require('node:fs');
-          const base = process.env.SOURCE_URL;
-          const html = fs.readFileSync('index.html', 'utf8');
-          const fields = html.slice(html.indexOf('const urlFieldKeys ='), html.indexOf('let sources ='));
-          const parser = html.slice(html.indexOf('function isHttpLink('), html.indexOf('function addSource('));
-          if (!fields.includes('const groupKeys') || !parser.includes('function parseJSON(')) throw Error('Parser anchors missing');
-          const parse = new Function(fields + parser + '; return parseJSON;')();
-          const remote = JSON.parse(fs.readFileSync('/tmp/xoilac.json', 'utf8').replace(/^\uFEFF/, ''));
-          const incoming = parse(remote, base).filter(x => x.kind !== 'image' && x.url !== base && !/\.json(?:[?#]|$)/i.test(x.url));
-          if (!incoming.length) throw Error('No valid video entries; channels.json unchanged');
-          const existing = JSON.parse(fs.readFileSync('channels.json', 'utf8'));
-          if (!Array.isArray(existing)) throw Error('Unexpected channels.json schema');
-          const seen = new Set(existing.map(x => x.url));
-          const added = [];
-          for (const item of incoming) {
-            if (seen.has(item.url)) continue;
-            seen.add(item.url);
-            const row = {url: item.url, group: item.group === 'JSON' || item.group === 'Khác' ? 'Xoilac' : item.group, name: item.name};
-            if (item.logo) row.logo = item.logo;
-            added.push(row);
-          }
-          console.log(JSON.stringify({before: existing.length, parsed: incoming.length, added: added.length, after: existing.length + added.length}));
-          if (added.length) fs.writeFileSync('channels.json', JSON.stringify(existing.concat(added), null, 2) + '\n');
-          NODE
+          node scripts/import-xoilac.cjs
       - name: Commit merged list
         run: |
-          if git diff --quiet -- channels.json; then
+          if git diff --quiet -- iptv_channels_grouped.json channels.json; then
             echo "No new channels."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add channels.json
+          git add iptv_channels_grouped.json channels.json
           git commit -m 'Add Xoilac channels to main catalog'
           git push origin HEAD:main
