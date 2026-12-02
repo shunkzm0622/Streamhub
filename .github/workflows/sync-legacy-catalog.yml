@@ -1,0 +1,43 @@
+name: Sync catalog for installed iOS builds
+on:
+  push:
+    branches: [main]
+    paths:
+      - iptv_channels_grouped.json
+      - .github/workflows/sync-legacy-catalog.yml
+  workflow_run:
+    workflows: [Import Xoilac channels]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-legacy-catalog
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update catalog URLs embedded in older apps
+        shell: bash
+        run: |
+          set -euo pipefail
+          catalog=iptv_channels_grouped.json
+          jq -e 'type == "array" and length > 0 and all(.[]; (.id | length) > 0 and (.servers | length) > 0)' "$catalog" >/dev/null
+          cp "$catalog" "$RUNNER_TEMP/$catalog"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for branch in ios-ipa ios-webview-update ios-native-swiftui ios-soft-update; do
+            git fetch --depth=1 origin "refs/heads/$branch"
+            git switch --detach FETCH_HEAD
+            cp "$RUNNER_TEMP/$catalog" "$catalog"
+            if git diff --quiet -- "$catalog"; then continue; fi
+            git add -- "$catalog"
+            git commit -m 'Sync legacy catalog from main'
+            git push origin "HEAD:refs/heads/$branch"
+          done

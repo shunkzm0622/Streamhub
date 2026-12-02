@@ -10,3 +10,5 @@ Danh sách mặc định dùng chung là [iptv_channels_grouped.json](./iptv_cha
 | [Lịch phát THTT](https://thtt.pages.dev/tttt.m3u) | Web tải khi mở và mỗi 5 phút. Danh mục **Bóng đá trực tiếp** hiển thị các mục ⚽ theo thứ tự của nguồn. Nếu tải lỗi, web giữ lịch gần nhất. |
 
 Đường dẫn THTT và Xoilac được quản lý tại [feeds.json](./feeds.json).
+
+Các ứng dụng đã cài có thể vẫn đọc đường dẫn của nhánh iOS cũ. Workflow **Sync catalog for installed iOS builds** tự sao chép danh sách từ `main` đến các đường dẫn đó sau mỗi lần sửa danh sách hoặc nhập Xoilac thành công.
