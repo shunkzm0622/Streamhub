@@ -1,7 +1,10 @@
-name: Build Shun Entertainment IPA
+name: Build Shun WebView IPA
 on:
   push:
-    branches: [ios-ipa]
+    branches: [ios-webview-update]
+    paths-ignore:
+      - 'App/Web/**'
+      - 'iptv_channels_grouped.json'
   workflow_dispatch:
 permissions:
   contents: write
@@ -77,7 +80,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="ios-build-$GITHUB_RUN_NUMBER"
+          tag="ios-webview-$GITHUB_RUN_NUMBER"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" ShunEntertainment-unsigned.ipa web-update.json --clobber
           else
