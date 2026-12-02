@@ -2,14 +2,30 @@ name: Build Shun WebView IPA
 on:
   push:
     branches: [ios-webview-update]
-    paths-ignore:
-      - 'App/Web/**'
-      - 'iptv_channels_grouped.json'
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
+  classify:
+    runs-on: ubuntu-latest
+    outputs:
+      web_only: ${{ steps.diff.outputs.web_only }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -q . && ! git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -Ev '^(App/Web/|iptv_channels_grouped\.json$)' | grep -q .; then
+            echo 'web_only=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'web_only=false' >> "$GITHUB_OUTPUT"
+          fi
   build-ipa:
+    needs: classify
+    if: needs.classify.outputs.web_only != 'true'
     runs-on: macos-15
     timeout-minutes: 25
     steps:
@@ -85,4 +101,56 @@ jobs:
             gh release upload "$tag" ShunEntertainment-unsigned.ipa web-update.json --clobber
           else
             gh release create "$tag" ShunEntertainment-unsigned.ipa web-update.json --target "$GITHUB_SHA" --title "Shun Entertainment iOS · Build $GITHUB_RUN_NUMBER" --notes "IPA chưa ký dành cho ESign hoặc Feather." --latest=false
+          fi
+
+  publish-web:
+    needs: classify
+    if: needs.classify.outputs.web_only == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle the grouped iOS channel catalog
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, pathlib
+          catalog = json.loads(pathlib.Path("iptv_channels_grouped.json").read_text())
+          assert isinstance(catalog, list) and catalog and all(row.get("servers") and all(s.get("url") for s in row["servers"]) for row in catalog)
+          pathlib.Path("App/Web/channels.js").write_text("window.bundledChannels = " + json.dumps(catalog, ensure_ascii=False) + ";")
+          PYTHON
+      - name: Bundle MPEG-DASH player for IPA and web updates
+        run: |
+          npm pack --ignore-scripts dashjs@5.3.0 --pack-destination "$RUNNER_TEMP"
+          tar -xOf "$RUNNER_TEMP/dashjs-5.3.0.tgz" package/dist/modern/umd/dash.all.min.js > "$RUNNER_TEMP/dash-player.js"
+          node --check "$RUNNER_TEMP/dash-player.js"
+          python3 - <<'PY'
+          import base64, os, pathlib
+          html = pathlib.Path("App/Web/index.html")
+          source = html.read_text()
+          url = "https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/umd/dash.all.min.js"
+          assert source.count(url) == 1
+          player = (pathlib.Path(os.environ["RUNNER_TEMP"]) / "dash-player.js").read_bytes()
+          assert len(player) > 100000
+          html.write_text(source.replace(url, "data:text/javascript;base64," + base64.b64encode(player).decode()))
+          PY
+      - name: Package web update
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          web = pathlib.Path("App/Web")
+          paths = subprocess.check_output(["git","ls-files","App","ShunEntertainment.xcodeproj"]).decode().splitlines()
+          digest = hashlib.sha256()
+          for name in sorted(p for p in paths if not p.startswith("App/Web/")):
+              digest.update(name.encode() + b"\0" + hashlib.sha256(pathlib.Path(name).read_bytes()).digest())
+          payload = {"native":digest.hexdigest(),"build":int(os.environ["GITHUB_RUN_NUMBER"]),"html":(web/"index.html").read_text(),"channels":(web/"channels.js").read_text()}
+          pathlib.Path("web-update.json").write_text(json.dumps(payload,ensure_ascii=False))
+          PY
+      - name: Publish web-only release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="ios-webview-$GITHUB_RUN_NUMBER"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" web-update.json --clobber
+          else
+            gh release create "$tag" web-update.json --target "$GITHUB_SHA" --title "Shun WebView · Web $GITHUB_RUN_NUMBER" --notes "Web-only update; compatible native build required." --latest=false
           fi
