@@ -32,9 +32,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Bundle the grouped iOS channel catalog
         run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/iptv_channels_grouped.json -o "$RUNNER_TEMP/main-catalog.json"
           python3 - <<'PYTHON'
           import json, os, pathlib
-          catalog = json.loads(pathlib.Path("iptv_channels_grouped.json").read_text())
+          catalog = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "main-catalog.json").read_text())
           assert isinstance(catalog, list) and catalog and all(row.get("servers") and all(s.get("url") for s in row["servers"]) for row in catalog)
           pathlib.Path("App/Web/channels.js").write_text("window.bundledChannels = " + json.dumps(catalog, ensure_ascii=False) + ";")
           PYTHON
@@ -111,9 +112,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Bundle the grouped iOS channel catalog
         run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/iptv_channels_grouped.json -o "$RUNNER_TEMP/main-catalog.json"
           python3 - <<'PYTHON'
           import json, os, pathlib
-          catalog = json.loads(pathlib.Path("iptv_channels_grouped.json").read_text())
+          catalog = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "main-catalog.json").read_text())
           assert isinstance(catalog, list) and catalog and all(row.get("servers") and all(s.get("url") for s in row["servers"]) for row in catalog)
           pathlib.Path("App/Web/channels.js").write_text("window.bundledChannels = " + json.dumps(catalog, ensure_ascii=False) + ";")
           PYTHON
