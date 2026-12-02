@@ -1,7 +1,7 @@
-name: Build Shun Native IPA
+name: Build Shun Soft IPA
 on:
   push:
-    branches: [ios-native-swiftui]
+    branches: [ios-soft-update]
     paths-ignore:
       - native-ui.json
       - iptv_channels_grouped.json
@@ -32,21 +32,21 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :DTPlatformName' "$app/Info.plist")" = iphoneos
           mkdir -p package/Payload
           ditto "$app" package/Payload/ShunEntertainment.app
-          (cd package && /usr/bin/zip -qry ../ShunNative-unsigned.ipa Payload)
-          unzip -tq ShunNative-unsigned.ipa
+          (cd package && /usr/bin/zip -qry ../ShunSoft-unsigned.ipa Payload)
+          unzip -tq ShunSoft-unsigned.ipa
       - uses: actions/upload-artifact@v4
         with:
-          name: ShunNative-unsigned-IPA
-          path: ShunNative-unsigned.ipa
+          name: ShunSoft-unsigned-IPA
+          path: ShunSoft-unsigned.ipa
           if-no-files-found: error
 
       - name: Publish downloadable iOS build
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="ios-native-$GITHUB_RUN_NUMBER"
+          tag="ios-soft-$GITHUB_RUN_NUMBER"
           if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" ShunNative-unsigned.ipa --clobber
+            gh release upload "$tag" ShunSoft-unsigned.ipa --clobber
           else
-            gh release create "$tag" ShunNative-unsigned.ipa --target "$GITHUB_SHA" --title "Shun Native SwiftUI · Build $GITHUB_RUN_NUMBER" --notes "IPA chưa ký dành cho ESign hoặc Feather." --latest=false
+            gh release create "$tag" ShunSoft-unsigned.ipa --target "$GITHUB_SHA" --title "Shun Soft SwiftUI · Build $GITHUB_RUN_NUMBER" --notes "IPA chưa ký dành cho ESign hoặc Feather." --latest=false
           fi
