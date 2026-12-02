@@ -213,6 +213,7 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
         try fm.moveItem(at: stage, to: dir)
         UserDefaults.standard.set(update.build, forKey: "webBuild")
         restoreWebUpdate()
+        stopFallback()
         openPlayer()
     }
 
@@ -227,10 +228,9 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
         let prerelease: Bool
         let assets: [Asset]
         var build: Int? {
-            let prefix = "ios-build-"
+            let prefix = "ios-webview-"
             guard !draft, !prerelease, tag_name.hasPrefix(prefix),
-                  assets.contains(where: { $0.name == "web-update.json" }),
-                  assets.contains(where: { $0.name == "ShunEntertainment-unsigned.ipa" }) else { return nil }
+                  assets.contains(where: { $0.name == "web-update.json" }) else { return nil }
             return Int(tag_name.dropFirst(prefix.count))
         }
     }
@@ -258,8 +258,7 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
             let releases = try JSONDecoder().decode([Release].self, from: data)
             guard let release = releases.filter({ $0.build != nil }).max(by: { ($0.build ?? 0) < ($1.build ?? 0) }),
                   let latest = release.build,
-                  let payloadURL = release.assets.first(where: { $0.name == "web-update.json" })?.browser_download_url,
-                  let ipaURL = release.assets.first(where: { $0.name == "ShunEntertainment-unsigned.ipa" })?.browser_download_url else {
+                  let payloadURL = release.assets.first(where: { $0.name == "web-update.json" })?.browser_download_url else {
                 status("GitHub chưa có bản phát hành iOS đủ tệp."); return
             }
             guard latest > activeBuild else { status("Bạn đang dùng build \(activeBuild), đã cập nhật."); return }
@@ -271,6 +270,9 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
             if !nativeID.isEmpty && update.native == nativeID {
                 try apply(update)
                 return
+            }
+            guard let ipaURL = release.assets.first(where: { $0.name == "ShunEntertainment-unsigned.ipa" })?.browser_download_url else {
+                status("Gói web không tương thích với phiên bản iOS hiện tại."); return
             }
             status("Bản mới thay đổi phần iOS. Đang tải IPA để ký…")
             let (temp, result) = try await URLSession.shared.download(from: ipaURL)
