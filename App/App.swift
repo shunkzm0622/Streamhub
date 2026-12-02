@@ -106,9 +106,9 @@ struct Television: View {
                 let (data, response) = try await URLSession.shared.data(for: URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20))
                 guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
                 let releases = try JSONDecoder().decode([NativeRelease].self, from: data)
-                for release in releases where !release.draft && !release.prerelease && release.tag_name.hasPrefix("ios-native-") {
-                    guard let build = Int(release.tag_name.dropFirst("ios-native-".count)), build > best,
-                          let asset = release.assets.first(where: { $0.name == "ShunNative-unsigned.ipa" }) else { continue }
+                for release in releases where !release.draft && !release.prerelease && release.tag_name.hasPrefix("ios-soft-") {
+                    guard let build = Int(release.tag_name.dropFirst("ios-soft-".count)), build > best,
+                          let asset = release.assets.first(where: { $0.name == "ShunSoft-unsigned.ipa" }) else { continue }
                     best = build
                     download = asset.browser_download_url
                 }
@@ -141,16 +141,74 @@ struct Television: View {
     @State private var fullscreen = false
     @State private var style = ChannelStyle()
     @AppStorage("nativeChannelStyle.v1") private var cachedStyle = Data()
-    @MainActor private func refreshStyle(manual: Bool) async {
+    @State private var softUpdating = false
+    @AppStorage("softLastCheck") private var softLastCheck = 0.0
+    @AppStorage("softCurrentPackage") private var softCurrentPackage = Data()
+    @AppStorage("softPreviousPackage") private var softPreviousPackage = Data()
+    private struct SoftPackage: Codable {
+        let catalog: Data
+        let style: Data
+    }
+    private func applySoft(_ package: SoftPackage) throws {
+        let rows = try decode(package.catalog)
+        let appearance = try ChannelStyle.read(package.style)
+        catalog = rows
+        style = appearance
+        if !group.isEmpty && !rows.contains(where: { $0.group == group }) { group = "" }
+    }
+    private func fetchSoftFile(_ name: String) async throws -> Data {
+        let url = URL(string: "https://raw.githubusercontent.com/shunkzm0622/Streamhub/ios-soft-update/" + name)!
+        let (data, response) = try await URLSession.shared.data(for: URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20))
+        guard (response as? HTTPURLResponse)?.statusCode == 200, !data.isEmpty, data.count <= 20_000_000 else { throw URLError(.badServerResponse) }
+        return data
+    }
+    @MainActor private func softUpdate(manual: Bool) async {
+        guard !softUpdating else { return }
+        softUpdating = true
+        defer { softUpdating = false }
         do {
-            let url = URL(string:"https://raw.githubusercontent.com/shunkzm0622/Streamhub/ios-native-swiftui/native-ui.json")!
-            let (data, response) = try await URLSession.shared.data(for: URLRequest(url:url, cachePolicy:.reloadIgnoringLocalCacheData, timeoutInterval:12))
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-            let updated = try ChannelStyle.read(data)
-            cachedStyle = data
-            style = updated
-            if manual { message = "Đã áp dụng cấu hình giao diện." }
-        } catch { if manual { message = "Chưa cập nhật được giao diện. " + error.localizedDescription } }
+            async let channels = fetchSoftFile("iptv_channels_grouped.json")
+            async let appearance = fetchSoftFile("native-ui.json")
+            let package = try await SoftPackage(catalog: channels, style: appearance)
+            let rows = try decode(package.catalog)
+            _ = try ChannelStyle.read(package.style)
+            guard Set(rows.map(\.id)).count == rows.count else { throw URLError(.cannotParseResponse) }
+            let encoded = try JSONEncoder().encode(package)
+            if let current = try? JSONDecoder().decode(SoftPackage.self, from: softCurrentPackage),
+               current.catalog == package.catalog && current.style == package.style {
+                softLastCheck = Date().timeIntervalSince1970
+                if manual { message = "Bạn đang dùng cấu hình và danh sách mới nhất." }
+                return
+            }
+            if !softCurrentPackage.isEmpty {
+                softPreviousPackage = softCurrentPackage
+            } else if let oldCatalog = try? Data(contentsOf: cache),
+                      let oldStyle = try? JSONEncoder().encode(style),
+                      (try? decode(oldCatalog)) != nil {
+                softPreviousPackage = (try? JSONEncoder().encode(SoftPackage(catalog: oldCatalog, style: oldStyle))) ?? Data()
+            } else if let bundled = Bundle.main.url(forResource: "stations", withExtension: "json", subdirectory: "Web"),
+                      let oldCatalog = try? Data(contentsOf: bundled),
+                      let oldStyle = try? JSONEncoder().encode(style) {
+                softPreviousPackage = (try? JSONEncoder().encode(SoftPackage(catalog: oldCatalog, style: oldStyle))) ?? Data()
+            }
+            try applySoft(package)
+            softCurrentPackage = encoded
+            softLastCheck = Date().timeIntervalSince1970
+            if manual { message = "Đã cập nhật giao diện và \\(rows.count) kênh." }
+        } catch {
+            if manual { message = "Cập nhật thất bại. Giữ nguyên dữ liệu hiện tại. " + error.localizedDescription }
+        }
+    }
+    @MainActor private func rollbackSoft() {
+        guard !softUpdating else { return }
+        do {
+            let previous = try JSONDecoder().decode(SoftPackage.self, from: softPreviousPackage)
+            try applySoft(previous)
+            softCurrentPackage = softPreviousPackage
+            softPreviousPackage = Data()
+            softLastCheck = Date().timeIntervalSince1970
+            message = "Đã khôi phục cấu hình trước."
+        } catch { message = "Không thể khôi phục: " + error.localizedDescription }
     }
     @ViewBuilder private var browser: some View {
             HStack(spacing:8) {
@@ -173,8 +231,8 @@ struct Television: View {
                     Button(latestIPA == nil ? "Kiểm tra cập nhật ứng dụng" : "Tải Build \(latestBuild)") {
                         if latestIPA != nil { showUpdate = true } else { Task { await checkUpdate(manual: true) } }
                     }.disabled(checking)
-                    Button("Cập nhật giao diện") { Task { await refreshStyle(manual: true) } }
-                    Button("Cập nhật danh sách") { Task { await refresh() } }
+                    Button(softUpdating ? "Đang cập nhật…" : "Cập nhật") { Task { await softUpdate(manual: true) } }.disabled(softUpdating)
+                    Button("Khôi phục bản trước") { rollbackSoft() }.disabled(softUpdating || softPreviousPackage.isEmpty)
                 } label: { Image(systemName:latestIPA == nil ? "ellipsis.circle" : "arrow.down.circle.fill").frame(width:38,height:44).controlChip() }
             }.padding(.horizontal,10).padding(.vertical,6).background(Color(red:0.06,green:0.10,blue:0.16))
             HStack {
@@ -184,7 +242,7 @@ struct Television: View {
                     Button("Tất cả danh mục") { group = "" }
                     ForEach(Set(catalog.map(\.group)).sorted(),id:\.self) { item in Button(item) { group = item } }
                 } label: { Label(group.isEmpty ? "Danh mục" : group,systemImage:"line.3.horizontal.decrease.circle").lineLimit(1) }
-                Button { Task { await refresh() } } label: { Image(systemName:"arrow.clockwise").frame(width:36,height:44).controlChip() }.accessibilityLabel("Tải lại danh sách")
+                Button { Task { await softUpdate(manual: true) } } label: { Image(systemName:"arrow.clockwise").frame(width:36,height:44).controlChip() }.disabled(softUpdating).accessibilityLabel("Cập nhật giao diện và danh sách")
             }.padding(.horizontal,10).padding(.vertical,4)
             let saved = favorites
             ScrollView {
@@ -202,17 +260,6 @@ struct Television: View {
                 }.padding(12)
             }
 
-    }
-    private func refresh() async {
-        do {
-            let url = URL(string:"https://raw.githubusercontent.com/shunkzm0622/Streamhub/ios-native-swiftui/iptv_channels_grouped.json")!
-            let (data, response) = try await URLSession.shared.data(from: url)
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-            let updated = try decode(data)
-            try data.write(to: cache, options: .atomic)
-            catalog = updated
-            message = "Đã cập nhật \(updated.count) kênh."
-        } catch { message = error.localizedDescription }
     }
     var body: some View {
         GeometryReader { geometry in
@@ -244,7 +291,8 @@ struct Television: View {
                 else if let url = Bundle.main.url(forResource:"stations",withExtension:"json",subdirectory:"Web") { catalog = try decode(Data(contentsOf:url)) }
             } catch { message = error.localizedDescription }
             if let stored = try? ChannelStyle.read(cachedStyle) { style = stored }
-            await refreshStyle(manual: false)
+            if let saved = try? JSONDecoder().decode(SoftPackage.self, from: softCurrentPackage) { try? applySoft(saved) }
+            if Date().timeIntervalSince1970 - softLastCheck >= 86400 { await softUpdate(manual: false) }
             await checkUpdate(manual: false)
         }.confirmationDialog("Shun Native Build \(latestBuild)", isPresented:$showUpdate, titleVisibility:.visible) {
             if let url = latestIPA { Link("Tải IPA từ GitHub", destination:url) }
