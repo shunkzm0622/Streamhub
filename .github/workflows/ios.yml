@@ -11,6 +11,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Bundle catalog from main
+        run: |
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/iptv_channels_grouped.json' -o "$RUNNER_TEMP/catalog.json"
+          node -e 'const fs=require("fs"); const rows=JSON.parse(fs.readFileSync(process.argv[1])); if (!rows.length) throw Error("Empty catalog"); fs.writeFileSync("App/Web/channels.js","window.bundledChannels="+JSON.stringify(rows)+";");' "$RUNNER_TEMP/catalog.json"
       - name: Bundle MPEG-DASH player for IPA and web updates
         run: |
           npm pack --ignore-scripts dashjs@5.3.0 --pack-destination "$RUNNER_TEMP"
