@@ -38,6 +38,11 @@
       "mode": "import"
     },
     {
+      "name": "IPTV-org Sports",
+      "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
+      "mode": "import"
+    },
+    {
       "name": "All-In-One IPTV (khanh71)",
       "url": "https://raw.githubusercontent.com/khanh71/All-In-One-IPTV/main/http-iptv.m3u",
       "mode": "import"
