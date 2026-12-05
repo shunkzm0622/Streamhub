@@ -1,6 +1,42 @@
 {
   "https://iptv-org.github.io/iptv/categories/sports.m3u": {
-    "fingerprint": "a4e40be69588cf004150baee2955f2846696db11d54f46b6745e82f938df5e83",
-    "changedAt": "2026-12-04T14:14:54.331Z"
+    "fingerprint": "e92ee4144ec2e967af50ef0bb06be43c95fe60dc392e973ef4fbb7f351973ef8",
+    "changedAt": "2026-12-05T16:25:19.717Z"
+  },
+  "https://pub-5ead3f4154b54b7d8fb7e59d5ce390d1.r2.dev/xoilac.json": {
+    "fingerprint": "efb939c54a9eb32c0e8c840f41e319c264ad50de2d359f306957466a5d3061d2",
+    "changedAt": "2026-12-05T16:25:18.124Z"
+  },
+  "https://thtt.pages.dev/tttt.m3u": {
+    "fingerprint": "80ce55f8f40373270c3612b30a714bc57aefc2b057afe547fc56cfc2c59b355e",
+    "changedAt": "2026-12-05T16:25:18.537Z"
+  },
+  "https://tanphat-qt-tv.tanphat-laser.workers.dev/": {
+    "fingerprint": "f664c2d9192680a08f0a976c6d412489402ccce1a5f1497b8c66d225515ee201",
+    "changedAt": "2026-12-05T16:25:19.002Z"
+  },
+  "https://tanphat-vn-tv.tanphat-laser.workers.dev/": {
+    "fingerprint": "4996193dd8c446eb50d15b08369936935331db1bf315c96a2a087ccc524f9585",
+    "changedAt": "2026-12-05T16:25:19.178Z"
+  },
+  "https://raw.githubusercontent.com/giangnam0201/All-In-One-IPTV/refs/heads/main/channels.m3u": {
+    "fingerprint": "e2285fa7deb8686b684cf93e83462d8f8318cd8b74d6a8e563e7d3cd4c70a94b",
+    "changedAt": "2026-12-05T16:25:19.323Z"
+  },
+  "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/vmttv": {
+    "fingerprint": "e2285fa7deb8686b684cf93e83462d8f8318cd8b74d6a8e563e7d3cd4c70a94b",
+    "changedAt": "2026-12-05T16:25:19.454Z"
+  },
+  "https://iptv-org.github.io/iptv/countries/vn.m3u": {
+    "fingerprint": "a0c82dc8bfa935d33c71943f29cd403b1071709e22b10a93d429281399163bb5",
+    "changedAt": "2026-12-05T16:25:19.582Z"
+  },
+  "https://raw.githubusercontent.com/khanh71/All-In-One-IPTV/main/http-iptv.m3u": {
+    "fingerprint": "e22c7a716ad9322cfd4fecbbf9d268b80e8779495ba5fd5e9a3b792ecc5a07a3",
+    "changedAt": "2026-12-05T16:25:19.868Z"
+  },
+  "https://dl.dropboxusercontent.com/s/o5vygit34v9ryly71gam4/coban66.m3u?rlkey=auyoon54hfubajt16nc7u7dbn&dl=0": {
+    "fingerprint": "569c485d1b09597daa548d0aede27ee11dd521fa85f745bcccc18bacac55e3dd",
+    "changedAt": "2026-12-05T16:25:20.354Z"
   }
 }
