@@ -1,4 +1,5 @@
 const fs = require('node:fs');
+const groupCatalog = require('./group-catalog.cjs');
 const [base, file, mode = 'import'] = process.argv.slice(2);
 const html = fs.readFileSync('index.html', 'utf8');
 const fields = html.slice(html.indexOf('const urlFieldKeys ='), html.indexOf('let sources ='));
@@ -40,7 +41,7 @@ for (const item of incoming) {
   added.push({name:item.name, group, logo:item.logo, url:item.url});
 }
 if (added.length) {
-  fs.writeFileSync(target, JSON.stringify(catalog) + '\n');
+  fs.writeFileSync(target, JSON.stringify(groupCatalog(catalog)) + '\n');
   const legacy = JSON.parse(fs.readFileSync('channels.json'));
   fs.writeFileSync('channels.json', JSON.stringify([...legacy, ...added], null, 2) + '\n');
 }

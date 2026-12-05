@@ -238,8 +238,8 @@ const approvedChannelNames = new Map([
   ['HTV Sports (1080p)', ['HTV Thể Thao', '1080p']],
   ['QPVN HD', ['QPVN', 'HD']],
   ['Da Vinci HD', ['Da Vinci', 'HD']],
-  ['ON Sports HD (720p)', ['On Sports 50fps', 'HD · 720p']],
-  ['ON Sports+ (720p)', ['On Sports + 50fps', '720p']],
+  ['ON Sports HD (720p)', ['ON Sports', 'HD · 720p']],
+  ['ON Sports+ (720p)', ['ON Sports+', '720p']],
   ['H1 - Báo và PTTH Hà Nội', ['H1']],
   ['THVL2 - Báo và PTTH Vĩnh Long', ['THVL2']],
   ['Cần Thơ 2 HD - Báo và PTTH Thành Phố Cần Thơ', ['Cần Thơ 2', 'HD']],
@@ -251,7 +251,7 @@ const approvedChannelNames = new Map([
   ['DISCOVERY CHANNEL', ['Discovery']],
   ['TV5 MONDE', ['TV5Monde']],
   ['Eurosport 1 (1080p)', ['Eurosport 1', '1080p']],
-  ['Fox Sports HD', ['Fox Sports (1080p)', 'HD']],
+  ['Fox Sports HD', ['Fox Sports', 'HD']],
   ['Canal+ Sport (1080p) [Geo-blocked]', ['Canal+ Sport', '1080p · Geo-blocked']],
   ['VTV6 (720p)', ['VTV6', '720p']]
 ]);
@@ -272,8 +272,9 @@ function serverAlias(name, channelNames) {
   const approved = approvedChannelNames.get(base);
   if (!variant && !approved) return null;
   const label = numbered?.[2] || (live && variant === live ? 'Trực tiếp' : matchHD && variant === matchHD ? 'HD' : '');
-  const quality = approved?.[1] || (variant ? channelQualityNames.get(base)?.[1] : '');
-  return {name:approved?.[0] || base, label:[label, quality].filter(Boolean).join(' · ')};
+  const display = channelQualityNames.get(base);
+  const quality = approved?.[1] || display?.[1];
+  return {name:approved?.[0] || display?.[0] || base, label:[label, quality].filter(Boolean).join(' · ')};
 }
 function groupSourceChannels(items) {
   const byName = new Map(), aliases = [], standalone = new Map();
@@ -291,9 +292,9 @@ function groupSourceChannels(items) {
       const [name, quality] = display;
       channel.name = name;
       channel.servers = serversFor(item).map((server, index) =>
-        ({url:server.url, name:(item.servers ? server.name : 'Server ' + (index + 1)) + ' · ' + quality}));
+        ({...server, name:(item.servers ? server.name : 'Server ' + (index + 1)) + ' · ' + quality}));
     }
-    const key = channelNameKey(item.name);
+    const key = channelNameKey(channel.name);
     if (!byName.has(key)) byName.set(key, []);
     byName.get(key).push(channel);
     result.push(channel);
@@ -319,17 +320,18 @@ function groupSourceChannels(items) {
       let name = index === 0 && alias.label ? alias.label : server.name;
       let number = servers.length + 1;
       while (!name || servers.some(existing => channelNameKey(existing.name) === channelNameKey(name))) name = 'Server ' + number++;
-      servers.push({name, url:server.url});
+      servers.push({...server, name});
     }
     channel.servers = servers;
   }
   return result;
 }
+const defaultCatalogOrigin = 'github:channels.json';
 function rebuild(){
   channels = sources.filter(source => source.enabled !== false).flatMap(source => {
     const items = source.items.flatMap((item, index) =>
       isHttpLink(item.url) ? [{...item,sourceId:source.id,sourceName:source.name,key:source.id+':'+index}] : []);
-    return groupSourceChannels(items);
+    return source.origin === defaultCatalogOrigin ? items : groupSourceChannels(items);
   });
   const catalogUrls = new Set(channels.flatMap(channel => serversFor(channel).map(server => server.url)));
   for (const match of matches) if (!catalogUrls.has(match.url)) channels.push(match);
@@ -683,9 +685,9 @@ async function loadGithubDefault(){
   try{
     const res=await fetch('https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/iptv_channels_grouped.json',{cache:'no-store'});
     if(!res.ok)return;const parsed=parseContent(await res.text(),res.url,true);if(!parsed.length)return;
-    const origin='github:channels.json';const existing=sources.find(s=>s.origin===origin);
+    const existing=sources.find(s=>s.origin===defaultCatalogOrigin);
     if(existing){existing.items=parsed;existing.name='Danh sách mặc định từ GitHub';rebuild();persist();renderAll();}
-    else addSource('Danh sách mặc định từ GitHub',parsed,{origin});
+    else addSource('Danh sách mặc định từ GitHub',parsed,{origin:defaultCatalogOrigin});
   }catch(e){console.info('Không tìm thấy channels.json mặc định hoặc dữ liệu không hợp lệ.',e.message);}
 }
 loadGithubDefault();
