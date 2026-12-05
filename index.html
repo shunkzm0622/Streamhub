@@ -232,7 +232,62 @@ async function refreshMatches() {
   }
 }
 
-function rebuild(){channels=[];for(const source of sources.filter(source => source.enabled !== false))for(let i=0;i<source.items.length;i++){const item=source.items[i];if(isHttpLink(item.url))channels.push({...item,sourceId:source.id,sourceName:source.name,key:source.id+':'+i});}
+function serverAlias(name) {
+  const suffix = name.match(/^(.+?)\s*[.·|–-]\s*(Server\s*\d+(?:\s*\([^()]+\))?)$/i);
+  if (suffix) return {name:suffix[1].trim(), label:suffix[2]};
+  if (/^VTV6\s*·\s*Trực Tiếp$/i.test(name)) return {name:'VTV6', label:'Trực tiếp'};
+  if (/^VTV6\s*\(720p\)$/i.test(name)) return {name:'VTV6', label:'720p'};
+  return null;
+}
+function groupSourceChannels(items) {
+  const byName = new Map(), aliases = [], standalone = new Map();
+  const nameKey = name => name.normalize('NFC').toLocaleLowerCase('vi');
+  const result = [];
+  for (const item of items) {
+    const alias = serverAlias(item.name);
+    if (alias) {
+      aliases.push({item, alias});
+      continue;
+    }
+    const channel = {...item};
+    const key = nameKey(item.name);
+    if (!byName.has(key)) byName.set(key, []);
+    byName.get(key).push(channel);
+    result.push(channel);
+  }
+  for (const {item, alias} of aliases) {
+    const key = nameKey(alias.name);
+    const candidates = (byName.get(key) || []).filter(channel => channel.kind === item.kind);
+    const sameGroup = candidates.filter(channel => channel.group === item.group);
+    let channel = sameGroup.length === 1 ? sameGroup[0] : candidates.length === 1 ? candidates[0] : null;
+    const standaloneKey = JSON.stringify([key, item.group, item.kind]);
+    if (!channel) {
+      channel = standalone.get(standaloneKey);
+      if (!channel) {
+        channel = {...item, name:alias.name, servers:[]};
+        standalone.set(standaloneKey, channel);
+        result.push(channel);
+      }
+    }
+    // Copy the server list before adding aliases so disabling or reloading a source can rebuild it.
+    const servers = [...(channel.servers || [{name:'Server 1', url:channel.url}])];
+    for (const [index, server] of serversFor(item).entries()) {
+      if (servers.some(existing => existing.url === server.url)) continue;
+      let name = index === 0 ? alias.label : server.name;
+      let number = servers.length + 1;
+      while (!name || servers.some(existing => nameKey(existing.name) === nameKey(name))) name = 'Server ' + number++;
+      servers.push({name, url:server.url});
+    }
+    channel.servers = servers;
+  }
+  return result;
+}
+function rebuild(){
+  channels = sources.filter(source => source.enabled !== false).flatMap(source => {
+    const items = source.items.flatMap((item, index) =>
+      isHttpLink(item.url) ? [{...item,sourceId:source.id,sourceName:source.name,key:source.id+':'+index}] : []);
+    return groupSourceChannels(items);
+  });
   const catalogUrls = new Set(channels.flatMap(channel => serversFor(channel).map(server => server.url)));
   for (const match of matches) if (!catalogUrls.has(match.url)) channels.push(match);
   queuePreviews();
