@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '0 17 * * 0' # Monday 00:00 in Vietnam
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/rank-servers.cjs
+      - .github/workflows/import-xoilac.yml
 permissions:
   contents: write
 concurrency:
@@ -12,7 +17,7 @@ jobs:
   import:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,16 +36,20 @@ jobs:
             fi
           done < <(jq -r '.references[] | [.name, .url, .mode] | @tsv' feeds.json)
           echo "$failures source checks failed." >> "$GITHUB_STEP_SUMMARY"
+      - name: Prioritize verified streams
+        run: |
+          set -euo pipefail
+          node scripts/rank-servers.cjs | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit merged list
         run: |
           git add iptv_channels_grouped.json channels.json
           if [ -f source-checks.json ]; then git add source-checks.json; fi
+          if [ -f server-health.json ]; then git add server-health.json; fi
           if git diff --cached --quiet; then
             echo "No new channels."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add iptv_channels_grouped.json channels.json
           git commit -m 'Refresh checked Streamhub sources'
           git push origin HEAD:main
