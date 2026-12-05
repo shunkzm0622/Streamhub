@@ -42,6 +42,16 @@
 #serverSelect {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 #serverControl:focus-within {outline:2px solid #6ee6dd}
 #options .option-title {position:sticky;top:0;z-index:1;background:#10192b}
+@media (orientation: landscape) {
+  #stage.landscape-video {
+    position:fixed;
+    inset:0;
+    z-index:50;
+    width:100%;
+    height:100%;
+    background:#000;
+  }
+}
 </style></head>
 <body>
 <div class="app">
@@ -429,7 +439,7 @@ function showMediaInfo() {
   }));
 }
 function clearPlayback(){if(ksAttempt === playbackAttempt) window.webkit?.messageHandlers?.ksFallback?.postMessage({action:'stop'});playbackAttempt++;streamCodec='';dashRepresentation=null;if(photoTimer)clearInterval(photoTimer);photoTimer=null;if(hls){hls.destroy();hls=null;}if(dash){try{dash.reset();}catch{}dash=null;}const v=$('video');v.disableRemotePlayback=false;v.removeAttribute('disableremoteplayback');v.pause();v.removeAttribute('src');v.load();v.hidden=true;const img=$('snapshot');img.hidden=true;img.removeAttribute('src');$('stageError').hidden=true;}
-function stopPlayer(){clearPlayback();active=null;renderServers({});showMediaInfo();$('stagePlaceholder').hidden=false;$('playerCaption').textContent='SẴN SÀNG';$('playerName').textContent='Chưa chọn kênh';$('playerGroup').textContent='Chưa có nguồn phát';$('playerUrl').textContent='Thêm playlist để xem các kênh.';$('playMode').textContent='—';$('playerTag').textContent='Shun Entertainment';renderPlayerButtons();}
+function stopPlayer(){clearPlayback();active=null;$('stage').classList.remove('landscape-video');renderServers({});showMediaInfo();$('stagePlaceholder').hidden=false;$('playerCaption').textContent='SẴN SÀNG';$('playerName').textContent='Chưa chọn kênh';$('playerGroup').textContent='Chưa có nguồn phát';$('playerUrl').textContent='Thêm playlist để xem các kênh.';$('playMode').textContent='—';$('playerTag').textContent='Shun Entertainment';renderPlayerButtons();}
 function renderPlayerButtons(){for(const id of ['retryBtn','favoriteCurrent','copyCurrent','openCurrent','fullscreenBtn'])$(id).disabled=!active;if(active)$('favoriteCurrent').textContent=(favorites.has(active.servers?.[0]?.url || active.url)?'★ Đã yêu thích':'☆ Yêu thích');}
 let ksAttempt = -1;
 function positionKS(action, url = active.url) {
@@ -537,7 +547,7 @@ function renderServers(channel) {
     serverSelect.add(option);
   });
 }
-function playChannel(c, format, streamURL = c.url){clearPlayback();active=c;renderServers(c);showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
+function playChannel(c, format, streamURL = c.url){clearPlayback();active=c;$('stage').classList.toggle('landscape-video', c.kind !== 'image');renderServers(c);showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
   if (c.kind !== 'image' && /^http:/i.test(streamURL) && window.webkit?.messageHandlers?.ksFallback) {
     startKSPlayback(streamURL);
     return;
@@ -703,6 +713,8 @@ const options = $('options');
 function syncPlayerOverlay() {
   if (active && ksAttempt === playbackAttempt) positionKS('layout');
 }
+const stageObserver = new ResizeObserver(syncPlayerOverlay);
+stageObserver.observe($('stage'));
 const modalObserver = new MutationObserver(syncPlayerOverlay);
 modalObserver.observe(options, {attributes:true, attributeFilter:['open']});
 modalObserver.observe($('importModal'), {attributes:true, attributeFilter:['class']});
