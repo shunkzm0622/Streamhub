@@ -432,10 +432,10 @@ function clearPlayback(){if(ksAttempt === playbackAttempt) window.webkit?.messag
 function stopPlayer(){clearPlayback();active=null;renderServers({});showMediaInfo();$('stagePlaceholder').hidden=false;$('playerCaption').textContent='SẴN SÀNG';$('playerName').textContent='Chưa chọn kênh';$('playerGroup').textContent='Chưa có nguồn phát';$('playerUrl').textContent='Thêm playlist để xem các kênh.';$('playMode').textContent='—';$('playerTag').textContent='Shun Entertainment';renderPlayerButtons();}
 function renderPlayerButtons(){for(const id of ['retryBtn','favoriteCurrent','copyCurrent','openCurrent','fullscreenBtn'])$(id).disabled=!active;if(active)$('favoriteCurrent').textContent=(favorites.has(active.servers?.[0]?.url || active.url)?'★ Đã yêu thích':'☆ Yêu thích');}
 let ksAttempt = -1;
-function positionKS(action) {
+function positionKS(action, url = active.url) {
   const covered = $('options').open || $('importModal').classList.contains('open');
   const r = covered ? {x:0,y:0,width:0,height:0} : $('stage').getBoundingClientRect();
-  window.webkit.messageHandlers.ksFallback.postMessage({action,attempt:playbackAttempt,url:active.url,x:r.x,y:r.y,w:r.width,h:r.height});
+  window.webkit.messageHandlers.ksFallback.postMessage({action,attempt:playbackAttempt,url,x:r.x,y:r.y,w:r.width,h:r.height});
 }
 function ksStatus(attempt, message) {
   if (attempt !== playbackAttempt) return;
@@ -448,21 +448,31 @@ function ksStatus(attempt, message) {
 for (const event of ['resize','scroll']) window.addEventListener(event, () => {
   if (active && ksAttempt === playbackAttempt) positionKS('layout');
 }, {passive:true,capture:true});
-function stageError(message){
-  if(active && active.kind !== 'image' && window.webkit?.messageHandlers?.ksFallback) {
-    if (ksAttempt === playbackAttempt) return;
-    ksAttempt = playbackAttempt;
-    inspectedAttempt = playbackAttempt;
-    if (dash) {const old=dash;dash=null;old.reset();}
-    if (hls) {const old=hls;hls=null;old.destroy();}
-    $('video').pause(); $('video').hidden=true;
-    $('video').removeAttribute('src'); $('video').load();
-    $('stageError').hidden=true;
-    $('playerCaption').textContent='ĐANG MỞ BẰNG KSPLAYER';
-    positionKS('play');
+function startKSPlayback(url) {
+  if (ksAttempt === playbackAttempt) return;
+  ksAttempt = playbackAttempt;
+  inspectedAttempt = playbackAttempt;
+  if (dash) {const old=dash;dash=null;old.reset();}
+  if (hls) {const old=hls;hls=null;old.destroy();}
+  const video = $('video');
+  video.pause();
+  video.hidden = true;
+  video.removeAttribute('src');
+  video.load();
+  $('stageError').hidden = true;
+  $('playerCaption').textContent = 'ĐANG MỞ BẰNG KSPLAYER';
+  positionKS('play', url);
+}
+function stageError(message) {
+  if (active && active.kind !== 'image' && window.webkit?.messageHandlers?.ksFallback) {
+    startKSPlayback(active.url);
     return;
   }
-const e=$('stageError');e.textContent=message;e.hidden=false;$('playerCaption').textContent='KHÔNG PHÁT ĐƯỢC';}
+  const error = $('stageError');
+  error.textContent = message;
+  error.hidden = false;
+  $('playerCaption').textContent = 'KHÔNG PHÁT ĐƯỢC';
+}
 function playNative(url){const v=$('video');v.hidden=false;v.src=url;v.load();const result=v.play();if(result?.catch)result.catch(()=>{if(!v.error)showToast('Nếu trình duyệt chặn tự phát, hãy nhấn nút Play trong video.', 'warn');});}
 function isHLS(url){return hlsLike(url)||/\b(?:format|type)=m3u8\b/i.test(url);}
 function prepareDash(media) {
@@ -528,6 +538,10 @@ function renderServers(channel) {
   });
 }
 function playChannel(c, format, streamURL = c.url){clearPlayback();active=c;renderServers(c);showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
+  if (c.kind !== 'image' && /^http:/i.test(streamURL) && window.webkit?.messageHandlers?.ksFallback) {
+    startKSPlayback(streamURL);
+    return;
+  }
   if(location.protocol==='https:'&&c.url.startsWith('http:'))showToast('Nguồn HTTP trên trang HTTPS có thể bị trình duyệt chặn (mixed content). Hãy dùng link HTTPS.', 'warn');
   if(c.kind==='image'){const img=$('snapshot');img.hidden=false;let tick=()=>{if(active?.key!==c.key)return;try{const u=new URL(c.url);u.searchParams.set('_streamhub_ts',Date.now());img.src=u.toString();}catch{img.src=c.url;}};img.onerror=()=>stageError('Không tải được ảnh camera. Có thể link đã hết hạn, bị chặn hoặc yêu cầu cookie/đăng nhập.');img.onload=()=>{showMediaInfo();$('stageError').hidden=true;$('playerCaption').textContent='ĐANG CẬP NHẬT ẢNH';};tick();photoTimer=setInterval(tick,10000);return;}
   let video = $('video');
