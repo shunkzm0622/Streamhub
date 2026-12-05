@@ -232,31 +232,74 @@ async function refreshMatches() {
   }
 }
 
-function serverAlias(name) {
-  const suffix = name.match(/^(.+?)\s*[.·|–-]\s*(Server\s*\d+(?:\s*\([^()]+\))?)$/i);
-  if (suffix) return {name:suffix[1].trim(), label:suffix[2]};
-  if (/^VTV6\s*·\s*Trực Tiếp$/i.test(name)) return {name:'VTV6', label:'Trực tiếp'};
-  if (/^VTV6\s*\(720p\)$/i.test(name)) return {name:'VTV6', label:'720p'};
-  return null;
+const approvedChannelNames = new Map([
+  ['ON E- Channel', ['ON E Channel']],
+  ['ON VFamily', ['ON V Family']],
+  ['HTV Sports (1080p)', ['HTV Thể Thao', '1080p']],
+  ['QPVN HD', ['QPVN', 'HD']],
+  ['Da Vinci HD', ['Da Vinci', 'HD']],
+  ['ON Sports HD (720p)', ['On Sports 50fps', 'HD · 720p']],
+  ['ON Sports+ (720p)', ['On Sports + 50fps', '720p']],
+  ['H1 - Báo và PTTH Hà Nội', ['H1']],
+  ['THVL2 - Báo và PTTH Vĩnh Long', ['THVL2']],
+  ['Cần Thơ 2 HD - Báo và PTTH Thành Phố Cần Thơ', ['Cần Thơ 2', 'HD']],
+  ['Tây Ninh TV - Báo và PTTH Tây Ninh', ['Tây Ninh TV']],
+  ['ON Movies', ['On Movies - You TV']],
+  ['SCTV6 - FIM 360', ['SCTV6', 'FIM 360']],
+  ['BBC NEWS', ['BBC World News']],
+  ['NHK WORLD JAPAN', ['NHK World']],
+  ['DISCOVERY CHANNEL', ['Discovery']],
+  ['TV5 MONDE', ['TV5Monde']],
+  ['Eurosport 1 (1080p)', ['Eurosport 1', '1080p']],
+  ['Fox Sports HD', ['Fox Sports (1080p)', 'HD']],
+  ['Canal+ Sport (1080p) [Geo-blocked]', ['Canal+ Sport', '1080p · Geo-blocked']],
+  ['VTV6 (720p)', ['VTV6', '720p']]
+]);
+const channelQualityNames = new Map([
+  ['On Sports 50fps', ['ON Sports', '50fps']],
+  ['On Sports + 50fps', ['ON Sports+', '50fps']],
+  ['Fox Sports (1080p)', ['Fox Sports', '1080p']]
+]);
+const numberedServerSuffix = /^(.+?)\s*[.·|–-]\s*(Server\s*\d+(?:\s*\([^()]+\))?)$/i;
+function channelNameKey(name) { return name.trim().normalize('NFC').toLocaleLowerCase('vi'); }
+function serverAlias(name, channelNames) {
+  const numbered = name.match(numberedServerSuffix);
+  const live = name.match(/^(.+?)\s*·\s*Trực Tiếp$/i);
+  const matchHD = name.match(/^(.+\s·\sBLV\s.+?)\s*\(HD\)$/i);
+  const variant = numbered || [live, matchHD].find(entry =>
+    entry && channelNames.has(channelNameKey(entry[1])));
+  const base = variant ? variant[1].trim() : name;
+  const approved = approvedChannelNames.get(base);
+  if (!variant && !approved) return null;
+  const label = numbered?.[2] || (live && variant === live ? 'Trực tiếp' : matchHD && variant === matchHD ? 'HD' : '');
+  const quality = approved?.[1] || (variant ? channelQualityNames.get(base)?.[1] : '');
+  return {name:approved?.[0] || base, label:[label, quality].filter(Boolean).join(' · ')};
 }
 function groupSourceChannels(items) {
   const byName = new Map(), aliases = [], standalone = new Map();
-  const nameKey = name => name.normalize('NFC').toLocaleLowerCase('vi');
+  const channelNames = new Set(items.map(({name}) => channelNameKey(name.match(numberedServerSuffix)?.[1] || name)));
   const result = [];
   for (const item of items) {
-    const alias = serverAlias(item.name);
+    const alias = serverAlias(item.name, channelNames);
     if (alias) {
       aliases.push({item, alias});
       continue;
     }
     const channel = {...item};
-    const key = nameKey(item.name);
+    const display = channelQualityNames.get(item.name);
+    if (display) {
+      const [name, quality] = display;
+      channel.name = name;
+      channel.servers = serversFor(item).map((server, index) =>
+        ({url:server.url, name:(item.servers ? server.name : 'Server ' + (index + 1)) + ' · ' + quality}));
+    }
+    const key = channelNameKey(item.name);
     if (!byName.has(key)) byName.set(key, []);
     byName.get(key).push(channel);
     result.push(channel);
   }
   for (const {item, alias} of aliases) {
-    const key = nameKey(alias.name);
+    const key = channelNameKey(alias.name);
     const candidates = (byName.get(key) || []).filter(channel => channel.kind === item.kind);
     const sameGroup = candidates.filter(channel => channel.group === item.group);
     let channel = sameGroup.length === 1 ? sameGroup[0] : candidates.length === 1 ? candidates[0] : null;
@@ -273,9 +316,9 @@ function groupSourceChannels(items) {
     const servers = [...(channel.servers || [{name:'Server 1', url:channel.url}])];
     for (const [index, server] of serversFor(item).entries()) {
       if (servers.some(existing => existing.url === server.url)) continue;
-      let name = index === 0 ? alias.label : server.name;
+      let name = index === 0 && alias.label ? alias.label : server.name;
       let number = servers.length + 1;
-      while (!name || servers.some(existing => nameKey(existing.name) === nameKey(name))) name = 'Server ' + number++;
+      while (!name || servers.some(existing => channelNameKey(existing.name) === channelNameKey(name))) name = 'Server ' + number++;
       servers.push({name, url:server.url});
     }
     channel.servers = servers;
