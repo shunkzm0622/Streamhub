@@ -474,19 +474,19 @@ function startKSPlayback(url) {
   video.load();
   $('stageError').hidden = true;
   $('playerCaption').textContent = 'ĐANG MỞ BẰNG KSPLAYER';
-  watchServerLoad('Trình phát iOS không mở được luồng trong 12 giây.');
   positionKS('play', url);
 }
 let attemptedServers = new Set();
 let serverLoadTimer;
 let startedAttempt = -1;
+let serverStartupDeadline = 0;
 
-function watchServerLoad(message) {
+function watchServerLoad(message, duration = 12000) {
   clearTimeout(serverLoadTimer);
   const attempt = playbackAttempt;
   serverLoadTimer = setTimeout(() => {
     if (active && playbackAttempt === attempt) switchFailedServer(message);
-  }, 12000);
+  }, duration);
 }
 
 function stageError(message) {
@@ -555,8 +555,8 @@ async function inspectFailedStream(channel, attempt) {
     if (!current()) return;
     const mime = response.headers.get('Content-Type') || '';
     const url = response.url || channel.url;
-    if (/<MPD\b/i.test(prefix) || /dash\+xml/i.test(mime)) playChannel(channel, 'dash', url, attemptedServers);
-    else if (/^\s*#EXTM3U/i.test(prefix) || /mpegurl/i.test(mime)) playChannel(channel, 'hls', url, attemptedServers);
+    if (/<MPD\b/i.test(prefix) || /dash\+xml/i.test(mime)) playChannel(channel, 'dash', url, attemptedServers, serverStartupDeadline);
+    else if (/^\s*#EXTM3U/i.test(prefix) || /mpegurl/i.test(mime)) playChannel(channel, 'hls', url, attemptedServers, serverStartupDeadline);
     else if (/text\/html/i.test(mime) || /<html\b/i.test(prefix)) stageError('Nguồn trả về trang web. Hãy kiểm tra lại link phát của kênh.');
     else stageError('Nguồn trả dữ liệu nhưng iPhone không mở được luồng này.');
   } catch {
@@ -583,12 +583,13 @@ function renderServers(channel) {
     serverSelect.add(option);
   });
 }
-function playChannel(c, format, streamURL = c.url, attempts = new Set()){
+function playChannel(c, format, streamURL = c.url, attempts = new Set(), deadline = performance.now() + 3000){
   clearPlayback();
   attemptedServers = attempts;
   attemptedServers.add(c.url);
   active=c;
-  watchServerLoad('Không nhận được dữ liệu phát trong 12 giây.');
+  serverStartupDeadline = deadline;
+  watchServerLoad('Sau 3 giây vẫn chưa nhận được hình.', Math.max(0, deadline - performance.now()));
   $('stage').classList.toggle('landscape-video', c.kind !== 'image');renderServers(c);showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
   if (c.kind !== 'image' && /^http:/i.test(streamURL) && window.webkit?.messageHandlers?.ksFallback) {
     startKSPlayback(streamURL);
@@ -605,6 +606,10 @@ function playChannel(c, format, streamURL = c.url, attempts = new Set()){
     bindPlayerEvents(video);
   }
   video.hidden=false;
+  const frameAttempt = playbackAttempt;
+  video.requestVideoFrameCallback?.(() => {
+    if (frameAttempt === playbackAttempt && video === $('video') && !video.hidden) clearTimeout(serverLoadTimer);
+  });
   video.dataset.inspectSource = !format && !isHLS(streamURL) && !isDASH(streamURL) ? 'yes' : 'no';
   if((format === 'hls' || isHLS(streamURL))){
     if(!video.canPlayType('application/vnd.apple.mpegurl') && window.Hls && Hls.isSupported()){
@@ -652,12 +657,17 @@ function playChannel(c, format, streamURL = c.url, attempts = new Set()){
 }
 function bindPlayerEvents(media) {
   for (const event of ['loadedmetadata','resize','playing']) media.addEventListener(event,showMediaInfo);
-media.addEventListener('canplay', () => {
-  if (media === $('video') && !media.hidden) clearTimeout(serverLoadTimer);
+media.addEventListener('loadeddata', () => {
+  if (media === $('video') && !media.hidden && media.videoWidth > 0 && !media.requestVideoFrameCallback) {
+    clearTimeout(serverLoadTimer);
+  }
 });
 media.addEventListener('playing', () => {
   if (media !== $('video') || media.hidden) return;
-  clearTimeout(serverLoadTimer);
+  const audioOnly = /radio|\bvov\b/i.test(active?.group || '');
+  if ((media.videoWidth > 0 && !media.requestVideoFrameCallback) || audioOnly || startedAttempt === playbackAttempt) {
+    clearTimeout(serverLoadTimer);
+  }
   startedAttempt = playbackAttempt;
   $('stageError').hidden=true;
   $('playerCaption').textContent='ĐANG PHÁT';
