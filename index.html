@@ -42,8 +42,13 @@
     .film-card:hover,.film-card:focus-visible{border-color:var(--accent)}
     .film-poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#0d1525;border-radius:6px}
     .film-year,#filmStatus{color:var(--muted)}
-    #filmDetails{width:min(520px,calc(100% - 30px));max-height:85dvh;overflow:auto;color:inherit;background:#172337;border:1px solid #3a4a60;border-radius:14px;padding:20px}
-    #filmDetails::backdrop{background:#060b15ba}
+    #filmDetails,#filmAddons{width:min(520px,calc(100% - 30px));max-height:85dvh;overflow:auto;color:inherit;background:#172337;border:1px solid #3a4a60;border-radius:14px;padding:20px}
+    #filmDetails::backdrop,#filmAddons::backdrop{background:#060b15ba}
+    .addon-row{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .addon-row small{color:var(--muted);overflow-wrap:anywhere}
+    .addon-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .addon-form{display:grid;gap:8px;margin-top:16px}
+    .addon-form button{justify-self:start}
     #filmDescription{line-height:1.6}
   </style>
 </head>
@@ -78,15 +83,28 @@
       </section>
     </div>
     <section class="panel" id="filmView" aria-labelledby="filmHeading" hidden>
-      <div class="panel-head"><h2 id="filmHeading">Phim &amp; Series</h2></div>
-      <p class="panel-sub">Danh mục Cinemeta · Chỉ có thông tin phim</p>
+      <div class="panel-head"><h2 id="filmHeading">Phim &amp; Series</h2><button type="button" class="btn btn-soft" id="openFilmAddons">Quản lý add-on</button></div>
+      <p class="panel-sub">Danh mục phim · Thông tin và poster</p>
       <form class="film-controls" id="filmSearchForm">
+        <select class="mobile-category" id="filmSource" aria-label="Nguồn phim"></select>
         <select class="mobile-category" id="filmType" aria-label="Loại phim"><option value="movie">Phim lẻ</option><option value="series">Phim bộ</option></select>
         <label class="search"><input type="search" id="filmSearch" placeholder="Tìm tên phim..." aria-label="Tìm tên phim" /></label>
         <button class="btn btn-soft" type="submit">Tìm</button>
       </form>
       <p id="filmStatus" role="status"></p>
       <div class="film-grid" id="filmGrid"></div>
+      <dialog id="filmAddons" aria-labelledby="filmAddonsHeading">
+        <div class="panel-head"><h2 id="filmAddonsHeading">Add-on phim</h2><form method="dialog"><button class="btn btn-icon" aria-label="Đóng">×</button></form></div>
+        <div id="filmAddonList"></div>
+        <form class="addon-form" id="filmAddonForm">
+          <label for="filmAddonName">Tên hiển thị (tùy chọn)</label>
+          <input class="field-input" id="filmAddonName" maxlength="100" />
+          <label for="filmAddonUrl">URL manifest Stremio</label>
+          <input class="field-input" id="filmAddonUrl" type="text" inputmode="url" placeholder="https://…/manifest.json" required />
+          <button class="btn btn-primary" id="saveFilmAddon">Thêm add-on</button>
+          <p class="panel-sub" id="filmAddonStatus" role="status"></p>
+        </form>
+      </dialog>
       <dialog id="filmDetails" aria-labelledby="filmTitle">
         <div class="panel-head"><h2 id="filmTitle"></h2><form method="dialog"><button class="btn btn-icon" aria-label="Đóng">×</button></form></div>
         <p class="film-year" id="filmInfo"></p>
@@ -721,7 +739,151 @@ async function loadGithubDefault(){
 loadGithubDefault();
 refreshMatches();
 setInterval(refreshMatches, 5 * 60 * 1000);
-let filmBase, filmLoaded = false, filmRequest, detailsRequest;
+const filmAddonKey = 'streamhub.film-addons.v1';
+const builtInAddon = {id:'cinemeta', name:'Cinemeta', enabled:true};
+const addonPrefs = safeGet(filmAddonKey, {}) || {};
+let filmAddons = [
+  {...builtInAddon, enabled:addonPrefs.cinemetaEnabled !== false},
+  ...(Array.isArray(addonPrefs.custom) ? addonPrefs.custom : [])
+];
+let filmLoaded = false, filmRequest, detailsRequest;
+const addonManifests = new Map();
+
+function saveFilmAddons() {
+  try {
+    localStorage.setItem(filmAddonKey, JSON.stringify({
+      cinemetaEnabled:filmAddons[0].enabled, custom:filmAddons.slice(1)
+    }));
+  } catch {
+    showToast('Không lưu được cài đặt add-on trên trình duyệt.', 'warn');
+  }
+}
+
+function renderFilmSources() {
+  const select = $('filmSource');
+  const selected = select.value;
+  select.replaceChildren(...filmAddons.filter(addon => addon.enabled).map(addon => new Option(addon.name, addon.id)));
+  if (filmAddons.some(addon => addon.id === selected && addon.enabled)) select.value = selected;
+  if (!select.options.length) select.add(new Option('Chưa có nguồn phim', ''));
+  select.disabled = !select.value;
+}
+
+function renderFilmAddonList() {
+  const list = $('filmAddonList');
+  list.replaceChildren();
+  for (const addon of filmAddons) {
+    const row = document.createElement('div');
+    row.className = 'addon-row';
+    const name = document.createElement('strong');
+    name.textContent = addon.name;
+    const address = document.createElement('small');
+    address.textContent = addon.url ? new URL(addon.url).hostname : 'Nguồn mặc định của Streamhub';
+    const actions = document.createElement('div');
+    actions.className = 'addon-actions';
+    const label = document.createElement('label');
+    const toggle = document.createElement('input');
+    toggle.type = 'checkbox';
+    toggle.checked = addon.enabled;
+    toggle.addEventListener('change', () => {
+      addon.enabled = toggle.checked;
+      saveFilmAddons();
+      renderFilmSources();
+      loadFilms();
+    });
+    label.append(toggle, ' Bật ' + addon.name);
+    actions.append(label);
+    if (addon.url) {
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn btn-danger btn-sm';
+      remove.textContent = 'Xóa';
+      remove.setAttribute('aria-label', 'Xóa ' + addon.name);
+      remove.addEventListener('click', () => {
+        filmAddons = filmAddons.filter(entry => entry !== addon);
+        addonManifests.delete(addon.url);
+        saveFilmAddons();
+        renderFilmAddonList();
+        renderFilmSources();
+        loadFilms();
+      });
+      actions.append(remove);
+    }
+    row.append(name, address, actions);
+    list.append(row);
+  }
+}
+
+async function readFilmManifest(addon, request) {
+  let url = addon.url;
+  if (!url) {
+    const feeds = await fetchFilmJson(feedIndex, request);
+    url = feeds.references.find(entry => entry.name === 'Cinemeta (Stremio)').url;
+  }
+  let manifest = addonManifests.get(url);
+  if (!manifest) {
+    manifest = await fetchFilmJson(url, request);
+    const hasCatalog = Array.isArray(manifest.catalogs) && manifest.catalogs.some(catalog =>
+      ['movie', 'series'].includes(catalog.type) && typeof catalog.id === 'string' && catalog.id
+    );
+    if (!manifest.id || !hasCatalog) throw Error('Manifest cần có danh mục phim lẻ hoặc phim bộ.');
+    addonManifests.set(url, manifest);
+  }
+  return {manifest, base:new URL('.', url)};
+}
+
+function filmCatalog(manifest, type, search) {
+  return manifest.catalogs.find(catalog => {
+    if (catalog.type !== type) return false;
+    const extra = Array.isArray(catalog.extra) ? catalog.extra : [];
+    const supportsSearch = extra.some(field => field.name === 'search') || catalog.extraSupported?.includes('search');
+    const required = catalog.extraRequired || extra.filter(field => field.isRequired).map(field => field.name);
+    return (!search || supportsSearch) && required.every(field => field === 'search' && search);
+  });
+}
+
+$('openFilmAddons').addEventListener('click', () => {
+  renderFilmAddonList();
+  $('filmAddons').showModal();
+});
+
+$('filmAddonForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const status = $('filmAddonStatus');
+  const save = $('saveFilmAddon');
+  save.disabled = true;
+  status.textContent = 'Đang kiểm tra manifest…';
+  try {
+    const input = $('filmAddonUrl').value.trim().replace(/^stremio:\/\//i, 'https://');
+    const url = new URL(input);
+    if (url.protocol !== 'https:' || url.username || url.password || !url.pathname.endsWith('/manifest.json')) {
+      throw Error('Nhập URL HTTPS kết thúc bằng /manifest.json.');
+    }
+    url.hash = '';
+    if (filmAddons.some(addon => addon.url === url.href) || url.href === 'https://v3-cinemeta.strem.io/manifest.json') {
+      throw Error('Add-on này đã có trong danh sách.');
+    }
+    const {manifest} = await readFilmManifest({url:url.href}, new AbortController());
+    const addon = {id:uniqueId(), url:url.href, name:$('filmAddonName').value.trim() || String(manifest.name || manifest.id).slice(0, 100), enabled:true};
+    filmAddons.push(addon);
+    saveFilmAddons();
+    renderFilmAddonList();
+    renderFilmSources();
+    $('filmSource').value = addon.id;
+    $('filmSearch').value = '';
+    $('filmType').value = filmCatalog(manifest, 'movie', '') || !filmCatalog(manifest, 'series', '') ? 'movie' : 'series';
+    $('filmAddonForm').reset();
+    status.textContent = 'Đã thêm ' + addon.name + '.';
+    loadFilms();
+  } catch (error) {
+    status.textContent = error instanceof TypeError || error.name === 'AbortError'
+      ? 'Không đọc được manifest. Kiểm tra URL và quyền truy cập từ trình duyệt (CORS).'
+      : error.message;
+  } finally {
+    save.disabled = false;
+  }
+});
+
+renderFilmSources();
 
 async function fetchFilmJson(url, controller) {
   const timeout = setTimeout(() => controller.abort(), 15000);
@@ -743,16 +905,25 @@ async function loadFilms() {
   grid.replaceChildren();
   $('filmStatus').textContent = 'Đang tải danh mục…';
   try {
-    if (!filmBase) {
-      const feeds = await fetchFilmJson(feedIndex, request);
-      const source = feeds.references.find(entry => entry.name === 'Cinemeta (Stremio)');
-      filmBase = new URL('.', source.url);
+    const addon = filmAddons.find(entry => entry.id === $('filmSource').value && entry.enabled);
+    if (!addon) {
+      $('filmStatus').textContent = 'Bật hoặc thêm nguồn trong Quản lý add-on.';
+      return;
+    }
+    const {manifest, base} = await readFilmManifest(addon, request);
+    if (request !== filmRequest) return;
+    const catalog = filmCatalog(manifest, type, search);
+    if (!catalog) {
+      $('filmStatus').textContent = search
+        ? 'Nguồn này không hỗ trợ tìm theo tên cho loại phim đã chọn.'
+        : 'Nguồn này chưa có danh mục mở sẵn cho loại phim đã chọn.';
+      return;
     }
     const extra = search ? '/search=' + encodeURIComponent(search) : '';
-    const {metas} = await fetchFilmJson(new URL(`catalog/${type}/top${extra}.json`, filmBase), request);
+    const {metas} = await fetchFilmJson(new URL(`catalog/${type}/${encodeURIComponent(catalog.id)}${extra}.json`, base), request);
     if (request !== filmRequest) return;
     for (const item of metas) {
-      if (!/^tt\d+$/.test(item.id) || !item.name) continue;
+      if (typeof item.id !== 'string' || !item.id || !item.name) continue;
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'film-card';
@@ -768,13 +939,13 @@ async function loadFilms() {
       year.className = 'film-year';
       year.textContent = item.releaseInfo || item.year || '';
       card.append(poster, title, year);
-      card.addEventListener('click', () => showFilm(type, item));
+      card.addEventListener('click', () => showFilm(type, item, base));
       grid.append(card);
     }
     filmLoaded = true;
     $('filmStatus').textContent = grid.childElementCount ? '' : 'Không tìm thấy phim phù hợp.';
   } catch {
-    if (request === filmRequest) $('filmStatus').textContent = 'Không tải được danh mục Cinemeta. Bấm Tìm để thử lại.';
+    if (request === filmRequest) $('filmStatus').textContent = 'Không tải được danh mục phim. Bấm Tìm để thử lại.';
   }
 }
 
@@ -784,15 +955,16 @@ function renderFilmDetails(item) {
   $('filmDescription').textContent = item.description || 'Chưa có mô tả.';
 }
 
-async function showFilm(type, item) {
+async function showFilm(type, item, base) {
   detailsRequest?.abort();
   const request = detailsRequest = new AbortController();
   const dialog = $('filmDetails');
   renderFilmDetails(item);
-  $('filmImdb').href = `https://www.imdb.com/title/${item.id}/`;
+  $('filmImdb').hidden = !/^tt\d+$/.test(item.id);
+  if (!$('filmImdb').hidden) $('filmImdb').href = `https://www.imdb.com/title/${item.id}/`;
   dialog.showModal();
   try {
-    const {meta} = await fetchFilmJson(new URL(`meta/${type}/${item.id}.json`, filmBase), request);
+    const {meta} = await fetchFilmJson(new URL(`meta/${type}/${encodeURIComponent(item.id)}.json`, base), request);
     if (request === detailsRequest && dialog.open && meta) renderFilmDetails({...item, ...meta});
   } catch {
     // Catalog entries already supply a title and often a description.
@@ -805,6 +977,7 @@ $('filmSearchForm').addEventListener('submit', event => {
   loadFilms();
 });
 $('filmType').addEventListener('change', loadFilms);
+$('filmSource').addEventListener('change', loadFilms);
 
 function switchView(view) {
   const iptv = view === 'iptv';
