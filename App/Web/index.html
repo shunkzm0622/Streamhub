@@ -608,7 +608,10 @@ function playChannel(c, format, streamURL = c.url, attempts = new Set(), deadlin
   video.hidden=false;
   const frameAttempt = playbackAttempt;
   video.requestVideoFrameCallback?.(() => {
-    if (frameAttempt === playbackAttempt && video === $('video') && !video.hidden) clearTimeout(serverLoadTimer);
+    if (frameAttempt === playbackAttempt && video === $('video') && !video.hidden) {
+      startedAttempt = frameAttempt;
+      clearTimeout(serverLoadTimer);
+    }
   });
   video.dataset.inspectSource = !format && !isHLS(streamURL) && !isDASH(streamURL) ? 'yes' : 'no';
   if((format === 'hls' || isHLS(streamURL))){
@@ -659,6 +662,7 @@ function bindPlayerEvents(media) {
   for (const event of ['loadedmetadata','resize','playing']) media.addEventListener(event,showMediaInfo);
 media.addEventListener('loadeddata', () => {
   if (media === $('video') && !media.hidden && media.videoWidth > 0 && !media.requestVideoFrameCallback) {
+    startedAttempt = playbackAttempt;
     clearTimeout(serverLoadTimer);
   }
 });
@@ -666,9 +670,9 @@ media.addEventListener('playing', () => {
   if (media !== $('video') || media.hidden) return;
   const audioOnly = /radio|\bvov\b/i.test(active?.group || '');
   if ((media.videoWidth > 0 && !media.requestVideoFrameCallback) || audioOnly || startedAttempt === playbackAttempt) {
+    startedAttempt = playbackAttempt;
     clearTimeout(serverLoadTimer);
   }
-  startedAttempt = playbackAttempt;
   $('stageError').hidden=true;
   $('playerCaption').textContent='ĐANG PHÁT';
 });
