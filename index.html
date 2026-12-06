@@ -35,6 +35,16 @@
       #mediaInfo:not([hidden]){display:flex;flex-wrap:wrap;gap:10px 24px;padding:0 18px 16px;margin:0}#mediaInfo dt{font-size:11px;color:#91a6bf}#mediaInfo dd{margin:3px 0 0;font-size:13px;overflow-wrap:anywhere}
   #iptvView[hidden],.top-actions [hidden]{display:none}#trafficView iframe{display:block;width:100%;height:calc(100dvh - 145px);min-height:420px;border:0;border-radius:12px;background:#10192b}.top-actions{flex-wrap:wrap}
   .brand-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px}.traffic-brand{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:3px 8px;border:1px solid transparent;border-radius:12px;background:transparent;color:#eaf0ff;font:inherit;font-size:19px;font-weight:750;letter-spacing:-.4px}.traffic-brand:hover,.traffic-brand[aria-expanded="true"]{background:#17283b;border-color:#355267}.traffic-brand:focus-visible{outline:2px solid #79e3d7;outline-offset:2px}.camera-mark{position:relative;width:36px;height:36px;border-radius:11px;background:linear-gradient(140deg,#59ddd3,#7772f9)}.camera-mark::before,.camera-mark::after{content:"";position:absolute;background:#102135}.camera-mark::before{left:7px;top:12px;width:15px;height:12px;border-radius:3px}.camera-mark::after{left:23px;top:12px;width:6px;height:12px;clip-path:polygon(0 30%,100% 0,100% 100%,0 70%)}@media(max-width:790px){.topbar{flex-wrap:wrap}.brand-links{gap:4px 12px}}
+    .film-controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+    .film-controls select{width:auto}.film-controls .search{flex:1 1 180px;margin:0}
+    .film-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+    .film-card{min-width:0;display:flex;flex-direction:column;gap:6px;padding:8px;text-align:left;color:inherit;background:#172337;border:1px solid #2a3950;border-radius:10px}
+    .film-card:hover,.film-card:focus-visible{border-color:var(--accent)}
+    .film-poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#0d1525;border-radius:6px}
+    .film-year,#filmStatus{color:var(--muted)}
+    #filmDetails{width:min(520px,calc(100% - 30px));max-height:85dvh;overflow:auto;color:inherit;background:#172337;border:1px solid #3a4a60;border-radius:14px;padding:20px}
+    #filmDetails::backdrop{background:#060b15ba}
+    #filmDescription{line-height:1.6}
   </style>
 </head>
 <body>
@@ -43,7 +53,8 @@
     <header class="topbar">
       <div class="brand-links">
       <div class="logo"><div class="logo-mark">▶</div><div><h1 class="logo-name">Shun Entertainment</h1><div class="logo-sub">IPTV & CAMERA PLAYER</div></div></div>
-      <button type="button" class="traffic-brand" id="trafficToggle" aria-controls="trafficView" aria-expanded="false"><span class="camera-mark" aria-hidden="true"></span><span id="trafficLabel">Traffic camera</span></button></div>
+      <button type="button" class="traffic-brand" id="trafficToggle" aria-controls="trafficView" aria-expanded="false"><span class="camera-mark" aria-hidden="true"></span><span id="trafficLabel">Traffic camera</span></button>
+      <button type="button" class="traffic-brand" id="filmToggle" aria-controls="filmView" aria-expanded="false">Phim &amp; Series</button></div>
       <div class="top-actions"><button class="btn btn-soft" id="manageSources">Quản lý nguồn phát</button><button id="openImport" class="btn btn-primary">＋ Thêm nguồn</button></div>
     </header>
     <div class="content" id="iptvView">
@@ -66,6 +77,23 @@
         <div class="footer-note">Hỗ trợ phát <b>HLS (.m3u8)</b>, <b>MP4 / WebM</b>, một số dạng luồng được trình duyệt hỗ trợ và <b>ảnh camera</b>. Nguồn HTTP, CORS, DRM hoặc yêu cầu header đặc biệt có thể không phát được trên GitHub Pages.</div>
       </section>
     </div>
+    <section class="panel" id="filmView" aria-labelledby="filmHeading" hidden>
+      <div class="panel-head"><h2 id="filmHeading">Phim &amp; Series</h2></div>
+      <p class="panel-sub">Danh mục Cinemeta · Chỉ có thông tin phim</p>
+      <form class="film-controls" id="filmSearchForm">
+        <select class="mobile-category" id="filmType" aria-label="Loại phim"><option value="movie">Phim lẻ</option><option value="series">Phim bộ</option></select>
+        <label class="search"><input type="search" id="filmSearch" placeholder="Tìm tên phim..." aria-label="Tìm tên phim" /></label>
+        <button class="btn btn-soft" type="submit">Tìm</button>
+      </form>
+      <p id="filmStatus" role="status"></p>
+      <div class="film-grid" id="filmGrid"></div>
+      <dialog id="filmDetails" aria-labelledby="filmTitle">
+        <div class="panel-head"><h2 id="filmTitle"></h2><form method="dialog"><button class="btn btn-icon" aria-label="Đóng">×</button></form></div>
+        <p class="film-year" id="filmInfo"></p>
+        <p id="filmDescription"></p>
+        <a id="filmImdb" target="_blank" rel="noopener noreferrer">Xem trên IMDb</a>
+      </dialog>
+    </section>
     <section id="trafficView" aria-label="Camera giao thông TP.HCM" hidden></section>
   </main>
 </div>
@@ -493,7 +521,7 @@ function probePreview(state) {
 }
 
 function pumpPreviews() {
-  if (document.hidden || !$('trafficView').hidden) return;
+  if (document.hidden || $('iptvView').hidden) return;
   while (runningPreviews.size < 3 && previewQueue.length) {
     const state = previewQueue.pop();
     if (state.status === 'pending') probePreview(state);
@@ -654,7 +682,7 @@ $('copyCurrent').addEventListener('click',async()=>{if(!active)return;try{await 
 $('openCurrent').addEventListener('click',()=>{if(active)window.open(active.url,'_blank','noopener,noreferrer');});
 $('fullscreenBtn').addEventListener('click',()=>{const stage=$('stage');if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>showToast('Không thể chuyển chế độ toàn màn hình.', 'warn'));});
 function modal(open){$('importModal').classList.toggle('open',open);if(open)renderSources();}
-$('openImport').addEventListener('click',()=>modal(true));$('manageSources').addEventListener('click',()=>modal(true));$('closeModal').addEventListener('click',()=>modal(false));$('doneModal').addEventListener('click',()=>modal(false));$('importModal').addEventListener('click',e=>{if(e.target===$('importModal'))modal(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal(false);if(e.key==='/'&&$('trafficView').hidden&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus();}});
+$('openImport').addEventListener('click',()=>modal(true));$('manageSources').addEventListener('click',()=>modal(true));$('closeModal').addEventListener('click',()=>modal(false));$('doneModal').addEventListener('click',()=>modal(false));$('importModal').addEventListener('click',e=>{if(e.target===$('importModal'))modal(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal(false);if(e.key==='/'&& !$('iptvView').hidden&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus();}});
 document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===tab));document.querySelectorAll('.tab-section').forEach(x=>x.classList.toggle('active',x.dataset.section===tab.dataset.tab));}));
 async function loadRemote(url){let res;try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),18000);try{res=await fetch(url,{signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timer);}}catch(e){throw Error('Không tải được URL playlist. Máy chủ có thể chặn CORS, link đã hết hạn hoặc mất kết nối. Thử tải file M3U/JSON về máy rồi nhập qua “Chọn file”. ('+e.message+')');}if(!res.ok)throw Error(`Máy chủ trả về HTTP ${res.status} khi tải playlist.`);return await res.text();}
 function busy(button,promise){button.disabled=true;const old=button.textContent;button.textContent='◌ Đang xử lý...';return promise.finally(()=>{button.disabled=false;button.textContent=old;});}
@@ -693,26 +721,120 @@ async function loadGithubDefault(){
 loadGithubDefault();
 refreshMatches();
 setInterval(refreshMatches, 5 * 60 * 1000);
-$('trafficToggle').addEventListener('click', () => {
-  const view = $('trafficView'), open = view.hidden;
-  $('iptvView').hidden = open;
-  $('manageSources').hidden = open;
-  $('openImport').hidden = open;
-  view.hidden = !open;
-  $('trafficToggle').setAttribute('aria-expanded', String(open));
-  $('trafficLabel').textContent = open ? '← Quay lại IPTV' : 'Traffic camera';
-  if (open) {
-    if (active) { stopPlayer(); renderList(); }
+let filmBase, filmLoaded = false, filmRequest, detailsRequest;
+
+async function fetchFilmJson(url, controller) {
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(url, {signal: controller.signal});
+    if (!response.ok) throw Error('HTTP ' + response.status);
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function loadFilms() {
+  filmRequest?.abort();
+  const request = filmRequest = new AbortController();
+  const type = $('filmType').value;
+  const search = $('filmSearch').value.trim();
+  const grid = $('filmGrid');
+  grid.replaceChildren();
+  $('filmStatus').textContent = 'Đang tải danh mục…';
+  try {
+    if (!filmBase) {
+      const feeds = await fetchFilmJson(feedIndex, request);
+      const source = feeds.references.find(entry => entry.name === 'Cinemeta (Stremio)');
+      filmBase = new URL('.', source.url);
+    }
+    const extra = search ? '/search=' + encodeURIComponent(search) : '';
+    const {metas} = await fetchFilmJson(new URL(`catalog/${type}/top${extra}.json`, filmBase), request);
+    if (request !== filmRequest) return;
+    for (const item of metas) {
+      if (!/^tt\d+$/.test(item.id) || !item.name) continue;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'film-card';
+      const poster = document.createElement('img');
+      poster.className = 'film-poster';
+      poster.alt = '';
+      poster.loading = 'lazy';
+      const posterUrl = safeUrl(item.poster);
+      if (posterUrl) poster.src = posterUrl;
+      const title = document.createElement('strong');
+      title.textContent = item.name;
+      const year = document.createElement('span');
+      year.className = 'film-year';
+      year.textContent = item.releaseInfo || item.year || '';
+      card.append(poster, title, year);
+      card.addEventListener('click', () => showFilm(type, item));
+      grid.append(card);
+    }
+    filmLoaded = true;
+    $('filmStatus').textContent = grid.childElementCount ? '' : 'Không tìm thấy phim phù hợp.';
+  } catch {
+    if (request === filmRequest) $('filmStatus').textContent = 'Không tải được danh mục Cinemeta. Bấm Tìm để thử lại.';
+  }
+}
+
+function renderFilmDetails(item) {
+  $('filmTitle').textContent = item.name;
+  $('filmInfo').textContent = [item.releaseInfo || item.year, item.runtime, item.imdbRating && 'IMDb ' + item.imdbRating, ...(Array.isArray(item.genres) ? item.genres : [])].filter(Boolean).join(' · ');
+  $('filmDescription').textContent = item.description || 'Chưa có mô tả.';
+}
+
+async function showFilm(type, item) {
+  detailsRequest?.abort();
+  const request = detailsRequest = new AbortController();
+  const dialog = $('filmDetails');
+  renderFilmDetails(item);
+  $('filmImdb').href = `https://www.imdb.com/title/${item.id}/`;
+  dialog.showModal();
+  try {
+    const {meta} = await fetchFilmJson(new URL(`meta/${type}/${item.id}.json`, filmBase), request);
+    if (request === detailsRequest && dialog.open && meta) renderFilmDetails({...item, ...meta});
+  } catch {
+    // Catalog entries already supply a title and often a description.
+  }
+}
+
+$('filmDetails').addEventListener('close', () => detailsRequest?.abort());
+$('filmSearchForm').addEventListener('submit', event => {
+  event.preventDefault();
+  loadFilms();
+});
+$('filmType').addEventListener('change', loadFilms);
+
+function switchView(view) {
+  const iptv = view === 'iptv';
+  const traffic = view === 'traffic';
+  const film = view === 'film';
+  if (!iptv && active) { stopPlayer(); renderList(); }
+  $('iptvView').hidden = !iptv;
+  $('manageSources').hidden = !iptv;
+  $('openImport').hidden = !iptv;
+  $('trafficView').hidden = !traffic;
+  $('filmView').hidden = !film;
+  $('trafficToggle').setAttribute('aria-expanded', String(traffic));
+  $('trafficLabel').textContent = traffic ? '← Quay lại IPTV' : 'Traffic camera';
+  $('filmToggle').setAttribute('aria-expanded', String(film));
+  $('filmToggle').textContent = film ? '← Quay lại IPTV' : 'Phim & Series';
+  if (traffic) {
     const frame = document.createElement('iframe');
     frame.title = 'Traffic.Camera.HCM – Danh sách và bản đồ';
     frame.src = 'https://shunkzm0622.github.io/Traffic.Camera.HCM/';
     frame.allowFullscreen = true;
-    view.append(frame);
+    $('trafficView').append(frame);
   } else {
-    view.replaceChildren();
-    pumpPreviews();
+    $('trafficView').replaceChildren();
   }
-});
+  if (film && !filmLoaded) loadFilms();
+  if (iptv) pumpPreviews();
+}
+
+$('trafficToggle').addEventListener('click', () => switchView($('trafficView').hidden ? 'traffic' : 'iptv'));
+$('filmToggle').addEventListener('click', () => switchView($('filmView').hidden ? 'film' : 'iptv'));
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/dashjs@4/dist/dash.all.min.js" defer></script>
