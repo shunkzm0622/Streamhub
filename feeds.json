@@ -56,6 +56,11 @@
       "name": "VTV10 (TV360)",
       "url": "https://vmttv.dpdns.org/tv360/?id=vtv10",
       "mode": "reference"
+    },
+    {
+      "name": "Cinemeta (Stremio)",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+      "mode": "reference"
     }
   ]
 }
