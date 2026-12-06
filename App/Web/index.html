@@ -438,7 +438,7 @@ function showMediaInfo() {
     term.textContent = label; detail.textContent = value; item.append(term,detail); return item;
   }));
 }
-function clearPlayback(){if(ksAttempt === playbackAttempt) window.webkit?.messageHandlers?.ksFallback?.postMessage({action:'stop'});playbackAttempt++;streamCodec='';dashRepresentation=null;if(photoTimer)clearInterval(photoTimer);photoTimer=null;if(hls){hls.destroy();hls=null;}if(dash){try{dash.reset();}catch{}dash=null;}const v=$('video');v.disableRemotePlayback=false;v.removeAttribute('disableremoteplayback');v.pause();v.removeAttribute('src');v.load();v.hidden=true;const img=$('snapshot');img.hidden=true;img.removeAttribute('src');$('stageError').hidden=true;}
+function clearPlayback(){clearTimeout(serverLoadTimer);if(ksAttempt === playbackAttempt) window.webkit?.messageHandlers?.ksFallback?.postMessage({action:'stop'});playbackAttempt++;streamCodec='';dashRepresentation=null;if(photoTimer)clearInterval(photoTimer);photoTimer=null;if(hls){hls.destroy();hls=null;}if(dash){try{dash.reset();}catch{}dash=null;}const v=$('video');v.disableRemotePlayback=false;v.removeAttribute('disableremoteplayback');v.pause();v.removeAttribute('src');v.load();v.hidden=true;const img=$('snapshot');img.hidden=true;img.removeAttribute('src');$('stageError').hidden=true;}
 function stopPlayer(){clearPlayback();active=null;$('stage').classList.remove('landscape-video');renderServers({});showMediaInfo();$('stagePlaceholder').hidden=false;$('playerCaption').textContent='SẴN SÀNG';$('playerName').textContent='Chưa chọn kênh';$('playerGroup').textContent='Chưa có nguồn phát';$('playerUrl').textContent='Thêm playlist để xem các kênh.';$('playMode').textContent='—';$('playerTag').textContent='Shun Entertainment';renderPlayerButtons();}
 function renderPlayerButtons(){for(const id of ['retryBtn','favoriteCurrent','copyCurrent','openCurrent','fullscreenBtn'])$(id).disabled=!active;if(active)$('favoriteCurrent').textContent=(favorites.has(active.servers?.[0]?.url || active.url)?'★ Đã yêu thích':'☆ Yêu thích');}
 let ksAttempt = -1;
@@ -448,11 +448,13 @@ function positionKS(action, url = active.url) {
   window.webkit.messageHandlers.ksFallback.postMessage({action,attempt:playbackAttempt,url,x:r.x,y:r.y,w:r.width,h:r.height});
 }
 function ksStatus(attempt, message) {
-  if (attempt !== playbackAttempt) return;
-  if (message && message !== 'Đã kết thúc') {
+  if (attempt !== playbackAttempt || attempt !== ksAttempt) return;
+  clearTimeout(serverLoadTimer);
+  if (message && (message !== 'Đã kết thúc' || startedAttempt !== attempt)) {
     switchFailedServer('KSPlayer · ' + message);
     return;
   }
+  if (!message) startedAttempt = attempt;
   $('stageError').hidden = true;
   $('playerCaption').textContent = message ? 'ĐÃ KẾT THÚC' : 'ĐANG PHÁT · KSPLAYER';
 }
@@ -466,15 +468,26 @@ function startKSPlayback(url) {
   if (dash) {const old=dash;dash=null;old.reset();}
   if (hls) {const old=hls;hls=null;old.destroy();}
   const video = $('video');
-  video.pause();
   video.hidden = true;
+  video.pause();
   video.removeAttribute('src');
   video.load();
   $('stageError').hidden = true;
   $('playerCaption').textContent = 'ĐANG MỞ BẰNG KSPLAYER';
+  watchServerLoad('Trình phát iOS không mở được luồng trong 12 giây.');
   positionKS('play', url);
 }
 let attemptedServers = new Set();
+let serverLoadTimer;
+let startedAttempt = -1;
+
+function watchServerLoad(message) {
+  clearTimeout(serverLoadTimer);
+  const attempt = playbackAttempt;
+  serverLoadTimer = setTimeout(() => {
+    if (active && playbackAttempt === attempt) switchFailedServer(message);
+  }, 12000);
+}
 
 function stageError(message) {
   if (active && active.kind !== 'image' && window.webkit?.messageHandlers?.ksFallback) {
@@ -485,6 +498,7 @@ function stageError(message) {
 }
 
 function switchFailedServer(message) {
+  clearTimeout(serverLoadTimer);
   const failed = active;
   const attempt = playbackAttempt;
   const servers = failed?.servers || [];
@@ -499,6 +513,7 @@ function switchFailedServer(message) {
     });
     return;
   }
+  clearPlayback();
   const error = $('stageError');
   error.textContent = attemptedServers.size > 1 ? 'Đã thử tất cả server của kênh. ' + message : message;
   error.hidden = false;
@@ -572,13 +587,15 @@ function playChannel(c, format, streamURL = c.url, attempts = new Set()){
   clearPlayback();
   attemptedServers = attempts;
   attemptedServers.add(c.url);
-  active=c;$('stage').classList.toggle('landscape-video', c.kind !== 'image');renderServers(c);showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
+  active=c;
+  watchServerLoad('Không nhận được dữ liệu phát trong 12 giây.');
+  $('stage').classList.toggle('landscape-video', c.kind !== 'image');renderServers(c);showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
   if (c.kind !== 'image' && /^http:/i.test(streamURL) && window.webkit?.messageHandlers?.ksFallback) {
     startKSPlayback(streamURL);
     return;
   }
   if(location.protocol==='https:'&&c.url.startsWith('http:'))showToast('Nguồn HTTP trên trang HTTPS có thể bị trình duyệt chặn (mixed content). Hãy dùng link HTTPS.', 'warn');
-  if(c.kind==='image'){const img=$('snapshot');img.hidden=false;let tick=()=>{if(active?.key!==c.key)return;try{const u=new URL(c.url);u.searchParams.set('_streamhub_ts',Date.now());img.src=u.toString();}catch{img.src=c.url;}};img.onerror=()=>stageError('Không tải được ảnh camera. Có thể link đã hết hạn, bị chặn hoặc yêu cầu cookie/đăng nhập.');img.onload=()=>{showMediaInfo();$('stageError').hidden=true;$('playerCaption').textContent='ĐANG CẬP NHẬT ẢNH';};tick();photoTimer=setInterval(tick,10000);return;}
+  if(c.kind==='image'){const img=$('snapshot');img.hidden=false;let tick=()=>{if(active?.key!==c.key)return;try{const u=new URL(c.url);u.searchParams.set('_streamhub_ts',Date.now());img.src=u.toString();}catch{img.src=c.url;}};img.onerror=()=>stageError('Không tải được ảnh camera. Có thể link đã hết hạn, bị chặn hoặc yêu cầu cookie/đăng nhập.');img.onload=()=>{clearTimeout(serverLoadTimer);showMediaInfo();$('stageError').hidden=true;$('playerCaption').textContent='ĐANG CẬP NHẬT ẢNH';};tick();photoTimer=setInterval(tick,10000);return;}
   let video = $('video');
   if ((format === 'dash' || isDASH(streamURL))) {
     const fresh = document.createElement('video');
@@ -635,7 +652,24 @@ function playChannel(c, format, streamURL = c.url, attempts = new Set()){
 }
 function bindPlayerEvents(media) {
   for (const event of ['loadedmetadata','resize','playing']) media.addEventListener(event,showMediaInfo);
-media.addEventListener('playing',()=>{$('stageError').hidden=true;$('playerCaption').textContent='ĐANG PHÁT';});
+media.addEventListener('canplay', () => {
+  if (media === $('video') && !media.hidden) clearTimeout(serverLoadTimer);
+});
+media.addEventListener('playing', () => {
+  if (media !== $('video') || media.hidden) return;
+  clearTimeout(serverLoadTimer);
+  startedAttempt = playbackAttempt;
+  $('stageError').hidden=true;
+  $('playerCaption').textContent='ĐANG PHÁT';
+});
+media.addEventListener('waiting', () => {
+  if (media === $('video') && !media.hidden && !media.paused && startedAttempt === playbackAttempt) {
+    watchServerLoad('Luồng bị gián đoạn quá 12 giây.');
+  }
+});
+media.addEventListener('pause', () => {
+  if (media === $('video') && !media.hidden && startedAttempt === playbackAttempt) clearTimeout(serverLoadTimer);
+});
 media.addEventListener('error',()=>{if(!active || media !== $('video') || media.hidden || dash || !media.error || media.error.code === 1)return;
   if (media.error?.code === 4 && media.dataset.inspectSource === 'yes') {
     if (inspectedAttempt !== playbackAttempt) {
