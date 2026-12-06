@@ -397,7 +397,7 @@ function renderNav(){const cnt=counts();const sel=$('mobileCategory');sel.replac
   $('sourceSummary').textContent= sources.length?`${sources.filter(source => source.enabled !== false).length}/${sources.length} nguồn đang bật · ${channels.length.toLocaleString('vi-VN')} kênh`:'Chưa có playlist. Hãy thêm nguồn để bắt đầu.';
 }
 // Results last for the lifetime of this page, including changes of filter or source.
-const statusKey = url => 'streamhub.signal.v1:' + url;
+const statusKey = url => 'streamhub.signal.v1:' + webMediaUrl(url);
 let storageWarningShown = false;
 const retrying = new Set();
 const previews = new Map();
@@ -462,6 +462,7 @@ $('reloadChannels').addEventListener('click', () => {
 
 function probePreview(state) {
   const channel = state.channel;
+  const mediaUrl = webMediaUrl(channel.url);
   const photo = channel.kind === 'image';
   const media = document.createElement(photo ? 'img' : 'video');
   let hlsPreview, dashPreview, timer, finished = false;
@@ -518,22 +519,22 @@ function probePreview(state) {
     }
     if (photo) {
       media.onload = ready;
-      media.src = channel.url;
+      media.src = mediaUrl;
       return;
     }
     media.muted = true;
     media.playsInline = true;
     media.preload = 'auto';
     media.onloadeddata = media.onplaying = ready;
-    if (isHLS(channel.url) && !media.canPlayType('application/vnd.apple.mpegurl') && window.Hls?.isSupported()) {
+    if (isHLS(mediaUrl) && !media.canPlayType('application/vnd.apple.mpegurl') && window.Hls?.isSupported()) {
       hlsPreview = new Hls({startLevel:0, maxBufferLength:4, backBufferLength:0});
       hlsPreview.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) finish('error'); });
-      hlsPreview.loadSource(channel.url);
+      hlsPreview.loadSource(mediaUrl);
       hlsPreview.attachMedia(media);
-    } else if (isDASH(channel.url) && window.dashjs) {
+    } else if (isDASH(mediaUrl) && window.dashjs) {
       dashPreview = dashjs.MediaPlayer().create();
-      dashPreview.initialize(media, channel.url, true);
-    } else media.src = channel.url;
+      dashPreview.initialize(media, mediaUrl, true);
+    } else media.src = mediaUrl;
     media.play().catch(() => {});
   } catch { finish('error'); }
 }
@@ -657,24 +658,29 @@ function stageError(message){const e=$('stageError');e.textContent=message;e.hid
 function playNative(url){const v=$('video');v.hidden=false;v.src=url;v.load();const result=v.play();if(result?.catch)result.catch(()=>{if(!v.error)showToast('Nếu trình duyệt chặn tự phát, hãy nhấn nút Play trong video.', 'warn');});}
 function isHLS(url){return hlsLike(url)||/\b(?:format|type)=m3u8\b/i.test(url);}
 function isDASH(url){return /\.mpd(?:[?#]|$)/i.test(url);}
-function playChannel(c){clearPlayback();active=c;showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
-  if(location.protocol==='https:'&&c.url.startsWith('http:'))showToast('Nguồn HTTP trên trang HTTPS có thể bị trình duyệt chặn (mixed content). Hãy dùng link HTTPS.', 'warn');
-  if(c.kind==='image'){const img=$('snapshot');img.hidden=false;let tick=()=>{if(active?.key!==c.key)return;try{const u=new URL(c.url);u.searchParams.set('_streamhub_ts',Date.now());img.src=u.toString();}catch{img.src=c.url;}};img.onerror=()=>stageError('Không tải được ảnh camera. Có thể link đã hết hạn, bị chặn hoặc yêu cầu cookie/đăng nhập.');img.onload=()=>{showMediaInfo();$('stageError').hidden=true;$('playerCaption').textContent='ĐANG CẬP NHẬT ẢNH';};tick();photoTimer=setInterval(tick,10000);return;}
+const httpsStreamError = 'Web đã tự thử HTTPS nhưng không tải được nguồn. Nếu nguồn chỉ hỗ trợ HTTP, cần máy chủ trung chuyển để phát trên web.';
+function webMediaUrl(sourceUrl, pageProtocol = location.protocol) {
+  return pageProtocol === 'https:' ? sourceUrl.replace(/^http:/i, 'https:') : sourceUrl;
+}
+function playChannel(c){
+  const mediaUrl = webMediaUrl(c.url);
+  clearPlayback();active=c;showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=mediaUrl;$('playerUrl').title=mediaUrl;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
+  if(c.kind==='image'){const img=$('snapshot');img.hidden=false;let tick=()=>{if(active?.key!==c.key)return;try{const u=new URL(mediaUrl);u.searchParams.set('_streamhub_ts',Date.now());img.src=u.toString();}catch{img.src=mediaUrl;}};img.onerror=()=>stageError('Không tải được ảnh camera. Có thể link đã hết hạn, bị chặn hoặc yêu cầu cookie/đăng nhập.');img.onload=()=>{showMediaInfo();$('stageError').hidden=true;$('playerCaption').textContent='ĐANG CẬP NHẬT ẢNH';};tick();photoTimer=setInterval(tick,10000);return;}
   const video=$('video');video.hidden=false;
-  if(isHLS(c.url)){
+  if(isHLS(mediaUrl)){
     if(window.Hls&&Hls.isSupported()){
       hls=new Hls({enableWorker:true,lowLatencyMode:true,backBufferLength:45});const instance=hls;
-      instance.on(Hls.Events.MEDIA_ATTACHED,()=>{if(instance===hls)instance.loadSource(c.url);});
+      instance.on(Hls.Events.MEDIA_ATTACHED,()=>{if(instance===hls)instance.loadSource(mediaUrl);});
       instance.on(Hls.Events.MANIFEST_PARSED,()=>{if(instance!==hls)return;$('playerCaption').textContent='ĐÃ KẾT NỐI';video.play().catch(()=>showToast('Nhấn Play trên video để bắt đầu phát.', 'warn'));});
-      instance.on(Hls.Events.ERROR,(_evt,data)=>{if(instance!==hls||!data.fatal)return;const reason=data?.details||data?.type||'Lỗi nguồn';let msg='Không tải được stream HLS ('+reason+'). Kiểm tra link còn hoạt động và máy chủ cho phép CORS đối với manifest, phân đoạn và khóa mã hóa.';if(data.type===Hls.ErrorTypes.MEDIA_ERROR){msg='Luồng có thể sử dụng codec không được trình duyệt hỗ trợ ('+reason+').';}stageError(msg);});
+      instance.on(Hls.Events.ERROR,(_evt,data)=>{if(instance!==hls||!data.fatal)return;if(mediaUrl!==c.url && data.type===Hls.ErrorTypes.NETWORK_ERROR){stageError(httpsStreamError);return;}const reason=data?.details||data?.type||'Lỗi nguồn';let msg='Không tải được stream HLS ('+reason+'). Kiểm tra link còn hoạt động và máy chủ cho phép CORS đối với manifest, phân đoạn và khóa mã hóa.';if(data.type===Hls.ErrorTypes.MEDIA_ERROR){msg='Luồng có thể sử dụng codec không được trình duyệt hỗ trợ ('+reason+').';}stageError(msg);});
       instance.on(Hls.Events.BUFFER_CODECS, (_, tracks) => {
         if (instance !== hls) return;
         streamCodec = tracks.video?.codec || ''; showMediaInfo();
       });
       instance.on(Hls.Events.LEVEL_SWITCHED, () => { if (instance === hls) showMediaInfo(); });
       instance.attachMedia(video);
-    }else if(video.canPlayType('application/vnd.apple.mpegurl')){playNative(c.url);}else{stageError('Trình duyệt hiện tại không hỗ trợ phát HLS. Hãy thử Edge, Chrome hoặc Safari mới.');}
-  }else if(isDASH(c.url)){
+    }else if(video.canPlayType('application/vnd.apple.mpegurl')){playNative(mediaUrl);}else{stageError('Trình duyệt hiện tại không hỗ trợ phát HLS. Hãy thử Edge, Chrome hoặc Safari mới.');}
+  }else if(isDASH(mediaUrl)){
     if(window.dashjs){dash=dashjs.MediaPlayer().create();const instance=dash;
       instance.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => {
         if (instance !== dash) return;
@@ -684,12 +690,15 @@ function playChannel(c){clearPlayback();active=c;showMediaInfo();$('stagePlaceho
         if (instance !== dash || event.mediaType !== 'video') return;
         dashIndex = event.newQuality; showMediaInfo();
       });
-      dash.initialize(video,c.url,true);$('playerCaption').textContent='ĐANG KẾT NỐI DASH';}else stageError('Chưa tải được thư viện DASH. Kiểm tra kết nối mạng với CDN.');
-  }else {playNative(c.url);}
+      instance.on(dashjs.MediaPlayer.events.ERROR, () => {
+        if (instance === dash && mediaUrl !== c.url) stageError(httpsStreamError);
+      });
+      dash.initialize(video,mediaUrl,true);$('playerCaption').textContent='ĐANG KẾT NỐI DASH';}else stageError('Chưa tải được thư viện DASH. Kiểm tra kết nối mạng với CDN.');
+  }else {playNative(mediaUrl);}
 }
 for (const event of ['loadedmetadata','resize','playing']) $('video').addEventListener(event,showMediaInfo);
 $('video').addEventListener('playing',()=>{$('stageError').hidden=true;$('playerCaption').textContent='ĐANG PHÁT';});
-$('video').addEventListener('error',()=>{if(!active||$('video').hidden)return;const message=['','Tải video bị hủy.','Không tải được dữ liệu. Kiểm tra link stream, CORS và kết nối mạng.','Không giải mã được stream.','Định dạng/codec không được trình duyệt hỗ trợ.'][$('video').error?.code||0]||'Lỗi phát video.';stageError(message);});
+$('video').addEventListener('error',()=>{if(!active||$('video').hidden)return;const code=$('video').error?.code;if((code===2||code===4)&&webMediaUrl(active.url)!==active.url){stageError(httpsStreamError);return;}const message=['','Tải video bị hủy.','Không tải được dữ liệu. Kiểm tra link stream, CORS và kết nối mạng.','Không giải mã được stream.','Định dạng/codec không được trình duyệt hỗ trợ.'][$('video').error?.code||0]||'Lỗi phát video.';stageError(message);});
 $('retryBtn').addEventListener('click',()=>{if(active)playChannel(active);});$('favoriteCurrent').addEventListener('click',()=>{if(active)toggleFavorite(active);});
 $('serverSelect').addEventListener('change',event=>{
   if (active?.servers?.some(server => server.url === event.target.value) && event.target.value !== active.url) {
@@ -697,7 +706,7 @@ $('serverSelect').addEventListener('change',event=>{
   }
 });
 $('copyCurrent').addEventListener('click',async()=>{if(!active)return;try{await navigator.clipboard.writeText(active.url);showToast('Đã sao chép link stream.');}catch{showToast('Trình duyệt không cho phép sao chép tự động. Link đang hiển thị bên dưới trình phát.', 'warn');}});
-$('openCurrent').addEventListener('click',()=>{if(active)window.open(active.url,'_blank','noopener,noreferrer');});
+$('openCurrent').addEventListener('click',()=>{if(active)window.open(webMediaUrl(active.url),'_blank','noopener,noreferrer');});
 $('fullscreenBtn').addEventListener('click',()=>{const stage=$('stage');if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>showToast('Không thể chuyển chế độ toàn màn hình.', 'warn'));});
 function modal(open){$('importModal').classList.toggle('open',open);if(open)renderSources();}
 $('openImport').addEventListener('click',()=>modal(true));$('manageSources').addEventListener('click',()=>modal(true));$('closeModal').addEventListener('click',()=>modal(false));$('doneModal').addEventListener('click',()=>modal(false));$('importModal').addEventListener('click',e=>{if(e.target===$('importModal'))modal(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal(false);if(e.key==='/'&& !$('iptvView').hidden&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus();}});
