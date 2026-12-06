@@ -198,7 +198,7 @@ function rebuild(){channels=[];for(const source of sources.filter(source => sour
 }
 function groups(){const counts=new Map();channels.forEach(c=>counts.set(c.group,(counts.get(c.group)||0)+1));counts.set(footballGroup,matches.length);return [...counts].sort((a,b)=>a[0].localeCompare(b[0],'vi'));}
 function counts(){return{all:channels.length,favorites:channels.filter(c=>favorites.has(c.url)).length};}
-function chooseFilter(newFilter){filter=newFilter;renderNav();renderList();$('mobileCategory').value=filter;}
+function chooseFilter(newFilter){if(newFilter!==filter){query='';$('searchInput').value='';}filter=newFilter;renderNav();renderList();$('mobileCategory').value=filter;}
 function renderNav(){const cnt=counts();const sel=$('mobileCategory');sel.replaceChildren();
   const library = document.createElement('optgroup'); library.label = 'Thư viện';
   const categories = document.createElement('optgroup'); categories.label = 'Danh mục kênh'; sel.append(library,categories);
@@ -449,11 +449,12 @@ function positionKS(action, url = active.url) {
 }
 function ksStatus(attempt, message) {
   if (attempt !== playbackAttempt) return;
-  if (message) {
-    $('stageError').textContent = 'KSPlayer · ' + message;
-    $('stageError').hidden = false;
+  if (message && message !== 'Đã kết thúc') {
+    switchFailedServer('KSPlayer · ' + message);
+    return;
   }
-  $('playerCaption').textContent = message ? 'KSPLAYER · ĐÃ DỪNG' : 'ĐANG PHÁT · KSPLAYER';
+  $('stageError').hidden = true;
+  $('playerCaption').textContent = message ? 'ĐÃ KẾT THÚC' : 'ĐANG PHÁT · KSPLAYER';
 }
 for (const event of ['resize','scroll']) window.addEventListener(event, () => {
   if (active && ksAttempt === playbackAttempt) positionKS('layout');
@@ -473,13 +474,33 @@ function startKSPlayback(url) {
   $('playerCaption').textContent = 'ĐANG MỞ BẰNG KSPLAYER';
   positionKS('play', url);
 }
+let attemptedServers = new Set();
+
 function stageError(message) {
   if (active && active.kind !== 'image' && window.webkit?.messageHandlers?.ksFallback) {
-    startKSPlayback(active.url);
+    if (ksAttempt !== playbackAttempt) startKSPlayback(active.url);
+    return;
+  }
+  switchFailedServer(message);
+}
+
+function switchFailedServer(message) {
+  const failed = active;
+  const attempt = playbackAttempt;
+  const servers = failed?.servers || [];
+  const position = servers.findIndex(server => server.url === failed?.url);
+  const next = [...servers.slice(position + 1), ...servers.slice(0, position + 1)]
+    .find(server => !attemptedServers.has(server.url));
+  if (next) {
+    queueMicrotask(() => {
+      if (playbackAttempt !== attempt || active !== failed) return;
+      showToast('Đang thử ' + (next.name || 'server tiếp theo') + '…');
+      playChannel({...failed, url:next.url}, undefined, next.url, attemptedServers);
+    });
     return;
   }
   const error = $('stageError');
-  error.textContent = message;
+  error.textContent = attemptedServers.size > 1 ? 'Đã thử tất cả server của kênh. ' + message : message;
   error.hidden = false;
   $('playerCaption').textContent = 'KHÔNG PHÁT ĐƯỢC';
 }
@@ -519,8 +540,8 @@ async function inspectFailedStream(channel, attempt) {
     if (!current()) return;
     const mime = response.headers.get('Content-Type') || '';
     const url = response.url || channel.url;
-    if (/<MPD\b/i.test(prefix) || /dash\+xml/i.test(mime)) playChannel(channel, 'dash', url);
-    else if (/^\s*#EXTM3U/i.test(prefix) || /mpegurl/i.test(mime)) playChannel(channel, 'hls', url);
+    if (/<MPD\b/i.test(prefix) || /dash\+xml/i.test(mime)) playChannel(channel, 'dash', url, attemptedServers);
+    else if (/^\s*#EXTM3U/i.test(prefix) || /mpegurl/i.test(mime)) playChannel(channel, 'hls', url, attemptedServers);
     else if (/text\/html/i.test(mime) || /<html\b/i.test(prefix)) stageError('Nguồn trả về trang web. Hãy kiểm tra lại link phát của kênh.');
     else stageError('Nguồn trả dữ liệu nhưng iPhone không mở được luồng này.');
   } catch {
@@ -547,7 +568,11 @@ function renderServers(channel) {
     serverSelect.add(option);
   });
 }
-function playChannel(c, format, streamURL = c.url){clearPlayback();active=c;$('stage').classList.toggle('landscape-video', c.kind !== 'image');renderServers(c);showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
+function playChannel(c, format, streamURL = c.url, attempts = new Set()){
+  clearPlayback();
+  attemptedServers = attempts;
+  attemptedServers.add(c.url);
+  active=c;$('stage').classList.toggle('landscape-video', c.kind !== 'image');renderServers(c);showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
   if (c.kind !== 'image' && /^http:/i.test(streamURL) && window.webkit?.messageHandlers?.ksFallback) {
     startKSPlayback(streamURL);
     return;
@@ -611,12 +636,12 @@ function playChannel(c, format, streamURL = c.url){clearPlayback();active=c;$('s
 function bindPlayerEvents(media) {
   for (const event of ['loadedmetadata','resize','playing']) media.addEventListener(event,showMediaInfo);
 media.addEventListener('playing',()=>{$('stageError').hidden=true;$('playerCaption').textContent='ĐANG PHÁT';});
-media.addEventListener('error',()=>{if(!active || media !== $('video') || media.hidden || dash)return;
+media.addEventListener('error',()=>{if(!active || media !== $('video') || media.hidden || dash || !media.error || media.error.code === 1)return;
   if (media.error?.code === 4 && media.dataset.inspectSource === 'yes') {
     if (inspectedAttempt !== playbackAttempt) {
       inspectedAttempt = playbackAttempt;
       if (window.webkit?.messageHandlers?.ksFallback) { stageError(''); return; }
-      stageError('Đang kiểm tra phản hồi của nguồn…');
+      $('playerCaption').textContent = 'ĐANG KIỂM TRA NGUỒN';
       inspectFailedStream(active, playbackAttempt);
     }
     return;
@@ -655,7 +680,7 @@ if(initialUrl&&safeUrl(initialUrl)){
   const u=safeUrl(initialUrl);const previous=sources.find(x=>x.origin===u);const source=previous||addSource('Stream từ liên kết',[channelObj({name:lastName(u),url:u,group:'Stream trực tiếp'})],{origin:u});
   const c=channels.find(x=>x.sourceId===source.id);if(c)playChannel(c);
 }
-const catalogURL = 'https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/iptv_channels_grouped.json';
+const catalogURL = 'https://raw.githubusercontent.com/shunkzm0622/Streamhub/refs/heads/main/iptv_channels_grouped.json';
 const defaultOrigin = 'github:channels.json';
 const defaultName = 'Danh sách mặc định từ GitHub';
 
@@ -686,7 +711,7 @@ async function loadGithubDefault(manual = false) {
   refreshCatalog.disabled = true;
   refreshCatalog.textContent = 'Đang tải…';
   try {
-    const items = parseJSON(JSON.parse(await loadRemote(manual ? catalogURL + '?refresh=' + Date.now() : catalogURL)), catalogURL);
+    const items = parseJSON(JSON.parse(await loadRemote(catalogURL + '?refresh=' + Date.now())), catalogURL);
     if (!items.length) throw Error('Danh sách trống');
     applyCatalog(items);
     if (manual) showToast('Đã tải lại ' + items.length.toLocaleString('vi-VN') + ' kênh từ GitHub.');
