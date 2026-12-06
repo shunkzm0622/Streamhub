@@ -38,7 +38,9 @@
 </style>
 <style>
 #serverControl {position:relative;min-height:40px;flex:none}
-#serverControl[hidden] {display:none}
+#serverControl[hidden],#serverLockControl[hidden] {display:none}
+#serverLockControl {display:inline-flex;align-items:center;gap:5px;flex:none;font-size:12px;white-space:nowrap;padding-inline:8px}
+#serverLock {margin:0;accent-color:#6ee6dd}
 #serverSelect {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 #serverControl:focus-within {outline:2px solid #6ee6dd}
 #options .option-title {position:sticky;top:0;z-index:1;background:#10192b}
@@ -56,7 +58,7 @@
 <body>
 <div class="app">
   <main class="workspace">
-    <div id="iptvView" class="watch"><section class="pinned"><div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><h2>Chọn kênh để xem</h2></div><div class="stage-error" id="stageError" hidden></div></div><div class="now"><strong id="playerName">Shun Entertainment</strong><label id="serverControl" class="btn" hidden><span aria-hidden="true">Server ▾</span><select id="serverSelect" aria-label="Chọn server"></select></label><button id="pip" class="btn" disabled aria-label="Thu nhỏ video Picture-in-Picture">▣ PiP</button><button id="openOptions" class="btn" aria-label="Mở tuỳ chọn">•••</button></div></section><section class="panel"><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm tên kênh, nhóm..." aria-label="Tìm kiếm kênh" /></label><select class="mobile-category" id="mobileCategory" aria-label="Lọc theo nhóm"><option value="all">Tất cả</option></select><button type="button" class="btn btn-soft btn-sm" id="refreshCatalog" aria-label="Tải lại danh sách kênh từ GitHub">↻ Refresh</button></div><span id="resultCount" hidden></span><div class="channels-grid" id="channelsList"></div></section></div><dialog id="options"><div class="option-title"><strong>Tuỳ chọn</strong><button id="closeOptions" class="btn">Đóng</button></div><button class="btn" id="checkUpdate">Cập nhật ứng dụng</button><p id="updateStatus" role="status"></p>
+    <div id="iptvView" class="watch"><section class="pinned"><div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><h2>Chọn kênh để xem</h2></div><div class="stage-error" id="stageError" hidden></div></div><div class="now"><strong id="playerName">Shun Entertainment</strong><label id="serverControl" class="btn" hidden><span aria-hidden="true">Server ▾</span><select id="serverSelect" aria-label="Chọn server"></select></label><label id="serverLockControl" class="btn" hidden><input type="checkbox" id="serverLock"> Giữ server</label><button id="pip" class="btn" disabled aria-label="Thu nhỏ video Picture-in-Picture">▣ PiP</button><button id="openOptions" class="btn" aria-label="Mở tuỳ chọn">•••</button></div></section><section class="panel"><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm tên kênh, nhóm..." aria-label="Tìm kiếm kênh" /></label><select class="mobile-category" id="mobileCategory" aria-label="Lọc theo nhóm"><option value="all">Tất cả</option></select><button type="button" class="btn btn-soft btn-sm" id="refreshCatalog" aria-label="Tải lại danh sách kênh từ GitHub">↻ Refresh</button></div><span id="resultCount" hidden></span><div class="channels-grid" id="channelsList"></div></section></div><dialog id="options"><div class="option-title"><strong>Tuỳ chọn</strong><button id="closeOptions" class="btn">Đóng</button></div><button class="btn" id="checkUpdate">Cập nhật ứng dụng</button><p id="updateStatus" role="status"></p>
       <div class="brand-links">
       <div class="logo"><div class="logo-mark">▶</div><div><h1 class="logo-name">Shun Entertainment</h1><div class="logo-sub">IPTV & CAMERA PLAYER</div></div></div>
       <button type="button" class="traffic-brand" id="trafficToggle" aria-controls="trafficView" aria-expanded="false"><span class="camera-mark" aria-hidden="true"></span><span id="trafficLabel">Traffic camera</span></button></div>
@@ -485,7 +487,7 @@ function watchServerLoad(message, duration = 12000) {
   clearTimeout(serverLoadTimer);
   const attempt = playbackAttempt;
   serverLoadTimer = setTimeout(() => {
-    if (active && playbackAttempt === attempt) switchFailedServer(message);
+    if (active && playbackAttempt === attempt && !serverLock.checked) switchFailedServer(message);
   }, duration);
 }
 
@@ -505,7 +507,7 @@ function switchFailedServer(message) {
   const position = servers.findIndex(server => server.url === failed?.url);
   const next = [...servers.slice(position + 1), ...servers.slice(0, position + 1)]
     .find(server => !attemptedServers.has(server.url));
-  if (next) {
+  if (next && !serverLock.checked) {
     queueMicrotask(() => {
       if (playbackAttempt !== attempt || active !== failed) return;
       showToast('Đang thử ' + (next.name || 'server tiếp theo') + '…');
@@ -515,7 +517,8 @@ function switchFailedServer(message) {
   }
   clearPlayback();
   const error = $('stageError');
-  error.textContent = attemptedServers.size > 1 ? 'Đã thử tất cả server của kênh. ' + message : message;
+  error.textContent = serverLock.checked && servers.length > 1 ? 'Đang giữ server đã chọn. ' + message :
+    attemptedServers.size > 1 ? 'Đã thử tất cả server của kênh. ' + message : message;
   error.hidden = false;
   $('playerCaption').textContent = 'KHÔNG PHÁT ĐƯỢC';
 }
@@ -567,6 +570,16 @@ async function inspectFailedStream(channel, attempt) {
   }
 }
 const serverSelect = $('serverSelect');
+const serverLock = $('serverLock');
+const serverLockPreference = 'shun.keep-server';
+serverLock.checked = safeGet(serverLockPreference, false) === true;
+serverLock.addEventListener('change', () => {
+  try { localStorage.setItem(serverLockPreference, JSON.stringify(serverLock.checked)); } catch {}
+  if (!serverLock.checked && active && startedAttempt !== playbackAttempt && $('stageError').hidden) {
+    const remaining = Math.max(0, serverStartupDeadline - performance.now());
+    watchServerLoad('Sau 5 giây vẫn chưa nhận được hình.', remaining);
+  }
+});
 serverSelect.onchange = () => {
   if (!active?.servers) return;
   const server = active.servers[serverSelect.selectedIndex];
@@ -574,7 +587,7 @@ serverSelect.onchange = () => {
 };
 function renderServers(channel) {
   const servers = channel.servers || [];
-  $('serverControl').hidden = servers.length < 2;
+  $('serverControl').hidden = $('serverLockControl').hidden = servers.length < 2;
   serverSelect.replaceChildren();
   if ($('serverControl').hidden) return;
   servers.forEach((server, index) => {
