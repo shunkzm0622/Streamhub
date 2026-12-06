@@ -387,7 +387,7 @@ function groups(){const counts=new Map();channels.forEach(c=>counts.set(c.group,
 function serversFor(channel) { return channel.servers || [channel]; }
 function isFavorite(channel) { return serversFor(channel).some(server => favorites.has(server.url)); }
 function counts(){return{all:channels.length,favorites:channels.filter(isFavorite).length};}
-function chooseFilter(newFilter){filter=newFilter;renderNav();renderList();$('mobileCategory').value=filter;if(window.innerWidth<790) document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'start'});}
+function chooseFilter(newFilter){if(newFilter!==filter){query='';$('searchInput').value='';}filter=newFilter;renderNav();renderList();$('mobileCategory').value=filter;if(window.innerWidth<790) document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'start'});}
 function renderNav(){const cnt=counts();const sel=$('mobileCategory');sel.replaceChildren();
   const library = document.createElement('optgroup'); library.label = 'Thư viện';
   const categories = document.createElement('optgroup'); categories.label = 'Danh mục kênh'; sel.append(library,categories);
@@ -646,7 +646,24 @@ function showMediaInfo() {
     term.textContent = label; detail.textContent = value; item.append(term,detail); return item;
   }));
 }
-function clearPlayback(){streamCodec='';dashIndex=-1;if(photoTimer)clearInterval(photoTimer);photoTimer=null;if(hls){hls.destroy();hls=null;}if(dash){try{dash.reset();}catch{}dash=null;}const v=$('video');v.pause();v.removeAttribute('src');v.load();v.hidden=true;const img=$('snapshot');img.hidden=true;img.removeAttribute('src');$('stageError').hidden=true;}
+function clearPlayback(){
+  streamCodec=''; dashIndex=-1;
+  clearInterval(photoTimer);
+  photoTimer=null;
+  const v=$('video'), img=$('snapshot');
+  v.hidden=true;
+  img.hidden=true;
+  img.onload=img.onerror=null;
+  const previousHls=hls, previousDash=dash;
+  hls=dash=null;
+  previousHls?.destroy();
+  try { previousDash?.reset(); } catch {}
+  v.pause();
+  v.removeAttribute('src');
+  v.load();
+  img.removeAttribute('src');
+  $('stageError').hidden=true;
+}
 function stopPlayer(){clearPlayback();active=null;showMediaInfo();$('stagePlaceholder').hidden=false;$('playerCaption').textContent='SẴN SÀNG';$('playerName').textContent='Chưa chọn kênh';$('playerGroup').textContent='Chưa có nguồn phát';$('playerUrl').textContent='Thêm playlist để xem các kênh.';$('playMode').textContent='—';$('playerTag').textContent='Shun Entertainment';renderPlayerButtons();}
 function renderPlayerButtons(){for(const id of ['retryBtn','favoriteCurrent','copyCurrent','openCurrent','fullscreenBtn'])$(id).disabled=!active;if(active)$('favoriteCurrent').textContent=(isFavorite(active)?'★ Đã yêu thích':'☆ Yêu thích');
   const select = $('serverSelect');
@@ -654,7 +671,27 @@ function renderPlayerButtons(){for(const id of ['retryBtn','favoriteCurrent','co
   select.hidden = servers.length < 2;
   select.replaceChildren(...servers.map(({name,url}) => new Option(name,url,false,url === active.url)));
 }
-function stageError(message){const e=$('stageError');e.textContent=message;e.hidden=false;$('playerCaption').textContent='KHÔNG PHÁT ĐƯỢC';}
+let attemptedMediaUrls = new Set();
+
+function stageError(message) {
+  const failed = active;
+  const servers = failed ? serversFor(failed) : [];
+  const position = servers.findIndex(server => server.url === failed.url);
+  const next = [...servers.slice(position + 1), ...servers.slice(0, position + 1)]
+    .find(server => !attemptedMediaUrls.has(webMediaUrl(server.url)));
+  if (next) {
+    queueMicrotask(() => {
+      if (active !== failed) return;
+      showToast('Đang thử ' + (next.name || 'server tiếp theo') + '…');
+      playChannel({...failed, url:next.url}, attemptedMediaUrls);
+    });
+    return;
+  }
+  const error = $('stageError');
+  error.textContent = attemptedMediaUrls.size > 1 ? 'Đã thử tất cả server của kênh. ' + message : message;
+  error.hidden = false;
+  $('playerCaption').textContent = 'KHÔNG PHÁT ĐƯỢC';
+}
 function playNative(url){const v=$('video');v.hidden=false;v.src=url;v.load();const result=v.play();if(result?.catch)result.catch(()=>{if(!v.error)showToast('Nếu trình duyệt chặn tự phát, hãy nhấn nút Play trong video.', 'warn');});}
 function isHLS(url){return hlsLike(url)||/\b(?:format|type)=m3u8\b/i.test(url);}
 function isDASH(url){return /\.mpd(?:[?#]|$)/i.test(url);}
@@ -662,9 +699,12 @@ const httpsStreamError = 'Web đã tự thử HTTPS nhưng không tải được
 function webMediaUrl(sourceUrl, pageProtocol = location.protocol) {
   return pageProtocol === 'https:' ? sourceUrl.replace(/^http:/i, 'https:') : sourceUrl;
 }
-function playChannel(c){
+function playChannel(c, attempts = new Set()){
   const mediaUrl = webMediaUrl(c.url);
-  clearPlayback();active=c;showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=mediaUrl;$('playerUrl').title=mediaUrl;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
+  clearPlayback();
+  attemptedMediaUrls = attempts;
+  attemptedMediaUrls.add(mediaUrl);
+  active=c;showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=mediaUrl;$('playerUrl').title=mediaUrl;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
   if(c.kind==='image'){const img=$('snapshot');img.hidden=false;let tick=()=>{if(active?.key!==c.key)return;try{const u=new URL(mediaUrl);u.searchParams.set('_streamhub_ts',Date.now());img.src=u.toString();}catch{img.src=mediaUrl;}};img.onerror=()=>stageError('Không tải được ảnh camera. Có thể link đã hết hạn, bị chặn hoặc yêu cầu cookie/đăng nhập.');img.onload=()=>{showMediaInfo();$('stageError').hidden=true;$('playerCaption').textContent='ĐANG CẬP NHẬT ẢNH';};tick();photoTimer=setInterval(tick,10000);return;}
   const video=$('video');video.hidden=false;
   if(isHLS(mediaUrl)){
@@ -691,14 +731,14 @@ function playChannel(c){
         dashIndex = event.newQuality; showMediaInfo();
       });
       instance.on(dashjs.MediaPlayer.events.ERROR, () => {
-        if (instance === dash && mediaUrl !== c.url) stageError(httpsStreamError);
+        if (instance === dash) stageError(mediaUrl !== c.url ? httpsStreamError : 'Không tải được luồng DASH.');
       });
       dash.initialize(video,mediaUrl,true);$('playerCaption').textContent='ĐANG KẾT NỐI DASH';}else stageError('Chưa tải được thư viện DASH. Kiểm tra kết nối mạng với CDN.');
   }else {playNative(mediaUrl);}
 }
 for (const event of ['loadedmetadata','resize','playing']) $('video').addEventListener(event,showMediaInfo);
 $('video').addEventListener('playing',()=>{$('stageError').hidden=true;$('playerCaption').textContent='ĐANG PHÁT';});
-$('video').addEventListener('error',()=>{if(!active||$('video').hidden)return;const code=$('video').error?.code;if((code===2||code===4)&&webMediaUrl(active.url)!==active.url){stageError(httpsStreamError);return;}const message=['','Tải video bị hủy.','Không tải được dữ liệu. Kiểm tra link stream, CORS và kết nối mạng.','Không giải mã được stream.','Định dạng/codec không được trình duyệt hỗ trợ.'][$('video').error?.code||0]||'Lỗi phát video.';stageError(message);});
+$('video').addEventListener('error',()=>{if(!active||$('video').hidden)return;const code=$('video').error?.code;if(!code||code===1)return;if((code===2||code===4)&&webMediaUrl(active.url)!==active.url){stageError(httpsStreamError);return;}const message=['','Tải video bị hủy.','Không tải được dữ liệu. Kiểm tra link stream, CORS và kết nối mạng.','Không giải mã được stream.','Định dạng/codec không được trình duyệt hỗ trợ.'][$('video').error?.code||0]||'Lỗi phát video.';stageError(message);});
 $('retryBtn').addEventListener('click',()=>{if(active)playChannel(active);});$('favoriteCurrent').addEventListener('click',()=>{if(active)toggleFavorite(active);});
 $('serverSelect').addEventListener('change',event=>{
   if (active?.servers?.some(server => server.url === event.target.value) && event.target.value !== active.url) {
