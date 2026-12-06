@@ -583,13 +583,13 @@ function renderServers(channel) {
     serverSelect.add(option);
   });
 }
-function playChannel(c, format, streamURL = c.url, attempts = new Set(), deadline = performance.now() + 3000){
+function playChannel(c, format, streamURL = c.url, attempts = new Set(), deadline = performance.now() + 1000){
   clearPlayback();
   attemptedServers = attempts;
   attemptedServers.add(c.url);
   active=c;
   serverStartupDeadline = deadline;
-  watchServerLoad('Sau 3 giây vẫn chưa nhận được hình.', Math.max(0, deadline - performance.now()));
+  watchServerLoad('Sau 1 giây vẫn chưa nhận được hình.', Math.max(0, deadline - performance.now()));
   $('stage').classList.toggle('landscape-video', c.kind !== 'image');renderServers(c);showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
   if (c.kind !== 'image' && /^http:/i.test(streamURL) && window.webkit?.messageHandlers?.ksFallback) {
     startKSPlayback(streamURL);
