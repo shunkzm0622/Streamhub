@@ -74,7 +74,7 @@
         </article>
       </section>
       <section class="panel">
-        <div class="panel-head"><div><h2>Danh sách kênh <span id="resultCount" style="color:#7ee7db;font-size:13px;margin-left:4px">0</span></h2><div class="panel-sub" id="sourceSummary">Chưa có playlist. Hãy thêm nguồn để bắt đầu.</div></div><div class="panel-controls"><button class="btn btn-soft btn-sm" id="reloadChannels" title="Kiểm tra lại các kênh No signal">↻ Reload kênh</button><button class="btn btn-soft btn-sm" id="showDemo">▷ Kênh demo</button><button class="btn btn-soft btn-sm" id="exportBtn" title="Xuất danh sách thành JSON">↓ JSON</button></div></div>
+        <div class="panel-head"><div><h2>Danh sách kênh <span id="resultCount" style="color:#7ee7db;font-size:13px;margin-left:4px">0</span></h2><div class="panel-sub" id="sourceSummary">Chưa có playlist. Hãy thêm nguồn để bắt đầu.</div></div><div class="panel-controls"><button class="btn btn-soft btn-sm" id="refreshCatalog">Cập nhật danh sách</button><button class="btn btn-soft btn-sm" id="reloadChannels" title="Kiểm tra lại các kênh No signal">↻ Reload kênh</button><button class="btn btn-soft btn-sm" id="showDemo">▷ Kênh demo</button><button class="btn btn-soft btn-sm" id="exportBtn" title="Xuất danh sách thành JSON">↓ JSON</button></div></div>
         <label class="filter-label" for="mobileCategory">Danh mục</label>
         <select class="mobile-category" id="mobileCategory" aria-label="Lọc theo nhóm"><option value="all">Tất cả</option></select>
         <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm tên kênh, nhóm..." aria-label="Tìm kiếm kênh" /></label>
@@ -725,17 +725,50 @@ if(initialUrl&&safeUrl(initialUrl)){
   const u=safeUrl(initialUrl);const previous=sources.find(x=>x.origin===u);const source=previous||addSource('Stream từ liên kết',[channelObj({name:lastName(u),url:u,group:'Stream trực tiếp'})],{origin:u});
   const c=channels.find(x=>x.sourceId===source.id);if(c)playChannel(c);
 }
+let catalogRequest;
 async function loadGithubDefault(){
-  // Chỉ thử ở web thật, không dùng khi mở trực tiếp file:// hoặc about:blank.
-  if(!/^https?:$/.test(location.protocol))return;
-  try{
-    const res=await fetch('https://raw.githubusercontent.com/shunkzm0622/Streamhub/main/iptv_channels_grouped.json',{cache:'no-store'});
-    if(!res.ok)return;const parsed=parseContent(await res.text(),res.url,true);if(!parsed.length)return;
-    const existing=sources.find(s=>s.origin===defaultCatalogOrigin);
-    if(existing){existing.items=parsed;existing.name='Danh sách mặc định từ GitHub';rebuild();persist();renderAll();}
-    else addSource('Danh sách mặc định từ GitHub',parsed,{origin:defaultCatalogOrigin});
-  }catch(e){console.info('Không tìm thấy channels.json mặc định hoặc dữ liệu không hợp lệ.',e.message);}
+  if (!/^https?:$/.test(location.protocol)) return false;
+  if (catalogRequest) return catalogRequest;
+  catalogRequest = (async () => {
+    try {
+      const url = new URL('https://raw.githubusercontent.com/shunkzm0622/Streamhub/refs/heads/main/iptv_channels_grouped.json');
+      url.searchParams.set('refresh', String(Date.now()));
+      const res = await fetch(url, {cache:'no-store', signal:AbortSignal.timeout(18000)});
+      if (!res.ok) throw Error('HTTP ' + res.status);
+      const parsed = parseContent(await res.text(), res.url, true);
+      if (!parsed.length) throw Error('Danh sách kênh trống');
+      const existing = sources.find(source => source.origin === defaultCatalogOrigin);
+      if (existing) {
+        const previous = active?.sourceId === existing.id ? active : null;
+        existing.items = parsed;
+        existing.name = 'Danh sách mặc định từ GitHub';
+        rebuild();
+        persist();
+        renderAll();
+        if (previous && active === previous && $('playerCaption').textContent === 'KHÔNG PHÁT ĐƯỢC') {
+          const updated = channels.find(channel => channel.sourceId === existing.id &&
+            channel.name === previous.name && channel.group === previous.group);
+          if (updated && !serversFor(updated).some(server => server.url === previous.url)) {
+            const name = serversFor(previous).find(server => server.url === previous.url)?.name;
+            const server = serversFor(updated).find(server => server.name === name) || serversFor(updated)[0];
+            playChannel({...updated, url:server.url});
+          }
+        }
+      } else {
+        addSource('Danh sách mặc định từ GitHub', parsed, {origin:defaultCatalogOrigin});
+      }
+      return true;
+    } catch (error) {
+      console.info('Không tải được danh sách kênh mặc định.', error.message);
+      return false;
+    }
+  })().finally(() => { catalogRequest = undefined; });
+  return catalogRequest;
 }
+$('refreshCatalog').addEventListener('click', () => busy($('refreshCatalog'), (async () => {
+  if (await loadGithubDefault()) showToast('Đã cập nhật danh sách kênh từ GitHub.');
+  else showToast('Chưa tải được danh sách mới. Đang dùng danh sách đã lưu.', 'warn');
+})()));
 loadGithubDefault();
 refreshMatches();
 setInterval(refreshMatches, 5 * 60 * 1000);
