@@ -61,6 +61,21 @@
       "name": "Cinemeta (Stremio)",
       "url": "https://v3-cinemeta.strem.io/manifest.json",
       "mode": "reference"
+    },
+    {
+      "name": "IPTV Box (IPTV.txt)",
+      "url": "https://drive.google.com/file/d/16lo5B7kaqmre5z4kh-sfWVRoi-r0xlmj/view",
+      "mode": "reference"
+    },
+    {
+      "name": "Tổng hợp (IPTV Box)",
+      "url": "http://tiny.cc/listco",
+      "mode": "import"
+    },
+    {
+      "name": "TV Giang (IPTV Box)",
+      "url": "https://raw.githubusercontent.com/ChangeGod/viti/main/listtvgiang",
+      "mode": "import"
     }
   ]
 }
