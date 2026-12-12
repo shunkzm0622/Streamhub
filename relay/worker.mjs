@@ -1,12 +1,17 @@
 // One private live MPEG-TS feed per Worker. No URL from the client is fetched.
 // Secrets: SOURCE_URL (authorized HTTP feed), RELAY_TOKEN (random, >=32 chars).
-const origin = 'https://shunkzm0622.github.io';
+const allowedOrigins = new Set(['https://shunkzm0622.github.io','https://streamhub.ngoquytai.workers.dev']);
 const digest = async value => new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (request.headers.get('Origin') !== origin) return new Response(null, {status:403});
+    if (url.pathname === '/relay/health' && request.method === 'GET') {
+      return Response.json({service:'streamhub-ts',version:1},{headers:{'Cache-Control':'no-store'}});
+    }
+    const origin = request.headers.get('Origin') ||
+      (request.headers.get('Sec-Fetch-Site') === 'same-origin' ? url.origin : null);
+    if (!allowedOrigins.has(origin)) return new Response(null, {status:403});
     const headers = new Headers({
       'Access-Control-Allow-Origin':origin,
       'Access-Control-Allow-Methods':'GET, OPTIONS',
