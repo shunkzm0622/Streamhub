@@ -147,7 +147,7 @@
     <h2 id="relayTitle">Trung chuyển HTTP</h2>
     <strong id="relayChannel"></strong>
     <label>Server MPEG-TS<select id="relayServer"></select></label>
-    <label>Địa chỉ Worker của bạn<input type="url" required id="relayHost" placeholder="https://streamhub-ts.example.workers.dev"></label>
+    <label>Địa chỉ Worker của bạn<input type="url" required id="relayHost" placeholder="https://streamhub.ngoquytai.workers.dev"></label>
     <label>Mã truy cập riêng (RELAY_TOKEN)<input id="relayPass" type="password" autocomplete="new-password" required minlength="32"></label>
     <small>Chỉ dùng Worker của bạn. Không nhập API token Cloudflare. Cấu hình chỉ giữ đến khi tải lại trang. <a href="https://github.com/shunkzm0622/Streamhub/tree/main/relay" target="_blank" rel="noopener noreferrer" style="color:#67dfd7">Hướng dẫn thiết lập</a></small>
     <span id="relayNotice" role="alert"></span>
@@ -815,7 +815,7 @@ function relayOptions(channel) {
 }
 function fillRelay() {
   const config = relayConfigs.get($('relayServer').value);
-  $('relayHost').value = config?.origin || '';
+  $('relayHost').value = config?.origin || 'https://streamhub.ngoquytai.workers.dev';
   $('relayPass').value = '';
   $('relayClear').disabled = !config;
   $('relayNotice').textContent = config ? 'Đã cấu hình cho server này.' : '';
