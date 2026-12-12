@@ -75,6 +75,22 @@ struct TrafficCamera: UIViewRepresentable {
 }
 
 struct Television: View {
+    @Environment(\.openURL) private var openExternalURL
+
+    @ViewBuilder private var auraAction: some View {
+        if let station = playback.station,
+           station.name.trimmingCharacters(in: .whitespacesAndNewlines)
+              .range(of: #"(?i)^(HBO|AXN|Cinemax)(?: Asia(?: Vietnam)?)?(?: \(720p\)| HD)?$"#, options: .regularExpression) != nil,
+           let url = URL(string: "https://auraflix.vip/tv-flix") {
+            Button {
+                playback.layer?.pause()
+                openExternalURL(url)
+            } label: {
+                Label("Mở AuraFlix", systemImage: "arrow.up.right.square")
+            }
+        }
+    }
+
     @StateObject private var playback = Playback()
     @State private var catalog: [Station] = []
     @State private var query = ""
@@ -221,6 +237,7 @@ struct Television: View {
                 }
                 Button { playback.layer?.isPipActive = true } label: { Label("PiP",systemImage:"pip.enter").font(.subheadline).padding(.horizontal,8).frame(height:44).controlChip() }.disabled(playback.layer == nil)
                 Menu {
+                    auraAction
                     Toggle("Chỉ hiện yêu thích", isOn: $onlyFavorites)
                     Button("Traffic Camera") { camera = true }
                     Button(latestIPA == nil ? "Kiểm tra cập nhật ứng dụng" : "Tải Build \(latestBuild)") {
