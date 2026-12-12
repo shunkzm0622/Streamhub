@@ -50,7 +50,20 @@
     .addon-form{display:grid;gap:8px;margin-top:16px}
     .addon-form button{justify-self:start}
     #filmDescription{line-height:1.6}
-  </style>
+      .player-actions [hidden]{display:none!important}
+    #holdLabel{cursor:pointer;display:flex;align-items:center;padding:6px}
+    #holdServer{accent-color:#67dfd7;width:17px;height:17px;margin:0}
+    #drmBox{margin:auto;width:min(430px,94vw);padding:22px;background:#10192b;color:#eaf5ff;border:1px solid #33445c;border-radius:18px;color-scheme:dark}
+    #drmBox::backdrop{background:#020814cc}
+    #drmForm,#drmForm label{display:grid;gap:12px;min-width:0;font-size:14px}
+    #drmForm label{gap:6px;color:#bed1e8}
+    #drmForm input,#drmForm select{width:100%;min-width:0;padding:10px;border:1px solid #3a4a60;border-radius:9px;background:#0a1322;color:white;font-size:16px}
+    #drmForm small{color:#acc1d9;line-height:1.5;overflow-wrap:anywhere}
+    #drmForm strong{overflow-wrap:anywhere}
+    #drmForm div{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+    #drmForm button{font-size:12px;padding:10px}
+    #drmNotice{color:#ffb594}
+</style>
 </head>
 <body>
 <div class="app">
@@ -68,7 +81,9 @@
         <article class="player-card">
           <div class="player-header"><div class="player-headtitle"><div class="player-icon">▷</div><div style="min-width:0"><div class="overline" id="playerCaption">SẴN SÀNG</div><div class="player-name" id="playerName">Chưa chọn kênh</div></div></div><div class="player-tag" id="playerTag">Shun Entertainment</div></div>
           <div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><div class="stage-badge">▷</div><h2>Chọn một kênh để bắt đầu</h2><p>Thêm playlist M3U / JSON hoặc dán link stream. Chọn kênh trong thư viện để phát trực tiếp.</p></div><div class="stage-error" id="stageError" hidden></div></div>
-          <div class="player-actions"><select id="serverSelect" aria-label="Chọn server" hidden></select><button class="btn btn-soft btn-sm" id="retryBtn" disabled>↻ Tải lại</button><button class="btn btn-soft btn-sm" id="favoriteCurrent" disabled>☆ Yêu thích</button><button class="btn btn-soft btn-sm" id="copyCurrent" disabled>▤ Sao chép link</button><span class="spacer"></span><button class="btn btn-soft btn-sm" id="openCurrent" disabled>↗ Mở link</button><button class="btn btn-soft btn-sm" id="fullscreenBtn" disabled>⛶ Toàn màn hình</button></div>
+          <div class="player-actions"><select id="serverSelect" aria-label="Chọn server" hidden></select>
+          <label id="holdLabel" hidden title="Giữ server hiện tại"><input id="holdServer" type="checkbox" aria-label="Giữ server hiện tại"></label>
+          <button class="btn btn-soft btn-sm" id="drmOpen" hidden>ClearKey</button><button class="btn btn-soft btn-sm" id="retryBtn" disabled>↻ Tải lại</button><button class="btn btn-soft btn-sm" id="favoriteCurrent" disabled>☆ Yêu thích</button><button class="btn btn-soft btn-sm" id="copyCurrent" disabled>▤ Sao chép link</button><span class="spacer"></span><button class="btn btn-soft btn-sm" id="openCurrent" disabled>↗ Mở link</button><button class="btn btn-soft btn-sm" id="fullscreenBtn" disabled>⛶ Toàn màn hình</button></div>
           <div class="play-info"><div class="info-left"><div class="play-group" id="playerGroup">Chưa có nguồn phát</div><div class="play-source" id="playerUrl">Thêm playlist để xem các kênh.</div></div><div style="font-size:11px;color:#8fa2ba;white-space:nowrap" id="playMode">—</div></div>
           <dl id="mediaInfo" aria-label="Thông tin kỹ thuật" hidden></dl>
         </article>
@@ -127,6 +142,22 @@
     <div class="modal-foot"><small>Lưu ý: URL có token riêng tư sẽ được lưu trong bộ nhớ trình duyệt nếu lưu danh sách kênh.</small><button class="btn btn-soft" id="doneModal">Đóng</button></div>
   </div>
 </div>
+<dialog id="drmBox" aria-labelledby="drmTitle">
+  <form id="drmForm" autocomplete="off">
+    <h2 id="drmTitle">ClearKey · MPEG-DASH</h2>
+    <strong id="drmChannel"></strong>
+    <label>Server<select id="drmServer"></select></label>
+    <small id="drmStatus"></small>
+    <label>Key ID (KID)<input id="drmKid" required spellcheck="false" placeholder="32 ký tự hex hoặc UUID"></label>
+    <label>Khóa (KEY)<input id="drmKey" type="password" required autocomplete="new-password" placeholder="32 ký tự hex"></label>
+    <small>Chỉ nhập khóa bạn được phép sử dụng. Khóa chỉ nằm trong bộ nhớ của trang này và sẽ mất khi tải lại hoặc đóng trang.</small>
+    <span role="alert" id="drmNotice"></span>
+    <div><button class="btn btn-soft" type="button" id="drmRemove">Xóa khóa</button>
+    <button class="btn btn-soft" type="button" id="drmCancel">Hủy</button>
+    <button class="btn btn-primary">Áp dụng và phát</button></div>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/shaka-player@4.16.9/dist/shaka-player.compiled.js" integrity="sha384-skGTuKLZmx1LWmWxc6WCzkXSoo4wAlnwZrsvaVH0eQQK7qS/8zjKqYpfJOJVtl6E" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script>
 (() => {
@@ -613,6 +644,108 @@ function toggleFavorite(channel) {
   } else favorites.add(serversFor(channel)[0].url);
   persist();renderNav();renderList();renderPlayerButtons();
 }
+// Keep credentials separate from channels, exports, favorites and persistent storage.
+const sessionKeys = new Map();
+let shakaPlayer = null, protectedDash = false, startTimer, drmTarget;
+function dashServers(channel) {
+  return channel ? serversFor(channel).filter(s => isDASH(s.url)) : [];
+}
+function updateKeyForm() {
+  const url = $('drmServer').value;
+  const saved = sessionKeys.get(url);
+  $('drmKid').value = saved?.kid || '';
+  $('drmKey').value = '';
+  $('drmNotice').textContent = '';
+  $('drmRemove').disabled = !saved;
+  $('drmStatus').textContent = new URL(url).hostname + (saved ? ' · Đã cấu hình trong phiên này' : ' · Chưa có khóa');
+}
+$('drmOpen').onclick = () => {
+  drmTarget = active;
+  $('drmChannel').textContent = active.name;
+  $('drmServer').replaceChildren(...dashServers(active).map((s,i) =>
+    new Option(s.name || 'Server ' + (i+1), s.url, false, s.url === active.url)));
+  updateKeyForm();
+  $('drmBox').showModal();
+};
+$('drmServer').onchange = updateKeyForm;
+$('drmCancel').onclick = () => $('drmBox').close();
+$('drmBox').onclose = () => {
+  $('drmForm').reset();
+  drmTarget = null;
+};
+$('drmForm').onsubmit = event => {
+  event.preventDefault();
+  const url = $('drmServer').value;
+  const kid = $('drmKid').value.trim().toLowerCase().replace(/^([a-f\d]{8})-([a-f\d]{4})-([a-f\d]{4})-([a-f\d]{4})-([a-f\d]{12})$/, '$1$2$3$4$5');
+  const key = $('drmKey').value.trim().toLowerCase();
+  if (![kid,key].every(value => /^[a-f\d]{32}$/.test(value))) {
+    $('drmNotice').textContent = 'Kiểm tra KID và KEY. Mỗi giá trị cần đủ 32 ký tự 0–9, A–F.';
+    return;
+  }
+  const channel = drmTarget;
+  sessionKeys.set(url,{kid,key});
+  $('drmKey').value = '';
+  $('drmBox').close();
+  playChannel({...channel,url});
+};
+$('drmRemove').onclick = () => {
+  const url = $('drmServer').value;
+  sessionKeys.delete(url);
+  $('drmBox').close();
+  if (active?.url === url) playChannel(active);
+  showToast('Đã xóa khóa cho server này.');
+};
+
+function watchStart() {
+  clearTimeout(startTimer);
+  if (!active || active.kind === 'image' || $('holdServer').checked ||
+      serversFor(active).length < 2 || $('video').readyState >= 2) return;
+  const source = active;
+  startTimer = setTimeout(() => {
+    if (active === source && !$('holdServer').checked && $('video').readyState < 2)
+      stageError('Sau 5 giây vẫn chưa có hình.');
+  },5000);
+}
+$('holdServer').onchange = watchStart;
+
+async function startShaka(video,url,keys) {
+  const player = new shaka.Player();
+  shakaPlayer = player;
+  let failed = false;
+  function fail(error) {
+    if (shakaPlayer !== player || failed) return;
+    failed = true;
+    const drm = error?.category === shaka.util.Error.Category.DRM || protectedDash;
+    stageError(drm ? (keys ? 'Không phát được nguồn mã hóa. Kiểm tra ClearKey và quyền phát.' :
+      'Nguồn có DRM. Cần quyền phát phù hợp hoặc cấu hình ClearKey được cấp phép.') :
+      'Không tải được DASH. Kiểm tra nguồn, codec và kết nối.');
+  }
+  try {
+    player.addEventListener('error', e => {
+      if (e.detail.severity === shaka.util.Error.Severity.CRITICAL) fail(e.detail);
+    });
+    await player.attach(video);
+    if (shakaPlayer !== player) return;
+    if (keys) player.configure({drm:{clearKeys:{[keys.kid]:keys.key}}});
+    player.getNetworkingEngine().registerResponseFilter((type,response) => {
+      if (shakaPlayer !== player || type !== shaka.net.NetworkingEngine.RequestType.MANIFEST || protectedDash) return;
+      protectedDash = /<(?:[\w.-]+:)?ContentProtection\b/i.test(new TextDecoder().decode(response.data));
+      if (protectedDash) showMediaInfo();
+    });
+    for (const event of ['adaptation','variantchanged','trackschanged']) {
+      player.addEventListener(event, () => { if (shakaPlayer === player) showMediaInfo(); });
+    }
+    await player.load(url, null, 'application/dash+xml');
+    if (shakaPlayer !== player || failed) return;
+    showMediaInfo();
+    video.play().catch(() => {
+      if (shakaPlayer !== player) return;
+      clearTimeout(startTimer);
+      showToast('Nhấn Play trên video để bắt đầu phát.', 'warn');
+    });
+  } catch (error) { fail(error); }
+}
+
 let streamCodec = '', dashIndex = -1;
 function formatCodec(raw) {
   if (!raw) return 'Chưa xác định';
@@ -634,9 +767,17 @@ function showMediaInfo() {
     level = dash.getBitrateInfoListFor('video').find(item => item.qualityIndex === dashIndex);
     codec = dash.getCurrentTrackFor('video')?.codec;
   }
+  if (shakaPlayer) {
+    const track = shakaPlayer.getVariantTracks().find(t => t.active);
+    if (track) {
+      level = {...track,bitrate:track.videoBandwidth || track.bandwidth};
+      codec = track.videoCodec;
+    }
+  }
   const width = photo ? media.naturalWidth : media.videoWidth || level?.width;
   const height = photo ? media.naturalHeight : media.videoHeight || level?.height;
   const fields = [['Định dạng',format]];
+  if (protectedDash) fields.push(['Mã hóa', shakaPlayer?.keySystem() === 'org.w3.clearkey' ? 'ClearKey' : 'DRM']);
   if (!photo) fields.push(['Codec video',formatCodec(codec)]);
   fields.push(['Độ phân giải',width && height ? width + ' × ' + height : 'Chưa xác định']);
   if (Number(level?.frameRate) > 0) fields.push(['Tốc độ khung hình',level.frameRate + ' fps']);
@@ -647,6 +788,8 @@ function showMediaInfo() {
   }));
 }
 function clearPlayback(){
+  clearTimeout(startTimer);
+  protectedDash=false;
   streamCodec=''; dashIndex=-1;
   clearInterval(photoTimer);
   photoTimer=null;
@@ -659,8 +802,21 @@ function clearPlayback(){
   previousHls?.destroy();
   try { previousDash?.reset(); } catch {}
   v.pause();
-  v.removeAttribute('src');
-  v.load();
+  if (shakaPlayer) {
+    // Destruction detaches MediaKeys asynchronously. Isolate the next source.
+    const old = shakaPlayer;
+    shakaPlayer = null;
+    const fresh = v.cloneNode(false);
+    fresh.removeAttribute('src');
+    fresh.muted = v.muted;
+    fresh.volume = v.volume;
+    v.replaceWith(fresh);
+    bindVideo(fresh);
+    old.destroy().catch(() => {});
+  } else {
+    v.removeAttribute('src');
+    v.load();
+  }
   img.removeAttribute('src');
   $('stageError').hidden=true;
 }
@@ -668,18 +824,21 @@ function stopPlayer(){clearPlayback();active=null;showMediaInfo();$('stagePlaceh
 function renderPlayerButtons(){for(const id of ['retryBtn','favoriteCurrent','copyCurrent','openCurrent','fullscreenBtn'])$(id).disabled=!active;if(active)$('favoriteCurrent').textContent=(isFavorite(active)?'★ Đã yêu thích':'☆ Yêu thích');
   const select = $('serverSelect');
   const servers = active?.servers || [];
+  $('drmOpen').hidden = !dashServers(active).length;
+  $('holdLabel').hidden = servers.length < 2;
   select.hidden = servers.length < 2;
   select.replaceChildren(...servers.map(({name,url}) => new Option(name,url,false,url === active.url)));
 }
 let attemptedMediaUrls = new Set();
 
 function stageError(message) {
+  clearTimeout(startTimer);
   const failed = active;
   const servers = failed ? serversFor(failed) : [];
   const position = servers.findIndex(server => server.url === failed.url);
   const next = [...servers.slice(position + 1), ...servers.slice(0, position + 1)]
     .find(server => !attemptedMediaUrls.has(webMediaUrl(server.url)));
-  if (next) {
+  if (next && !$('holdServer').checked) {
     queueMicrotask(() => {
       if (active !== failed) return;
       showToast('Đang thử ' + (next.name || 'server tiếp theo') + '…');
@@ -707,6 +866,7 @@ function playChannel(c, attempts = new Set()){
   active=c;showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=mediaUrl;$('playerUrl').title=mediaUrl;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();renderList();
   if(c.kind==='image'){const img=$('snapshot');img.hidden=false;let tick=()=>{if(active?.key!==c.key)return;try{const u=new URL(mediaUrl);u.searchParams.set('_streamhub_ts',Date.now());img.src=u.toString();}catch{img.src=mediaUrl;}};img.onerror=()=>stageError('Không tải được ảnh camera. Có thể link đã hết hạn, bị chặn hoặc yêu cầu cookie/đăng nhập.');img.onload=()=>{showMediaInfo();$('stageError').hidden=true;$('playerCaption').textContent='ĐANG CẬP NHẬT ẢNH';};tick();photoTimer=setInterval(tick,10000);return;}
   const video=$('video');video.hidden=false;
+  watchStart();
   if(isHLS(mediaUrl)){
     if(window.Hls&&Hls.isSupported()){
       hls=new Hls({enableWorker:true,lowLatencyMode:true,backBufferLength:45});const instance=hls;
@@ -721,6 +881,16 @@ function playChannel(c, attempts = new Set()){
       instance.attachMedia(video);
     }else if(video.canPlayType('application/vnd.apple.mpegurl')){playNative(mediaUrl);}else{stageError('Trình duyệt hiện tại không hỗ trợ phát HLS. Hãy thử Edge, Chrome hoặc Safari mới.');}
   }else if(isDASH(mediaUrl)){
+    const keys = sessionKeys.get(c.url);
+    if (window.shaka?.Player?.isBrowserSupported()) {
+      $('playerCaption').textContent='ĐANG KẾT NỐI DASH';
+      startShaka(video,mediaUrl,keys);
+      return;
+    }
+    if (keys) {
+      stageError('Không tải được Shaka Player hoặc trình duyệt chưa hỗ trợ ClearKey.');
+      return;
+    }
     if(window.dashjs){dash=dashjs.MediaPlayer().create();const instance=dash;
       instance.on(dashjs.MediaPlayer.events.STREAM_INITIALIZED, () => {
         if (instance !== dash) return;
@@ -736,9 +906,13 @@ function playChannel(c, attempts = new Set()){
       dash.initialize(video,mediaUrl,true);$('playerCaption').textContent='ĐANG KẾT NỐI DASH';}else stageError('Chưa tải được thư viện DASH. Kiểm tra kết nối mạng với CDN.');
   }else {playNative(mediaUrl);}
 }
-for (const event of ['loadedmetadata','resize','playing']) $('video').addEventListener(event,showMediaInfo);
-$('video').addEventListener('playing',()=>{$('stageError').hidden=true;$('playerCaption').textContent='ĐANG PHÁT';});
-$('video').addEventListener('error',()=>{if(!active||$('video').hidden)return;const code=$('video').error?.code;if(!code||code===1)return;if((code===2||code===4)&&webMediaUrl(active.url)!==active.url){stageError(httpsStreamError);return;}const message=['','Tải video bị hủy.','Không tải được dữ liệu. Kiểm tra link stream, CORS và kết nối mạng.','Không giải mã được stream.','Định dạng/codec không được trình duyệt hỗ trợ.'][$('video').error?.code||0]||'Lỗi phát video.';stageError(message);});
+function bindVideo(video) {
+  video.addEventListener('loadeddata',()=>{if (video === $('video')) clearTimeout(startTimer);});
+  for (const event of ['loadedmetadata','resize','playing']) video.addEventListener(event,showMediaInfo);
+  video.addEventListener('playing',()=>{if(video!==$('video'))return;clearTimeout(startTimer);$('stageError').hidden=true;$('playerCaption').textContent='ĐANG PHÁT';});
+  video.addEventListener('error',()=>{if(video!==$('video')||shakaPlayer)return;if(!active||$('video').hidden)return;const code=$('video').error?.code;if(!code||code===1)return;if((code===2||code===4)&&webMediaUrl(active.url)!==active.url){stageError(httpsStreamError);return;}const message=['','Tải video bị hủy.','Không tải được dữ liệu. Kiểm tra link stream, CORS và kết nối mạng.','Không giải mã được stream.','Định dạng/codec không được trình duyệt hỗ trợ.'][$('video').error?.code||0]||'Lỗi phát video.';stageError(message);});
+}
+bindVideo($('video'));
 $('retryBtn').addEventListener('click',()=>{if(active)playChannel(active);});$('favoriteCurrent').addEventListener('click',()=>{if(active)toggleFavorite(active);});
 $('serverSelect').addEventListener('change',event=>{
   if (active?.servers?.some(server => server.url === event.target.value) && event.target.value !== active.url) {
