@@ -63,7 +63,15 @@
     #drmForm div{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
     #drmForm button{font-size:12px;padding:10px}
     #drmNotice{color:#ffb594}
-</style>
+    #relayList{padding:13px;margin:16px 0;background:#0c1628;border:1px solid #30455e;border-radius:12px}
+    #relayList summary{font-weight:650;color:#83e7dc;cursor:pointer}
+    #relayList a{color:#83e7dc}
+    #relayChoices{max-height:230px;overflow:auto;font-size:13px;margin:10px 0;line-height:1.45}
+    #relayChoices label{display:flex;gap:10px;align-items:center;padding:9px 3px;border-bottom:1px solid #26354b;overflow-wrap:anywhere;cursor:pointer}
+    #relayChoices input{flex:none;accent-color:#67dfd7}
+    #relayCount{font-size:12px;color:#adc1d9;margin-left:6px}
+    #relayOutput[hidden]{display:none}
+  </style>
 </head>
 <body>
 <div class="app">
@@ -138,6 +146,15 @@
     <div class="tab-section active" data-section="url"><label class="field-label" for="playlistUrl">URL M3U, JSON hoặc link stream</label><input id="playlistUrl" class="field-input" type="url" placeholder="https://example.com/playlist.m3u hoặc live.m3u8"/><label class="field-label" for="urlMode">Kiểu nguồn</label><select id="urlMode" class="field-input"><option value="auto">Tự nhận diện</option><option value="playlist">Playlist M3U / JSON</option><option value="stream">Stream trực tiếp</option><option value="image">Ảnh camera (JPEG / PNG)</option></select><p class="helper">Với URL playlist, máy chủ cần bật CORS cho trình duyệt. URL <b>.m3u8</b> thường là stream HLS. Khi link không có đuôi rõ ràng, hãy chọn kiểu nguồn thủ công.</p><button id="importUrlBtn" class="btn btn-primary">＋ Thêm từ URL</button></div>
     <div class="tab-section" data-section="paste"><label class="field-label" for="pasteContent">Nội dung M3U hoặc JSON</label><textarea id="pasteContent" class="field-area" placeholder="#EXTM3U\n#EXTINF:-1 group-title=&quot;Tin tức&quot;,Kênh mẫu\nhttps://example.com/live.m3u8\n\nhoặc JSON: [{&quot;name&quot;:&quot;Kênh 1&quot;,&quot;url&quot;:&quot;https://...&quot;}] "></textarea><label class="field-label" for="pasteLabel">Tên nguồn</label><input id="pasteLabel" class="field-input" value="Danh sách dán"/><p class="helper">Có thể dùng JSON với các trường: name/title, url/stream/hls/m3u8, group/category, logo.</p><button id="importPasteBtn" class="btn btn-primary">＋ Thêm danh sách</button></div>
     <div class="tab-section" data-section="file"><label class="field-label">Tải playlist từ máy tính hoặc điện thoại</label><div class="file-zone" id="dropZone"><div style="font-size:31px;margin-bottom:9px">⇪</div><strong>Kéo thả file vào đây hoặc nhấp để chọn</strong><p class="helper">Chấp nhận .m3u, .m3u8, .json, .txt</p></div><input type="file" id="fileInput" accept=".m3u,.m3u8,.json,.txt,application/json,audio/x-mpegurl" hidden/><p class="helper">Tệp M3U trên máy có thể nhập mà không bị chặn CORS khi tải playlist. Tuy nhiên từng stream vẫn cần tương thích với trình duyệt.</p></div>
+    <details id="relayList">
+      <summary>Danh sách trung chuyển HTTP</summary>
+      <p class="helper">Chỉ chọn nguồn MPEG-TS bạn được phép phát công khai. Danh sách mới thay thế toàn bộ danh sách cũ.</p>
+      <div id="relayChoices"></div>
+      <p class="helper">Dán danh sách vào biến Secret <b>SOURCE_URLS</b> trên Cloudflare Production, rồi chọn Deploy. <a href="https://streamhub.ngoquytai.workers.dev/relay/health" target="_blank" rel="noopener noreferrer">Kiểm tra số nguồn</a></p>
+      <button class="btn btn-soft btn-sm" id="copyRelayList" disabled>Sao chép SOURCE_URLS</button>
+      <span id="relayCount" role="status"></span>
+      <textarea id="relayOutput" class="field-area" readonly hidden aria-label="Danh sách SOURCE_URLS"></textarea>
+    </details>
     <h3>Danh sách nguồn đã thêm</h3><div class="source-list" id="sourceList"></div>
     <div class="modal-foot"><small>Lưu ý: URL có token riêng tư sẽ được lưu trong bộ nhớ trình duyệt nếu lưu danh sách kênh.</small><button class="btn btn-soft" id="doneModal">Đóng</button></div>
   </div>
@@ -416,6 +433,7 @@ function rebuild(){
   });
   const catalogUrls = new Set(channels.flatMap(channel => serversFor(channel).map(server => server.url)));
   for (const match of matches) if (!catalogUrls.has(match.url)) channels.push(match);
+  if ($('relayList').open) renderRelayChoices();
   queuePreviews();
 }
 function groups(){const counts=new Map();channels.forEach(c=>counts.set(c.group,(counts.get(c.group)||0)+1));counts.set(footballGroup,matches.length);return [...counts].sort((a,b)=>a[0].localeCompare(b[0],'vi'));}
@@ -802,6 +820,57 @@ function canRelay(channel) {
     /^http:\/\//i.test(channel.url) && isTransportStream(channel.url) &&
     webMediaUrl(channel.url) !== channel.url;
 }
+// Build the deployment list locally. The browser cannot change Worker secrets.
+const selectedFeeds = new Set();
+function updateFeedCount() {
+  $('relayOutput').hidden = true;
+  $('relayOutput').value = '';
+  $('copyRelayList').disabled = !selectedFeeds.size;
+  $('relayCount').textContent = 'Đã chọn ' + selectedFeeds.size + ' nguồn';
+}
+function renderRelayChoices() {
+  const options = new Map();
+  for (const channel of channels) {
+    for (const server of serversFor(channel)) {
+      if (!canRelay({...channel,url:server.url}) || isHLS(server.url) || isDASH(server.url)) continue;
+      const url = new URL(server.url);
+      if (url.username || url.password || url.hash || options.has(url.href)) continue;
+      options.set(url.href, [channel.name,channel.servers ? server.name : '',url.host + url.pathname].filter(Boolean).join(' · '));
+    }
+  }
+  for (const url of selectedFeeds) if (!options.has(url)) selectedFeeds.delete(url);
+  const box = $('relayChoices');
+  box.replaceChildren();
+  for (const [url,name] of options) {
+    const row = document.createElement('label'), check = document.createElement('input');
+    check.type = 'checkbox';
+    check.checked = selectedFeeds.has(url);
+    check.onchange = () => {
+      if (check.checked) selectedFeeds.add(url); else selectedFeeds.delete(url);
+      updateFeedCount();
+    };
+    row.append(check,document.createTextNode(name));
+    box.append(row);
+  }
+  if (!options.size) box.textContent = 'Chưa có nguồn HTTP MPEG-TS trong danh sách đang bật.';
+  updateFeedCount();
+}
+$('relayList').ontoggle = () => {if ($('relayList').open) renderRelayChoices();};
+$('copyRelayList').onclick = async () => {
+  if (!selectedFeeds.size) return;
+  const output = JSON.stringify([...selectedFeeds]);
+  try {
+    await navigator.clipboard.writeText(output);
+    $('relayCount').textContent = 'Đã sao chép ' + selectedFeeds.size + ' nguồn';
+  } catch {
+    const field = $('relayOutput');
+    field.hidden = false;
+    field.value = output;
+    field.select();
+    $('relayCount').textContent = 'Sao chép nội dung trong ô bên dưới.';
+  }
+};
+
 async function tryRelay(channel, attempts) {
   const current = attemptedMediaUrls;
   const bytes = new TextEncoder().encode(new URL(channel.url).href);
@@ -902,7 +971,7 @@ function stageError(message) {
     tryRelay(failed,attemptedMediaUrls);
     return;
   }
-  if (relayActive) message = 'Worker không phát được nguồn này. Kiểm tra SOURCE_URL hoặc mở bằng VLC.';
+  if (relayActive) message = 'Worker không phát được nguồn này. Kiểm tra danh sách SOURCE_URLS hoặc mở bằng VLC.';
   else if (failed && failed.kind !== 'image' && webMediaUrl(failed.url) !== failed.url)
     message = httpsStreamError;
   const servers = failed ? serversFor(failed) : [];
