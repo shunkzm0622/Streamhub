@@ -53,16 +53,16 @@
       .player-actions [hidden]{display:none!important}
     #holdLabel{cursor:pointer;display:flex;align-items:center;padding:6px}
     #holdServer{accent-color:#67dfd7;width:17px;height:17px;margin:0}
-    :is(#drmBox,#relayBox){margin:auto;width:min(430px,94vw);padding:22px;background:#10192b;color:#eaf5ff;border:1px solid #33445c;border-radius:18px;color-scheme:dark}
-    :is(#drmBox,#relayBox)::backdrop{background:#020814cc}
-    :is(#drmForm,#relayForm),:is(#drmForm,#relayForm) label{display:grid;gap:12px;min-width:0;font-size:14px}
-    :is(#drmForm,#relayForm) label{gap:6px;color:#bed1e8}
-    :is(#drmForm,#relayForm) input,:is(#drmForm,#relayForm) select{width:100%;min-width:0;padding:10px;border:1px solid #3a4a60;border-radius:9px;background:#0a1322;color:white;font-size:16px}
-    :is(#drmForm,#relayForm) small{color:#acc1d9;line-height:1.5;overflow-wrap:anywhere}
-    :is(#drmForm,#relayForm) strong{overflow-wrap:anywhere}
-    :is(#drmForm,#relayForm) div{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-    :is(#drmForm,#relayForm) button{font-size:12px;padding:10px}
-    :is(#drmNotice,#relayNotice){color:#ffb594}
+    #drmBox{margin:auto;width:min(430px,94vw);padding:22px;background:#10192b;color:#eaf5ff;border:1px solid #33445c;border-radius:18px;color-scheme:dark}
+    #drmBox::backdrop{background:#020814cc}
+    #drmForm,#drmForm label{display:grid;gap:12px;min-width:0;font-size:14px}
+    #drmForm label{gap:6px;color:#bed1e8}
+    #drmForm input,#drmForm select{width:100%;min-width:0;padding:10px;border:1px solid #3a4a60;border-radius:9px;background:#0a1322;color:white;font-size:16px}
+    #drmForm small{color:#acc1d9;line-height:1.5;overflow-wrap:anywhere}
+    #drmForm strong{overflow-wrap:anywhere}
+    #drmForm div{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+    #drmForm button{font-size:12px;padding:10px}
+    #drmNotice{color:#ffb594}
 </style>
 </head>
 <body>
@@ -142,20 +142,6 @@
     <div class="modal-foot"><small>Lưu ý: URL có token riêng tư sẽ được lưu trong bộ nhớ trình duyệt nếu lưu danh sách kênh.</small><button class="btn btn-soft" id="doneModal">Đóng</button></div>
   </div>
 </div>
-<dialog id="relayBox" aria-labelledby="relayTitle">
-  <form id="relayForm" autocomplete="off">
-    <h2 id="relayTitle">Trung chuyển HTTP</h2>
-    <strong id="relayChannel"></strong>
-    <label>Server MPEG-TS<select id="relayServer"></select></label>
-    <label>Địa chỉ Worker của bạn<input type="url" required id="relayHost" placeholder="https://streamhub.ngoquytai.workers.dev"></label>
-    <label>Mã truy cập riêng (RELAY_TOKEN)<input id="relayPass" type="password" autocomplete="new-password" required minlength="32"></label>
-    <small>Chỉ dùng Worker của bạn. Không nhập API token Cloudflare. Cấu hình chỉ giữ đến khi tải lại trang. <a href="https://github.com/shunkzm0622/Streamhub/tree/main/relay" target="_blank" rel="noopener noreferrer" style="color:#67dfd7">Hướng dẫn thiết lập</a></small>
-    <span id="relayNotice" role="alert"></span>
-    <div><button type="button" class="btn" id="relayClear">Ngắt kết nối</button>
-    <button type="button" class="btn" id="relayCancel">Hủy</button>
-    <button class="btn btn-primary">Kết nối</button></div>
-  </form>
-</dialog>
 <dialog id="drmBox" aria-labelledby="drmTitle">
   <form id="drmForm" autocomplete="off">
     <h2 id="drmTitle">ClearKey · MPEG-DASH</h2>
@@ -716,11 +702,12 @@ $('drmRemove').onclick = () => {
 
 function watchStart() {
   clearTimeout(startTimer);
-  if (!active || active.kind === 'image' || $('holdServer').checked ||
-      serversFor(active).length < 2 || $('video').readyState >= 2) return;
+  if (!active || active.kind === 'image' || $('video').readyState >= 2) return;
+  const fallback = canRelay(active) && !relayActive;
+  if (!fallback && ($('holdServer').checked || serversFor(active).length < 2)) return;
   const source = active;
   startTimer = setTimeout(() => {
-    if (active === source && !$('holdServer').checked && $('video').readyState < 2)
+    if (active === source && (fallback || !$('holdServer').checked) && $('video').readyState < 2)
       stageError('Sau 5 giây vẫn chưa có hình.');
   },5000);
 }
@@ -807,62 +794,24 @@ function showMediaInfo() {
     term.textContent = label; detail.textContent = value; item.append(term,detail); return item;
   }));
 }
-// Private MPEG-TS relays are scoped to an exact source and this page session.
-const relayConfigs = new Map();
-let relayTarget, relayActive = false;
-function relayOptions(channel) {
-  return channel ? serversFor(channel).filter(s=>/^http:\/\//i.test(s.url) && isTransportStream(s.url)) : [];
+// Only the configured source can be relayed. Never send the playlist URL to the Worker.
+const relayOrigin = 'https://streamhub.ngoquytai.workers.dev';
+let relayActive = false;
+function canRelay(channel) {
+  return !!channel && channel.kind !== 'image' && !!crypto.subtle &&
+    /^http:\/\//i.test(channel.url) && isTransportStream(channel.url) &&
+    webMediaUrl(channel.url) !== channel.url;
 }
-function fillRelay() {
-  const config = relayConfigs.get($('relayServer').value);
-  $('relayHost').value = config?.origin || 'https://streamhub.ngoquytai.workers.dev';
-  $('relayPass').value = '';
-  $('relayClear').disabled = !config;
-  $('relayNotice').textContent = config ? 'Đã cấu hình cho server này.' : '';
+async function tryRelay(channel, attempts) {
+  const current = attemptedMediaUrls;
+  const bytes = new TextEncoder().encode(new URL(channel.url).href);
+  const hash = await crypto.subtle.digest('SHA-256', bytes);
+  if (active !== channel || current !== attemptedMediaUrls || relayActive) return;
+  const id = Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+  playChannel({...channel}, attempts, {endpoint:relayOrigin+'/'+id+'.ts'});
 }
 $('relayOpen').onclick = () => {
-  relayTarget = active;
-  $('relayChannel').textContent = active.name;
-  $('relayServer').replaceChildren(...relayOptions(active).map(s =>
-    new Option(s.name || new URL(s.url).hostname,s.url,false,s.url === active.url)));
-  fillRelay();
-  $('relayBox').showModal();
-};
-$('relayServer').onchange = fillRelay;
-$('relayCancel').onclick = () => $('relayBox').close();
-$('relayBox').onclose = () => { $('relayForm').reset(); relayTarget = null; };
-$('relayClear').onclick = () => {
-  const url = $('relayServer').value;
-  relayConfigs.delete(url);
-  $('relayBox').close();
-  if (active?.url === url) playChannel({...active});
-};
-$('relayForm').onsubmit = async event => {
-  event.preventDefault();
-  const target = relayTarget;
-  const url = $('relayServer').value;
-  let worker;
-  try {worker = new URL($('relayHost').value.trim());} catch {}
-  if (!worker || !/^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev\/$/.test(worker.href)) {
-    $('relayNotice').textContent = 'Nhập địa chỉ HTTPS dạng ten-worker.tai-khoan.workers.dev.';
-    return;
-  }
-  const token = $('relayPass').value.trim();
-  if (!/^[a-zA-Z0-9_-]{32,256}$/.test(token)) {
-    $('relayNotice').textContent = 'Dùng mã 32–256 ký tự chữ, số, dấu gạch ngang hoặc gạch dưới.';
-    return;
-  }
-  if (!crypto.subtle) {
-    $('relayNotice').textContent = 'Mở Streamhub qua HTTPS để kết nối.';
-    return;
-  }
-  const hash = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(new URL(url).href));
-  if (relayTarget !== target || !$('relayBox').open || url !== $('relayServer').value) return;
-  const id = Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
-  relayConfigs.set(url,{origin:worker.origin,endpoint:worker.origin+'/'+id+'.ts',token});
-  $('relayPass').value = '';
-  $('relayBox').close();
-  playChannel({...target,url},new Set(),true);
+  if (canRelay(active) && !relayActive) tryRelay(active,new Set());
 };
 
 let tsPlayer = null;
@@ -873,7 +822,6 @@ function startTransportStream(video, url, relay) {
   }
   try {
     const player = mpegts.createPlayer({type:'mpegts',isLive:true,url}, {
-      ...(relay ? {headers:{Authorization:'Bearer '+relay.token}} : {}),
       enableWorker:false, enableStashBuffer:false, autoCleanupSourceBuffer:true
     });
     tsPlayer = player;
@@ -938,7 +886,7 @@ function stopPlayer(){clearPlayback();active=null;showMediaInfo();$('stagePlaceh
 function renderPlayerButtons(){for(const id of ['retryBtn','favoriteCurrent','copyCurrent','openCurrent','fullscreenBtn'])$(id).disabled=!active;if(active)$('favoriteCurrent').textContent=(isFavorite(active)?'★ Đã yêu thích':'☆ Yêu thích');
   const select = $('serverSelect');
   const servers = active?.servers || [];
-  $('relayOpen').hidden = !relayOptions(active).length;
+  $('relayOpen').hidden = !canRelay(active) || relayActive;
   $('vlcFile').hidden = !active || active.kind === 'image';
   $('drmOpen').hidden = !dashServers(active).length;
   $('holdLabel').hidden = servers.length < 2;
@@ -950,20 +898,13 @@ let attemptedMediaUrls = new Set();
 function stageError(message) {
   clearTimeout(startTimer);
   const failed = active;
-  const config = failed && relayConfigs.get(failed.url);
-  if (config && !attemptedMediaUrls.has(config.endpoint)) {
-    const attempts = attemptedMediaUrls;
-    queueMicrotask(() => {
-      if (active === failed && attempts === attemptedMediaUrls && relayConfigs.get(failed.url) === config)
-        playChannel({...failed},attempts,true);
-    });
+  if (!relayActive && canRelay(failed)) {
+    tryRelay(failed,attemptedMediaUrls);
     return;
   }
-  if (relayActive) message = 'Không phát được qua Worker. Kiểm tra địa chỉ, mã truy cập và nguồn đã cấu hình.';
+  if (relayActive) message = 'Worker không phát được nguồn này. Kiểm tra SOURCE_URL hoặc mở bằng VLC.';
   else if (failed && failed.kind !== 'image' && webMediaUrl(failed.url) !== failed.url)
-    message = relayOptions(failed).some(s=>s.url===failed.url)
-      ? 'HTTPS không phát được. Chọn Trung chuyển để kết nối Worker riêng hoặc tải tệp VLC (.m3u).'
-      : httpsStreamError;
+    message = httpsStreamError;
   const servers = failed ? serversFor(failed) : [];
   const position = servers.findIndex(server => server.url === failed.url);
   const next = [...servers.slice(position + 1), ...servers.slice(0, position + 1)]
@@ -990,8 +931,7 @@ function webMediaUrl(sourceUrl, pageProtocol = location.protocol) {
   if (/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/i.test(sourceUrl)) return sourceUrl;
   return pageProtocol === 'https:' ? sourceUrl.replace(/^http:/i, 'https:') : sourceUrl;
 }
-function playChannel(c, attempts = new Set(), useRelay = false){
-  const relay = useRelay && relayConfigs.get(c.url);
+function playChannel(c, attempts = new Set(), relay = null){
   const mediaUrl = relay ? relay.endpoint : webMediaUrl(c.url);
   clearPlayback();
   relayActive = !!relay;
