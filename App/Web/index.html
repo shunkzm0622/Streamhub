@@ -54,11 +54,13 @@
     background:#000;
   }
 }
+#auraLink{display:flex;min-height:44px;margin:6px 8px 12px;background:#15343d;color:#97f3e4;border-color:#29716e}
+#auraLink[hidden]{display:none!important}
 </style></head>
 <body>
 <div class="app">
   <main class="workspace">
-    <div id="iptvView" class="watch"><section class="pinned"><div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><h2>Chọn kênh để xem</h2></div><div class="stage-error" id="stageError" hidden></div></div><div class="now"><strong id="playerName">Shun Entertainment</strong><label id="serverControl" class="btn" hidden><span aria-hidden="true">Server ▾</span><select id="serverSelect" aria-label="Chọn server"></select></label><label id="serverLockControl" class="btn" hidden><input type="checkbox" id="serverLock" aria-label="Giữ server"></label><button id="pip" class="btn" disabled aria-label="Thu nhỏ video Picture-in-Picture">▣ PiP</button><button id="openOptions" class="btn" aria-label="Mở tuỳ chọn">•••</button></div></section><section class="panel"><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm tên kênh, nhóm..." aria-label="Tìm kiếm kênh" /></label><select class="mobile-category" id="mobileCategory" aria-label="Lọc theo nhóm"><option value="all">Tất cả</option></select><button type="button" class="btn btn-soft btn-sm" id="refreshCatalog" aria-label="Tải lại danh sách kênh từ GitHub">↻ Refresh</button></div><span id="resultCount" hidden></span><div class="channels-grid" id="channelsList"></div></section></div><dialog id="options"><div class="option-title"><strong>Tuỳ chọn</strong><button id="closeOptions" class="btn">Đóng</button></div><button class="btn" id="checkUpdate">Cập nhật ứng dụng</button><p id="updateStatus" role="status"></p>
+    <div id="iptvView" class="watch"><section class="pinned"><div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><h2>Chọn kênh để xem</h2></div><div class="stage-error" id="stageError" hidden></div></div><div class="now"><strong id="playerName">Shun Entertainment</strong><label id="serverControl" class="btn" hidden><span aria-hidden="true">Server ▾</span><select id="serverSelect" aria-label="Chọn server"></select></label><label id="serverLockControl" class="btn" hidden><input type="checkbox" id="serverLock" aria-label="Giữ server"></label><button id="pip" class="btn" disabled aria-label="Thu nhỏ video Picture-in-Picture">▣ PiP</button><button id="openOptions" class="btn" aria-label="Mở tuỳ chọn">•••</button></div></section><section class="panel"><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm tên kênh, nhóm..." aria-label="Tìm kiếm kênh" /></label><select class="mobile-category" id="mobileCategory" aria-label="Lọc theo nhóm"><option value="all">Tất cả</option></select><button type="button" class="btn btn-soft btn-sm" id="refreshCatalog" aria-label="Tải lại danh sách kênh từ GitHub">↻ Refresh</button></div><span id="resultCount" hidden></span><div class="channels-grid" id="channelsList"></div></section></div><dialog id="options"><div class="option-title"><strong>Tuỳ chọn</strong><button id="closeOptions" class="btn">Đóng</button></div><a class="btn" id="auraLink" hidden href="https://auraflix.vip/tv-flix" target="_blank" rel="noopener noreferrer">Mở AuraFlix ↗</a><button class="btn" id="checkUpdate">Cập nhật ứng dụng</button><p id="updateStatus" role="status"></p>
       <div class="brand-links">
       <div class="logo"><div class="logo-mark">▶</div><div><h1 class="logo-name">Shun Entertainment</h1><div class="logo-sub">IPTV & CAMERA PLAYER</div></div></div>
       <button type="button" class="traffic-brand" id="trafficToggle" aria-controls="trafficView" aria-expanded="false"><span class="camera-mark" aria-hidden="true"></span><span id="trafficLabel">Traffic camera</span></button></div>
@@ -586,6 +588,7 @@ serverSelect.onchange = () => {
   if (server) playChannel({...active, url:server.url});
 };
 function renderServers(channel) {
+  $('auraLink').hidden = !/^(HBO|AXN|Cinemax)(?: Asia(?: Vietnam)?)?(?: \(720p\)| HD)?$/i.test(channel.name?.trim() || '');
   const servers = channel.servers || [];
   $('serverControl').hidden = $('serverLockControl').hidden = servers.length < 2;
   serverSelect.replaceChildren();
@@ -796,6 +799,16 @@ $('checkUpdate').onclick = () => {
   window.webkit.messageHandlers.checkUpdate.postMessage('check');
 };
 const options = $('options');
+$('auraLink').addEventListener('click', () => {
+  options.close();
+  if (ksAttempt === playbackAttempt || $('video').paused) {
+    clearPlayback();
+    $('playerCaption').textContent = 'NHẤN TẢI LẠI ĐỂ PHÁT';
+  } else {
+    $('video').pause();
+    clearTimeout(serverLoadTimer);
+  }
+});
 function syncPlayerOverlay() {
   if (active && ksAttempt === playbackAttempt) positionKS('layout');
 }
@@ -855,4 +868,3 @@ $('trafficToggle').addEventListener('click', () => {
 
 </body>
 </html>
-
