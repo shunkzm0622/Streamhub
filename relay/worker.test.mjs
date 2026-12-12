@@ -35,7 +35,7 @@ test('relay accepts only the configured stream and never forwards client credent
 test('health endpoint and same-origin Worker site',async()=>{
   const host='https://streamhub.ngoquytai.workers.dev';
   const health=await worker.fetch(new Request(host+'/relay/health'),{});
-  assert.deepEqual(await health.json(),{service:'streamhub-ts',version:2});
+  assert.deepEqual(await health.json(),{service:'streamhub-ts',version:2,source:'missing'});
   const stream=host+'/'+('a'.repeat(64))+'.ts';
   const response=await worker.fetch(new Request(stream,{headers:{'Sec-Fetch-Site':'same-origin'}}),{});
   assert.equal(response.status,503);
