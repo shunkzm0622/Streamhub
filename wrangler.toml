@@ -1,0 +1,11 @@
+name = "streamhub"
+main = "relay/worker.mjs"
+compatibility_date = "2025-09-01"
+workers_dev = true
+preview_urls = false
+
+[build]
+command = "mkdir -p .streamhub-public && cp index.html .streamhub-public/ && for file in feeds.json channels.json iptv_channels_grouped.json; do if test -f $file; then cp $file .streamhub-public/; fi; done"
+
+[assets]
+directory = "./.streamhub-public"
