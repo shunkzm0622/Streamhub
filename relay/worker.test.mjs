@@ -35,10 +35,37 @@ test('relay accepts only the configured stream and never forwards client credent
 test('health endpoint and same-origin Worker site',async()=>{
   const host='https://streamhub.ngoquytai.workers.dev';
   const health=await worker.fetch(new Request(host+'/relay/health'),{});
-  assert.deepEqual(await health.json(),{service:'streamhub-ts',version:2,source:'missing'});
+  assert.deepEqual(await health.json(),{service:'streamhub-ts',version:3,source:'missing',count:0,rejected:0,issues:[]});
   const stream=host+'/'+('a'.repeat(64))+'.ts';
   const response=await worker.fetch(new Request(stream,{headers:{'Sec-Fetch-Site':'same-origin'}}),{});
   assert.equal(response.status,503);
   const denied=await worker.fetch(new Request(stream,{headers:{Origin:'https://example.org'}}),{});
   assert.equal(denied.status,403);
+});
+
+test('routes each allowed feed independently and refreshes when the list changes',async t=>{
+  const a='http://one.example.org/a.ts?x=1', b='http://two.example.org:14285/rtp/239.2.1.1:4444';
+  const host='https://streamhub.ngoquytai.workers.dev';
+  const env={SOURCE_URL:'https://old.example.org/a.ts',SOURCE_URLS:JSON.stringify([a,b,a,'https://bad.example.org/private.ts','http://example.org/a.m3u8'])};
+  const health=async()=> (await worker.fetch(new Request(host+'/relay/health'),env)).json();
+  const call=url=>worker.fetch(new Request(host+'/'+createHash('sha256').update(url).digest('hex')+'.ts',{headers:{Origin:'https://shunkzm0622.github.io'}}),env);
+  const fetchMock=t.mock.method(globalThis,'fetch',async url=>new Response(url,{headers:{'Content-Type':'video/mp2t'}}));
+  const info=await health();
+  assert.equal(info.count,2);
+  assert.equal(info.rejected,2);
+  assert.ok(!JSON.stringify(info).includes('example.org'));
+  assert.deepEqual(await Promise.all([a,b,a].map(async u=>(await call(u)).text())),[a,b,a]);
+  assert.equal((await call(a+'2')).status,404);
+  env.SOURCE_URLS=b+'\n'+b;
+  assert.equal((await call(a)).status,404);
+  assert.equal((await health()).count,1);
+  env.SOURCE_URLS='[broken';
+  assert.equal((await health()).source,'invalid-json');
+  assert.equal((await call(b)).status,503);
+  env.SOURCE_URLS=[a,b];
+  assert.equal((await health()).count,2);
+  delete env.SOURCE_URLS;
+  env.SOURCE_URL=a+'\r\n'+b;
+  assert.equal((await health()).count,2);
+  assert.equal(fetchMock.mock.callCount(),3);
 });
